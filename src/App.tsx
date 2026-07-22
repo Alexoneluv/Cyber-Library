@@ -1,9 +1,36 @@
+import { lazy, Suspense } from "react";
 import HeroSection from "./components/HeroSection";
+
+const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
+
+function ProjectsFallback() {
+  return (
+    <section
+      aria-hidden
+      className="border-t border-purple-500/10 bg-slate-950 px-4 py-16 sm:px-6 sm:py-20"
+    >
+      <div className="mx-auto max-w-6xl animate-pulse space-y-8">
+        <div className="mx-auto h-6 w-48 rounded bg-purple-500/10" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((key) => (
+            <div
+              key={key}
+              className="h-48 rounded-lg border border-purple-500/10 bg-slate-900/40"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   return (
     <main className="min-h-screen bg-slate-950">
       <HeroSection />
+      <Suspense fallback={<ProjectsFallback />}>
+        <ProjectsSection />
+      </Suspense>
     </main>
   );
 }

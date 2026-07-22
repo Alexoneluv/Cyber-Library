@@ -66,7 +66,7 @@ Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-001 | Projects section | UI | `feat/projects-section` | `ready` | — |
+| TASK-001 | Projects section | UI | `feat/projects-section` | `done` | — |
 | TASK-002 | Contact section | UI | `feat/contact-section` | `ready` | — |
 | TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `ready` | — |
 | TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `ready` | — |
@@ -92,6 +92,12 @@ Integrator merges PRs in this order (lowest conflict risk first):
 ## Handoff Notes
 
 <!-- Agents append here after each PR -->
+
+### Handoff: feat/projects-section — 2026-07-22
+- **Done:** Lazy-loaded `ProjectsSection` below hero/terminal with 3 Sci-Fi HUD project cards (data mirrors `projects` terminal command), responsive grid, `useReducedMotion()` for hover/scroll animations
+- **Files:** `src/components/ProjectsSection.tsx` (new), `src/App.tsx` (lazy `Suspense` import)
+- **CI:** pass, main bundle 111.29 KB gzip (+ lazy chunk ProjectsSection 1.77 KB gzip)
+- **Next:** Integrator merge per Merge Order; TASK-002 contact section can follow
 
 ### Initial setup — 2026-07-22
 - GitHub repo live: `Alexoneluv/Cyber-Library`
