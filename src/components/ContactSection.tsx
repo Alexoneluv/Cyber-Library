@@ -46,7 +46,7 @@ export default function ContactSection() {
       <motion.div variants={itemVariants} className="mb-4 flex items-center justify-between gap-4">
         <h2
           id="contact-heading"
-          className="text-xs tracking-[0.3em] text-purple-500/60 uppercase"
+          className="text-xs tracking-[0.3em] text-cyan-400/50 uppercase"
         >
           COMM_CHANNELS // OPEN
         </h2>
@@ -76,7 +76,7 @@ export default function ContactSection() {
           className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-cyan-400/50"
         />
 
-        <div className="flex items-center gap-2 border-b border-purple-500/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex items-center gap-2 border-b border-slate-800/80 bg-slate-900/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
@@ -85,7 +85,7 @@ export default function ContactSection() {
           </span>
         </div>
 
-        <div className="space-y-0.5 border-l border-purple-500/20 px-4 py-5 pl-7 text-xs leading-relaxed sm:text-sm">
+        <div className="space-y-0.5 border-l border-cyan-400/15 px-4 py-5 pl-7 text-xs leading-relaxed sm:text-sm">
           <motion.p variants={itemVariants} className="text-cyan-400">
             [ COMM_CHANNELS ]
           </motion.p>

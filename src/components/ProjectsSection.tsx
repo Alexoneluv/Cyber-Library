@@ -107,7 +107,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
         {project.stack.map((tech) => (
           <span
             key={tech}
-            className="rounded border border-purple-500/25 bg-purple-500/5 px-2 py-0.5 text-[10px] text-purple-300/90 sm:text-xs"
+            className="rounded border border-cyan-400/20 bg-cyan-400/5 px-2 py-0.5 text-[10px] text-cyan-300/90 sm:text-xs"
           >
             {tech}
           </span>
@@ -128,7 +128,7 @@ export default function ProjectsSection() {
   return (
     <motion.section
       aria-labelledby="projects-heading"
-      className="relative border-t border-purple-500/10 bg-slate-950 px-4 py-16 font-mono sm:px-6 sm:py-20"
+      className="relative border-t border-slate-800/80 bg-slate-950 px-4 py-16 font-mono sm:px-6 sm:py-20"
       variants={sectionVariants}
       initial="hidden"
       whileInView="visible"
@@ -136,7 +136,7 @@ export default function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center sm:mb-12">
-          <p className="mb-2 text-xs tracking-[0.35em] text-purple-500/60 uppercase">
+          <p className="mb-2 text-xs tracking-[0.35em] text-cyan-400/50 uppercase">
             Archive Modules
           </p>
           <h2

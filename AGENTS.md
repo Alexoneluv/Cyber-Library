@@ -40,7 +40,7 @@ feat/contact-section   ──PR #4──┘
 
 Последний коммит на GitHub `main`: `eb82094` — integrator handoff.
 
-**Локально:** есть незакоммиченный fix visual balance (TASK-007) — нужен commit + push.
+**Локально:** TASK-007 на ветке `fix/visual-balance` — PR открыт, ждёт merge Integrator.
 
 ---
 
@@ -73,7 +73,7 @@ feat/contact-section   ──PR #4──┘
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `ready` | Wave 1 |
+| TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `done` | Wave 1 |
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
@@ -140,6 +140,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/visual-balance — 2026-07-22
+- **Done:** Hero effects (grid, particles, scanlines, HUD) scoped to first viewport; terminal/projects/contact on clean `bg-slate-950` with cyan accents; `comm-panel` for contact (no terminal scanlines); project cards slate/cyan borders; title glow cyan-primary / purple-secondary; removed root `overflow-hidden` on hero wrapper
+- **Files:** `HeroSection.tsx`, `ProjectsSection.tsx`, `ContactSection.tsx`, `App.tsx`, `index.css`
+- **CI:** pass, bundle unchanged (~112 KB gzip)
+- **Next:** Integrator merge TASK-007 first in Wave 2 order
 
 ### Integrator merge — 2026-07-22 (Wave 1)
 - **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact

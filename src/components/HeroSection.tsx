@@ -312,7 +312,7 @@ function ScrollHint() {
     >
       <span className="text-[10px] tracking-[0.3em] uppercase">Access Terminal</span>
       <motion.span
-        className="text-purple-500/60"
+        className="text-cyan-400/50"
         animate={{ y: [0, 6, 0], opacity: [0.4, 1, 0.4] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -411,7 +411,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 font-mono">
+    <div className="relative bg-slate-950 font-mono">
       <WarpFlash active={isWarping} />
       <AnimatePresence mode="wait">
         {!isBootComplete ? (
