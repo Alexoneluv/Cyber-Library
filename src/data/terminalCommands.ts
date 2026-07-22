@@ -6,6 +6,8 @@ export type TerminalLine =
   | { type: "link-row"; label: string; href: string; display: string };
 
 import { rebootSystem } from "./bootSession";
+import { SECTION_IDS } from "./sections";
+import { navigateToSection } from "../hooks/scrollToSection";
 
 export type TerminalCommand = {
   aliases?: string[];
@@ -26,6 +28,8 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
       { type: "text", content: "  projects   — активные модули", tone: "muted" },
       { type: "text", content: "  stats      — системная статистика", tone: "muted" },
       { type: "text", content: "  contact    — каналы связи", tone: "muted" },
+      { type: "text", content: "  home       — вернуться к hero", tone: "muted" },
+      { type: "text", content: "  goto       — goto projects | goto contact", tone: "muted" },
       { type: "text", content: "  whoami     — идентификация", tone: "muted" },
       { type: "text", content: "  neofetch   — системный снимок", tone: "muted" },
       { type: "text", content: "  clear      — очистить терминал", tone: "muted" },
@@ -77,21 +81,33 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
   },
 
   projects: {
+    aliases: ["goto projects"],
     description: "Активные проекты",
-    output: [
-      { type: "text", content: "[ ACTIVE_MODULES ]", tone: "accent" },
-      { type: "blank" },
-      { type: "text", content: "  ◈ COGNITIVE_ARCHIVE  — портфолио-интерфейс (этот сайт)", tone: "default" },
-      { type: "text", content: "    React · Tailwind · Framer Motion · Vite", tone: "muted" },
-      { type: "blank" },
-      { type: "text", content: "  ◈ NEURAL_DASHBOARD   — AI-аналитика для продуктовых команд", tone: "default" },
-      { type: "text", content: "    Next.js · TypeScript · LLM API · Charts", tone: "muted" },
-      { type: "blank" },
-      { type: "text", content: "  ◈ EDGE_RUNTIME_UI    — лёгкие PWA с офлайн-синхронизацией", tone: "default" },
-      { type: "text", content: "    React · Service Workers · IndexedDB", tone: "muted" },
-      { type: "blank" },
-      { type: "text", content: "  ▸ Запросите demo: contact", tone: "success" },
-    ],
+    output: () => {
+      const navigated = navigateToSection(SECTION_IDS.projects);
+      return [
+        { type: "text", content: "[ ACTIVE_MODULES ]", tone: "accent" },
+        { type: "blank" },
+        { type: "text", content: "  ◈ COGNITIVE_ARCHIVE  — портфолио-интерфейс (этот сайт)", tone: "default" },
+        { type: "text", content: "    React · Tailwind · Framer Motion · Vite", tone: "muted" },
+        { type: "blank" },
+        { type: "text", content: "  ◈ NEURAL_DASHBOARD   — AI-аналитика для продуктовых команд", tone: "default" },
+        { type: "text", content: "    Next.js · TypeScript · LLM API · Charts", tone: "muted" },
+        { type: "blank" },
+        { type: "text", content: "  ◈ EDGE_RUNTIME_UI    — лёгкие PWA с офлайн-синхронизацией", tone: "default" },
+        { type: "text", content: "    React · Service Workers · IndexedDB", tone: "muted" },
+        { type: "blank" },
+        { type: "text", content: "  ▸ Запросите demo: contact", tone: "success" },
+        { type: "blank" },
+        {
+          type: "text",
+          content: navigated
+            ? "  ▸ Scrolling to #projects..."
+            : "  ▸ Section #projects not found in DOM.",
+          tone: navigated ? "success" : "warn",
+        },
+      ];
+    },
   },
 
   stats: {
@@ -114,16 +130,41 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
   },
 
   contact: {
+    aliases: ["goto contact"],
     description: "Каналы связи",
-    output: [
-      { type: "text", content: "[ COMM_CHANNELS ]", tone: "accent" },
-      { type: "blank" },
-      { type: "link-row", label: "Email", href: "mailto:hello@xodx.dev", display: "hello@xodx.dev" },
-      { type: "link-row", label: "GitHub", href: "https://github.com/xodx", display: "github.com/xodx" },
-      { type: "link-row", label: "Telegram", href: "https://t.me/xodx", display: "@xodx" },
-      { type: "blank" },
-      { type: "text", content: "  Ответ обычно в течение 24h. Шифрование: optional.", tone: "success" },
-    ],
+    output: () => {
+      const navigated = navigateToSection(SECTION_IDS.contact);
+      return [
+        { type: "text", content: "[ COMM_CHANNELS ]", tone: "accent" },
+        { type: "blank" },
+        { type: "link-row", label: "Email", href: "mailto:hello@xodx.dev", display: "hello@xodx.dev" },
+        { type: "link-row", label: "GitHub", href: "https://github.com/xodx", display: "github.com/xodx" },
+        { type: "link-row", label: "Telegram", href: "https://t.me/xodx", display: "@xodx" },
+        { type: "blank" },
+        { type: "text", content: "  Ответ обычно в течение 24h. Шифрование: optional.", tone: "success" },
+        { type: "blank" },
+        {
+          type: "text",
+          content: navigated
+            ? "  ▸ Scrolling to #contact..."
+            : "  ▸ Section #contact not found in DOM.",
+          tone: navigated ? "success" : "warn",
+        },
+      ];
+    },
+  },
+
+  home: {
+    aliases: ["goto home", "top"],
+    description: "Вернуться к hero / началу страницы",
+    output: () => {
+      navigateToSection(SECTION_IDS.hero);
+      return [
+        { type: "text", content: "[ NAV_HOME ]", tone: "accent" },
+        { type: "blank" },
+        { type: "text", content: "  ▸ Returning to archive root...", tone: "success" },
+      ];
+    },
   },
 
   whoami: {

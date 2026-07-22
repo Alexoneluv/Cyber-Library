@@ -411,7 +411,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <div className="relative bg-slate-950 font-mono">
+    <div id="hero" className="relative bg-slate-950 font-mono">
       <WarpFlash active={isWarping} />
       <AnimatePresence mode="wait">
         {!isBootComplete ? (

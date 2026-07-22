@@ -38,9 +38,7 @@ feat/contact-section   ──PR #4──┘
 | #1 | `feat/projects-section` | TASK-001 Projects | ✅ |
 | #4 | `feat/contact-section` | TASK-002 Contact | ✅ |
 
-Последний коммит на GitHub `main`: `eb82094` — integrator handoff.
-
-**Локально:** TASK-007 на ветке `fix/visual-balance` — PR открыт, ждёт merge Integrator.
+Последний коммит на GitHub `main`: `f55b9ff` — TASK-007 merged PR #5.
 
 ---
 
@@ -73,8 +71,8 @@ feat/contact-section   ──PR #4──┘
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `done` | Wave 1 |
-| TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
+| TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `done` ✅ PR #5 | Wave 1 |
+| TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `done` ✅ PR #7 | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
@@ -142,10 +140,12 @@ npm run check after each. Update Handoff Notes.
 ## Handoff Notes
 
 ### Handoff: fix/visual-balance — 2026-07-22
-- **Done:** Hero effects (grid, particles, scanlines, HUD) scoped to first viewport; terminal/projects/contact on clean `bg-slate-950` with cyan accents; `comm-panel` for contact (no terminal scanlines); project cards slate/cyan borders; title glow cyan-primary / purple-secondary; removed root `overflow-hidden` on hero wrapper
-- **Files:** `HeroSection.tsx`, `ProjectsSection.tsx`, `ContactSection.tsx`, `App.tsx`, `index.css`
-- **CI:** pass, bundle unchanged (~112 KB gzip)
-- **Next:** Integrator merge TASK-007 first in Wave 2 order
+- **Done:** Hero effects scoped to first viewport; terminal/projects/contact on clean `bg-slate-950`; cyan accents; removed root `overflow-hidden`
+- **Merged:** PR #5
+
+### Handoff: feat/terminal-nav — 2026-07-22
+- **Done:** Terminal `projects`/`contact`/`home` scroll via `scrollToSection`; section ids `#hero`, `#projects`, `#contact`
+- **Merged:** PR #7 (conflict resolved: keep visual balance layout + nav ids)
 
 ### Integrator merge — 2026-07-22 (Wave 1)
 - **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact
