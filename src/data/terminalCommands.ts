@@ -5,6 +5,8 @@ export type TerminalLine =
   | { type: "stat-row"; label: string; value: string; bar?: number }
   | { type: "link-row"; label: string; href: string; display: string };
 
+import { rebootSystem } from "./bootSession";
+
 export type TerminalCommand = {
   aliases?: string[];
   description: string;
@@ -27,6 +29,7 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
       { type: "text", content: "  whoami     — идентификация", tone: "muted" },
       { type: "text", content: "  neofetch   — системный снимок", tone: "muted" },
       { type: "text", content: "  clear      — очистить терминал", tone: "muted" },
+      { type: "text", content: "  reboot     — перезагрузить систему (replay boot)", tone: "muted" },
       { type: "blank" },
       { type: "text", content: "  Подсказка: на мобильных — быстрые кнопки над строкой ввода.", tone: "success" },
     ],
@@ -192,6 +195,18 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
       { type: "text", content: "[████████████████████] 100%", tone: "success" },
       { type: "text", content: "  Just kidding. Ethical dev only. ✓", tone: "accent" },
     ],
+  },
+
+  reboot: {
+    description: "Перезагрузить систему и повторить boot sequence",
+    output: () => {
+      rebootSystem();
+      return [
+        { type: "text", content: "[ SYS_REBOOT ]", tone: "warn" },
+        { type: "text", content: "  Clearing session cache...", tone: "muted" },
+        { type: "text", content: "  Re-initializing COGNITIVE_ARCHIVE...", tone: "accent" },
+      ];
+    },
   },
 };
 

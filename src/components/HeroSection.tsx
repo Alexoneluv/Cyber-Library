@@ -12,6 +12,7 @@ import {
   SystemTicker,
   WarpFlash,
 } from "./CyberEffects";
+import { isBootSessionComplete, markBootComplete } from "../data/bootSession";
 import { useIsCoarsePointer, useReducedMotion } from "../hooks/useReducedMotion";
 
 /* ─────────────────────────────────────────────
@@ -390,12 +391,13 @@ export default function HeroSection() {
   const particleCount = reducedMotion || coarsePointer ? 6 : 12;
   const [particles] = useState(() => createParticles(particleCount));
 
-  const [isBootComplete, setIsBootComplete] = useState(false);
+  const [isBootComplete, setIsBootComplete] = useState(() => isBootSessionComplete());
   const [isWarping, setIsWarping] = useState(false);
 
   const handleInitialize = useCallback(() => {
     setIsWarping(true);
     window.setTimeout(() => {
+      markBootComplete();
       setIsBootComplete(true);
       setIsWarping(false);
     }, WARP_DELAY_MS);

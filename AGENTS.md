@@ -68,7 +68,7 @@ Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
 |----|------|-------|--------|--------|---------|
 | TASK-001 | Projects section | UI | `feat/projects-section` | `ready` | — |
 | TASK-002 | Contact section | UI | `feat/contact-section` | `ready` | — |
-| TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `ready` | — |
+| TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `done` | — |
 | TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `done` | — |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | TASK-003 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
@@ -106,6 +106,12 @@ Integrator merges PRs in this order (lowest conflict risk first):
 - Automations guide: `.cursor/automations/README.md`
 - **Next:** Launch 4 parallel Cloud Agents (TASK-001–004)
 
+### Handoff: feat/boot-skip — 2026-07-22
+- **Done:** Return visitors skip boot screen via `sessionStorage` key `xodx_boot_complete`. Initialize click persists session; mount reads key. Terminal `reboot` command clears session and reloads to replay boot.
+- **Files:** `src/data/bootSession.ts`, `src/components/HeroSection.tsx`, `src/data/terminalCommands.ts`
+- **CI:** pass, bundle +0 KB gzip (110.88 KB gzip)
+- **Next:** TASK-005 smoke tests can assert boot skip behavior
+
 ---
 
 ## Blocked
@@ -129,7 +135,7 @@ Placeholder URLs in `src/data/terminalCommands.ts` until then.
 ### Next (via Task Queue above)
 - [ ] TASK-001 Projects section
 - [ ] TASK-002 Contact section
-- [ ] TASK-003 Boot skip
+- [x] TASK-003 Boot skip
 - [x] TASK-004 SEO meta
 - [ ] TASK-005 Vitest
 - [ ] TASK-006 Real links (blocked)
