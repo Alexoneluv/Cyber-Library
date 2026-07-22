@@ -1,80 +1,148 @@
-# AGENTS.md — XODX Portfolio
+# AGENTS.md — Cyber-Library (XODX Portfolio)
 
-Instructions for AI agents continuing development autonomously.
+Single source of truth for all autonomous agents.
 
 ## Project Summary
 
-Sci-Fi portfolio site for **XODX** — React SPA with boot screen, hero HUD, and interactive terminal.
+Sci-Fi portfolio SPA: boot screen → hero HUD → interactive terminal.
 
-**Run locally:**
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
+npm run check        # lint + typecheck + build
 ```
 
-**Verify before finishing:**
-```bash
-npm run check
+Repo: `https://github.com/Alexoneluv/Cyber-Library`
+
+---
+
+## Multi-Agent System
+
+| Role | Prompt file | Zone |
+|------|-------------|------|
+| UI Agent | `.cursor/agents/ui-*.md` | components, CSS, layout |
+| Features Agent | `.cursor/agents/features-*.md` | data, hooks, boot logic |
+| Quality Agent | `.cursor/agents/quality-*.md` | SEO, tests, CI |
+| Integrator | `.cursor/agents/integrator.md` | merge PRs, AGENTS.md |
+
+**Rules:** `.cursor/rules/` (always apply)  
+**Automations:** `.cursor/automations/README.md`
+
+### Launch parallel Cloud Agents (copy-paste)
+
+Agent 1:
+```
+Read AGENTS.md and .cursor/agents/ui-projects.md and all .cursor/rules/
+Execute TASK-001 on branch feat/projects-section. npm run check. Open PR. Do not merge.
 ```
 
-## Roadmap
+Agent 2:
+```
+Read AGENTS.md and .cursor/agents/ui-contact.md and all .cursor/rules/
+Execute TASK-002 on branch feat/contact-section. npm run check. Open PR. Do not merge.
+```
+
+Agent 3:
+```
+Read AGENTS.md and .cursor/agents/features-boot-skip.md and all .cursor/rules/
+Execute TASK-003 on branch feat/boot-skip. npm run check. Open PR. Do not merge.
+```
+
+Agent 4:
+```
+Read AGENTS.md and .cursor/agents/quality-seo.md and all .cursor/rules/
+Execute TASK-004 on branch feat/seo-meta. npm run check. Open PR. Do not merge.
+```
+
+Integrator (after CI green):
+```
+Read AGENTS.md and .cursor/agents/integrator.md
+Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
+```
+
+---
+
+## Task Queue
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-001 | Projects section | UI | `feat/projects-section` | `ready` | — |
+| TASK-002 | Contact section | UI | `feat/contact-section` | `ready` | — |
+| TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `ready` | — |
+| TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `ready` | — |
+| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | TASK-003 |
+| TASK-006 | Real contact links | — | — | `blocked` | user URLs |
+
+**Status values:** `ready` → `in_progress` → `done` | `blocked`
+
+---
+
+## Merge Order
+
+Integrator merges PRs in this order (lowest conflict risk first):
+
+1. TASK-004 `feat/seo-meta`
+2. TASK-003 `feat/boot-skip`
+3. TASK-001 `feat/projects-section`
+4. TASK-002 `feat/contact-section`
+5. TASK-005 `test/smoke`
+
+---
+
+## Handoff Notes
+
+<!-- Agents append here after each PR -->
+
+### Initial setup — 2026-07-22
+- GitHub repo live: `Alexoneluv/Cyber-Library`
+- CI workflow: `.github/workflows/ci.yml`
+- Multi-agent prompts: `.cursor/agents/`
+- Automations guide: `.cursor/automations/README.md`
+- **Next:** Launch 4 parallel Cloud Agents (TASK-001–004)
+
+---
+
+## Blocked
+
+| ID | Reason | User action needed |
+|----|--------|-------------------|
+| TASK-006 | Real contact URLs | Provide email, GitHub, Telegram in chat |
+
+Placeholder URLs in `src/data/terminalCommands.ts` until then.
+
+---
+
+## Roadmap (history)
 
 ### Done
-- [x] Boot screen with typewriter logs + initialize button
-- [x] Hero section with glitch title, grid, particles
-- [x] Interactive terminal with commands (`help`, `about`, `skills`, etc.)
-- [x] CyberEffects components (Scanline, HudFrame, Ticker, WarpFlash, BootProgress)
+- [x] Boot screen, hero, terminal, CyberEffects
 - [x] ESLint + CI + Cursor rules
+- [x] Terminal animations, reduced-motion hooks
+- [x] GitHub push + multi-agent infrastructure
 
-### In Progress / Next Up
-- [x] **Wire CyberEffects into HeroSection** — scanlines, HUD corners, system ticker, warp flash on init, boot progress bar
-- [x] **Terminal animations** — processing indicator, staggered output, animated stat bars, shake on error
-- [x] **Integrate `useReducedMotion` / `useIsCoarsePointer`** — reduce particles/effects on mobile & reduced-motion
-- [ ] **Projects section** — visual cards below terminal (lazy-loaded)
-- [ ] **Contact section** — styled links matching terminal `contact` command data
-- [ ] **sessionStorage boot skip** — return visitors skip boot screen
-- [ ] **SEO meta** — og:title, description, favicon
-- [ ] **Vitest smoke tests** — terminal command resolver, boot state
-- [ ] **Real contact links** — replace placeholder URLs in `src/data/terminalCommands.ts`
+### Next (via Task Queue above)
+- [ ] TASK-001 Projects section
+- [ ] TASK-002 Contact section
+- [ ] TASK-003 Boot skip
+- [ ] TASK-004 SEO meta
+- [ ] TASK-005 Vitest
+- [ ] TASK-006 Real links (blocked)
 
-### Future Ideas
-- PWA (vite-plugin-pwa) for offline/install
-- i18n RU/EN toggle via terminal command `lang`
-- Sound effects (opt-in, muted by default)
-- Cloud Agent scheduled lint/fix passes
+### Future
+- PWA, i18n, sound effects (opt-in)
 
-## Key Files
-
-| File | Purpose |
-|------|---------|
-| `src/components/HeroSection.tsx` | Boot + main hero UI |
-| `src/components/TerminalPrompt.tsx` | Interactive terminal |
-| `src/components/CyberEffects.tsx` | Reusable visual effects |
-| `src/data/terminalCommands.ts` | Terminal content — edit copy here |
-| `src/hooks/useReducedMotion.ts` | A11y + performance hooks |
-| `src/index.css` | Tailwind + keyframe animations |
-| `.cursor/rules/` | Agent coding standards |
-
-## Content to Replace (needs user input eventually)
-
-In `src/data/terminalCommands.ts`:
-- `hello@xodx.dev` — real email
-- `https://github.com/xodx` — real GitHub
-- `https://t.me/xodx` — real Telegram
-
-Use placeholders until user provides real values; do not invent personal data.
+---
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) runs on push/PR to `main`:
-1. `npm run lint`
-2. `npm run typecheck`
-3. `npm run build`
-4. Bundle size check (JS gzip ≤ 200 KB)
+`.github/workflows/ci.yml` on push/PR to `main`:
+1. lint 2. typecheck 3. build 4. bundle size ≤ 200 KB gzip
+
+---
 
 ## Agent Notes
 
-- Prefer CSS animations for ambient effects; Framer for transitions
-- Keep Russian UI copy consistent with cyber-terminal tone
-- Don't add dependencies without strong justification
-- Update this file when completing roadmap items
+- Sci-Fi tone, `font-mono`, purple-500 / cyan-400
+- Prefer CSS animations; Framer for transitions
+- `npm run check` before every PR
+- Update this file when completing tasks

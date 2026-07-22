@@ -1,48 +1,42 @@
 ---
-description: Autonomous agent workflow — continue development without user input
+description: Multi-agent autonomous workflow — handoffs, PRs, quality gates
 alwaysApply: true
 ---
 
-# Autonomous Development Protocol
+# Multi-Agent Protocol
 
-When continuing work without the user, follow this loop:
+## Before starting
 
-## 1. Read Context First
-- `AGENTS.md` — roadmap, priorities, done/not-done
-- Recent changes in `src/` before editing
+1. Read `AGENTS.md` — Task Queue, Handoff Notes, Blocked
+2. Read your prompt in `.cursor/agents/<your-task>.md` if assigned
+3. Confirm task status is `ready` (not `in_progress` by another agent)
 
-## 2. Pick Next Task
-Work top-down from **AGENTS.md → Roadmap**. Prefer:
-1. Incomplete items marked `[ ]`
-2. Integrations started but not wired (e.g. CyberEffects in HeroSection)
-3. UX polish that matches Sci-Fi theme
-4. Tests/CI hardening only when features are stable
+## Work loop
 
-## 3. Implement
-- Minimal focused diff; match existing code style
-- Update `AGENTS.md` checklist when completing a roadmap item
-- Run `npm run check` before marking done
+1. Create branch from latest `main`: `git fetch origin && git checkout -b feat/<slug> origin/main`
+2. Implement only your ownership zone (see `agent-ownership.mdc`)
+3. Run `npm run check` — must pass
+4. Update `AGENTS.md`: mark task `done`, write Handoff Notes
+5. Commit, push, open PR — **do not merge**
 
-## 4. Self-Review
-- No ESLint errors; warnings only if unavoidable (document why)
-- Build passes; bundle size within CI budget
-- Mobile + reduced-motion still work
+## Handoff format (append to AGENTS.md)
 
-## 5. Commit Message Style (when user asks to commit)
-```
-feat: add project gallery section
-fix: terminal processing animation on mobile
-refactor: extract boot screen into separate file
+```markdown
+### Handoff: feat/<slug> — YYYY-MM-DD
+- **Done:** ...
+- **Files:** ...
+- **CI:** pass, bundle +X KB gzip
+- **Next:** ...
 ```
 
-## Escalate to User Only When
-- Need real URLs/credentials (email, GitHub, Telegram)
-- Architectural fork (e.g. switch to Next.js)
-- Git remote / deploy target unknown
+## Escalate to user only when
 
-## Commands Reference
-```bash
-npm run dev      # local dev server
-npm run check    # lint + typecheck + build
-npm run lint:fix # auto-fix ESLint issues
-```
+- Blocked item in AGENTS.md (real URLs, credentials)
+- Architectural change
+- `npm run check` fails after 2 fix attempts
+
+## Integrator-only
+
+- Merge PRs when CI green (order in AGENTS.md Merge Order)
+- Resolve conflicts preserving Sci-Fi style
+- Never merge failing CI

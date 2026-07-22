@@ -1,0 +1,34 @@
+---
+description: File ownership zones — prevents parallel agents from conflicting
+alwaysApply: true
+---
+
+# Agent Ownership Zones
+
+When working in parallel, **only edit files in your zone**. If another zone is required, note it in AGENTS.md Handoff Notes and stop.
+
+| Zone | Owner | Paths |
+|------|-------|-------|
+| UI | UI Agent | `src/components/**`, `src/index.css`, `src/App.tsx` (layout only) |
+| Features | Features Agent | `src/data/**`, `src/hooks/**`, boot/session logic in `HeroSection.tsx` |
+| Quality | Quality Agent | `index.html`, `public/**`, `tests/**`, `vite.config.ts`, `vitest.config.ts` |
+| Integrator | Integrator Agent | `AGENTS.md`, `.github/**`, merge conflict resolution |
+
+## Shared files — coordination rules
+
+| File | Rule |
+|------|------|
+| `src/App.tsx` | UI adds sections; Features does not touch unless handoff says so |
+| `src/components/HeroSection.tsx` | Features owns boot/sessionStorage; UI owns visual effects |
+| `package.json` | Quality Agent only (test deps); others escalate |
+
+## Branch naming
+
+```
+feat/<slug>     — new feature
+fix/<slug>      — bug fix
+test/<slug>     — tests only
+chore/<slug>    — tooling, docs in AGENTS.md
+```
+
+One branch = one task = one PR. Never push directly to `main`.
