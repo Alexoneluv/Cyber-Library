@@ -76,10 +76,15 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(168, 85, 247, 0.03) 2px,
-      rgba(168, 85, 247, 0.03) 4px
+      rgba(168, 85, 247, 0.02) 2px,
+      rgba(168, 85, 247, 0.02) 4px
     );
     z-index: 1;
+  }
+
+  /* Contact block — no purple scanlines (terminal-panel uses them) */
+  .comm-panel::before {
+    content: none;
   }
 
   .terminal-scroll {
@@ -220,8 +225,8 @@
 
   .title-glow {
     text-shadow:
-      0 0 20px rgba(168, 85, 247, 0.35),
-      0 0 40px rgba(34, 211, 238, 0.15);
+      0 0 16px rgba(34, 211, 238, 0.25),
+      0 0 32px rgba(168, 85, 247, 0.2);
     animation: title-breathe 3s ease-in-out infinite;
   }
 
@@ -229,13 +234,13 @@
     0%,
     100% {
       text-shadow:
-        0 0 20px rgba(168, 85, 247, 0.35),
-        0 0 40px rgba(34, 211, 238, 0.15);
+        0 0 16px rgba(34, 211, 238, 0.25),
+        0 0 32px rgba(168, 85, 247, 0.2);
     }
     50% {
       text-shadow:
-        0 0 28px rgba(168, 85, 247, 0.55),
-        0 0 56px rgba(34, 211, 238, 0.3);
+        0 0 22px rgba(34, 211, 238, 0.35),
+        0 0 40px rgba(168, 85, 247, 0.28);
     }
   }
 

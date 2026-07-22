@@ -4,7 +4,7 @@ Single source of truth for all autonomous agents.
 
 ## Project Summary
 
-Sci-Fi portfolio SPA: boot screen → hero HUD → interactive terminal.
+Sci-Fi portfolio SPA: boot screen → hero HUD → interactive terminal → projects → contact.
 
 ```bash
 npm install
@@ -16,164 +16,167 @@ Repo: `https://github.com/Alexoneluv/Cyber-Library`
 
 ---
 
+## Что такое Merge (для человека)
+
+```
+feat/projects-section  ──PR #1──┐
+feat/boot-skip         ──PR #2──┤
+feat/seo-meta          ──PR #3──┼──►  main  (главная ветка = рабочий сайт)
+feat/contact-section   ──PR #4──┘
+```
+
+- **PR (Pull Request)** — предложение «влить мои изменения в main»
+- **Merge** — GitHub принимает PR, код попадает в `main`
+- **После merge** — все видят одну общую версию на `main`
+
+### Статус merge (2026-07-22): ✅ ВЫПОЛНЕН
+
+| PR | Ветка | Задача | В main? |
+|----|-------|--------|---------|
+| #3 | `feat/seo-meta` | TASK-004 SEO | ✅ |
+| #2 | `feat/boot-skip` | TASK-003 Boot skip | ✅ |
+| #1 | `feat/projects-section` | TASK-001 Projects | ✅ |
+| #4 | `feat/contact-section` | TASK-002 Contact | ✅ |
+
+Последний коммит на GitHub `main`: `eb82094` — integrator handoff.
+
+**Локально:** есть незакоммиченный fix visual balance (TASK-007) — нужен commit + push.
+
+---
+
 ## Multi-Agent System
 
 | Role | Prompt file | Zone |
 |------|-------------|------|
 | UI Agent | `.cursor/agents/ui-*.md` | components, CSS, layout |
 | Features Agent | `.cursor/agents/features-*.md` | data, hooks, boot logic |
-| Quality Agent | `.cursor/agents/quality-*.md` | SEO, tests, CI |
+| Quality Agent | `.cursor/agents/quality-*.md` | SEO, tests, a11y, CI |
 | Integrator | `.cursor/agents/integrator.md` | merge PRs, AGENTS.md |
 
 **Rules:** `.cursor/rules/` (always apply)  
 **Automations:** `.cursor/automations/README.md`
 
-### Launch parallel Cloud Agents (copy-paste)
+---
 
-Agent 1:
-```
-Read AGENTS.md and .cursor/agents/ui-projects.md and all .cursor/rules/
-Execute TASK-001 on branch feat/projects-section. npm run check. Open PR. Do not merge.
-```
+## Task Queue — Wave 1 (DONE)
 
-Agent 2:
-```
-Read AGENTS.md and .cursor/agents/ui-contact.md and all .cursor/rules/
-Execute TASK-002 on branch feat/contact-section. npm run check. Open PR. Do not merge.
-```
-
-Agent 3:
-```
-Read AGENTS.md and .cursor/agents/features-boot-skip.md and all .cursor/rules/
-Execute TASK-003 on branch feat/boot-skip. npm run check. Open PR. Do not merge.
-```
-
-Agent 4:
-```
-Read AGENTS.md and .cursor/agents/quality-seo.md and all .cursor/rules/
-Execute TASK-004 on branch feat/seo-meta. npm run check. Open PR. Do not merge.
-```
-
-Integrator (after CI green):
-```
-Read AGENTS.md and .cursor/agents/integrator.md
-Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
-```
+| ID | Task | Status |
+|----|------|--------|
+| TASK-001 | Projects section | `done` ✅ merged PR #1 |
+| TASK-002 | Contact section | `done` ✅ merged PR #4 |
+| TASK-003 | Boot skip | `done` ✅ merged PR #2 |
+| TASK-004 | SEO meta | `done` ✅ merged PR #3 |
 
 ---
 
-## Task Queue
+## Task Queue — Wave 2 (ACTIVE — запускайте агентов)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-001 | Projects section | UI | `feat/projects-section` | `done` | — |
-| TASK-002 | Contact section | UI | `feat/contact-section` | `done` | — |
-| TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `done` | — |
-| TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `done` | — |
-| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | TASK-003 |
+| TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `ready` | Wave 1 |
+| TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
+| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
+| TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
 
+### Wave 2 Merge Order (Integrator)
+
+1. TASK-007 `fix/visual-balance` — CSS/layout, low conflict
+2. TASK-008 `feat/terminal-nav` — data + hooks
+3. TASK-009 `feat/a11y-pass` — scattered a11y fixes
+4. TASK-005 `test/smoke` — last (CI + test deps)
+
 ---
 
-## Merge Order
+## Launch Wave 2 — 4 Cloud Agents параллельно
 
-Integrator merges PRs in this order (lowest conflict risk first):
+**Общее для всех:** base branch = `main`, не merge в main.
 
-1. TASK-004 `feat/seo-meta`
-2. TASK-003 `feat/boot-skip`
-3. TASK-001 `feat/projects-section`
-4. TASK-002 `feat/contact-section`
-5. TASK-005 `test/smoke`
+### Agent A — UI (TASK-007)
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/visual-balance
+
+Read AGENTS.md, .cursor/agents/ui-visual-balance.md, all .cursor/rules/
+Execute TASK-007. npm run check. Open PR. Do not merge.
+```
+
+### Agent B — Features (TASK-008)
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/terminal-nav
+
+Read AGENTS.md, .cursor/agents/features-terminal-nav.md, all .cursor/rules/
+Execute TASK-008. Add id anchors to sections if needed. npm run check. Open PR. Do not merge.
+```
+
+### Agent C — Quality (TASK-005)
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch test/smoke
+
+Read AGENTS.md, .cursor/agents/quality-vitest.md, all .cursor/rules/
+Execute TASK-005. Add npm run test to CI. npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Agent D — Quality (TASK-009)
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/a11y-pass
+
+Read AGENTS.md, .cursor/agents/quality-a11y-audit.md, all .cursor/rules/
+Execute TASK-009. npm run check. Open PR. Do not merge.
+```
+
+### Integrator (когда PR зелёные)
+```
+Read AGENTS.md and .cursor/agents/integrator.md
+Merge Wave 2 PRs in Merge Order: visual-balance → terminal-nav → a11y-pass → smoke.
+npm run check after each. Update Handoff Notes.
+```
 
 ---
 
 ## Handoff Notes
 
-<!-- Agents append here after each PR -->
-
-### Integrator merge — 2026-07-22
-- **Merged (Merge Order):** PR #3 `feat/seo-meta` → PR #2 `feat/boot-skip` → PR #1 `feat/projects-section` → PR #4 `feat/contact-section`
-- **Conflicts resolved:** `AGENTS.md` (task statuses + handoff notes); `App.tsx` (lazy `ProjectsSection` + `ContactSection` layout)
-- **CI:** `npm run check` pass after each merge on `main`
-- **Bundle:** 111.91 KB gzip JS (+ ProjectsSection lazy chunk 1.77 KB gzip)
-- **Next:** TASK-005 `test/smoke` (depends on TASK-003, now merged); TASK-006 blocked on user URLs
-
-### Handoff: feat/seo-meta — 2026-07-22
-- **Done:** SEO title, description, Open Graph tags in `index.html`; `public/favicon.svg` (purple/cyan sci-fi icon) linked via `<link rel="icon">`
-- **Files:** `index.html`, `public/favicon.svg`, `AGENTS.md`
-- **CI:** pass, bundle +0 KB gzip (meta/favicon only)
-- **Next:** Integrator merge TASK-004 first per Merge Order
-
-### Handoff: feat/boot-skip — 2026-07-22
-- **Done:** Return visitors skip boot screen via `sessionStorage` key `xodx_boot_complete`. Initialize click persists session; mount reads key. Terminal `reboot` command clears session and reloads to replay boot.
-- **Files:** `src/data/bootSession.ts`, `src/components/HeroSection.tsx`, `src/data/terminalCommands.ts`
-- **CI:** pass, bundle +0 KB gzip (110.88 KB gzip)
-- **Next:** TASK-005 smoke tests can assert boot skip behavior
+### Integrator merge — 2026-07-22 (Wave 1)
+- **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact
+- **CI:** pass, bundle ~112 KB gzip
+- **Next:** Wave 2 (TASK-005, 007, 008, 009)
 
 ### Handoff: feat/projects-section — 2026-07-22
-- **Done:** Lazy-loaded `ProjectsSection` below hero/terminal with 3 Sci-Fi HUD project cards (data mirrors `projects` terminal command), responsive grid, `useReducedMotion()` for hover/scroll animations
-- **Files:** `src/components/ProjectsSection.tsx` (new), `src/App.tsx` (lazy `Suspense` import)
-- **CI:** pass, main bundle 111.29 KB gzip (+ lazy chunk ProjectsSection 1.77 KB gzip)
-- **Next:** Integrator merge per Merge Order; TASK-002 contact section can follow
+- Lazy ProjectsSection, 3 HUD cards, 111.29 KB gzip main
 
 ### Handoff: feat/contact-section — 2026-07-22
-- **Done:** Contact section with terminal-style link rows (email, GitHub, Telegram) sourced from `terminalCommands.ts`; header `COMM_CHANNELS // OPEN`; placed in `App.tsx` below projects section.
-- **Files:** `src/components/ContactSection.tsx`, `src/App.tsx`
-- **CI:** pass, bundle 111.04 KB gzip JS
-- **Next:** TASK-006 for real URLs when user provides them
+- ContactSection from terminalCommands data
 
-### Initial setup — 2026-07-22
-- GitHub repo live: `Alexoneluv/Cyber-Library`
-- CI workflow: `.github/workflows/ci.yml`
-- Multi-agent prompts: `.cursor/agents/`
-- Automations guide: `.cursor/automations/README.md`
-- **Next:** Launch 4 parallel Cloud Agents (TASK-001–004)
+### Handoff: feat/boot-skip — 2026-07-22
+- sessionStorage `xodx_boot_complete`, `reboot` command
+
+### Handoff: feat/seo-meta — 2026-07-22
+- OG tags + favicon.svg
 
 ---
 
 ## Blocked
 
-| ID | Reason | User action needed |
-|----|--------|-------------------|
-| TASK-006 | Real contact URLs | Provide email, GitHub, Telegram in chat |
-
-Placeholder URLs in `src/data/terminalCommands.ts` until then.
-
----
-
-## Roadmap (history)
-
-### Done
-- [x] Boot screen, hero, terminal, CyberEffects
-- [x] ESLint + CI + Cursor rules
-- [x] Terminal animations, reduced-motion hooks
-- [x] GitHub push + multi-agent infrastructure
-- [x] TASK-001 Projects section
-- [x] TASK-002 Contact section
-- [x] TASK-003 Boot skip (sessionStorage)
-- [x] TASK-004 SEO meta + favicon
-
-### Next (via Task Queue above)
-- [ ] TASK-005 Vitest smoke tests
-- [ ] TASK-006 Real links (blocked)
-
-### Future
-- PWA, i18n, sound effects (opt-in)
+| ID | Reason | User action |
+|----|--------|-------------|
+| TASK-006 | Real contact URLs | Provide email, GitHub, Telegram |
 
 ---
 
 ## CI
 
-`.github/workflows/ci.yml` on push/PR to `main`:
-1. lint 2. typecheck 3. build 4. bundle size ≤ 200 KB gzip
+`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → build → bundle ≤ 200 KB gzip
 
 ---
 
 ## Agent Notes
 
-- Sci-Fi tone, `font-mono`, purple-500 / cyan-400
-- Prefer CSS animations; Framer for transitions
+- Sci-Fi tone, `font-mono`, purple-500 / cyan-400 (balanced — not all purple)
 - `npm run check` before every PR
+- One branch = one task = one PR
 - Update this file when completing tasks

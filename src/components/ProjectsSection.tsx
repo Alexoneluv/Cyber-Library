@@ -80,7 +80,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
     <motion.article
       variants={cardVariants}
       whileHover={reducedMotion ? undefined : { y: -4, transition: { duration: 0.2 } }}
-      className="group relative flex flex-col rounded-lg border border-purple-500/25 bg-slate-950/80 p-5 shadow-[0_0_30px_rgba(168,85,247,0.08),inset_0_0_40px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-shadow hover:border-cyan-400/35 hover:shadow-[0_0_40px_rgba(34,211,238,0.12)] sm:p-6"
+      className="group relative flex flex-col rounded-lg border border-slate-700/50 bg-slate-950/90 p-5 shadow-[0_0_20px_rgba(34,211,238,0.06),inset_0_0_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-shadow hover:border-cyan-400/35 hover:shadow-[0_0_30px_rgba(34,211,238,0.12)] sm:p-6"
     >
       <HudCorners />
 

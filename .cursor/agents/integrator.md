@@ -18,11 +18,14 @@
 
 ## Merge order (default)
 
-1. `feat/seo-meta` (TASK-004)
-2. `feat/boot-skip` (TASK-003)
-3. `feat/projects-section` (TASK-001)
-4. `feat/contact-section` (TASK-002)
-5. `test/smoke` (TASK-005)
+Wave 2 (current):
+1. `fix/visual-balance` (TASK-007)
+2. `feat/terminal-nav` (TASK-008)
+3. `feat/a11y-pass` (TASK-009)
+4. `test/smoke` (TASK-005)
+
+Wave 1 (completed):
+1. `feat/seo-meta` → 2. `feat/boot-skip` → 3. `feat/projects-section` → 4. `feat/contact-section`
 
 ## Do NOT
 

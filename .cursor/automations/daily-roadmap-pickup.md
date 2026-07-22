@@ -12,7 +12,7 @@ Read these files from the repo `Alexoneluv/Cyber-Library` on branch `main`:
 
 1. Fetch latest `main`
 2. Read AGENTS.md Task Queue
-3. Pick the **first task** with status `ready` (not `in_progress`, not `blocked`, not `done`)
+3. Pick the **first task** with status `ready` in **Wave 2** Task Queue (TASK-007, 008, 005, or 009 — skip `blocked`)
 4. If no ready tasks: run `npm run check`, update Handoff Notes with status report, stop
 5. If a task is ready:
    - Set its status to `in_progress` in AGENTS.md (commit to new branch)

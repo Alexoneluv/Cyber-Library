@@ -99,7 +99,7 @@ function GridBackground({ animate = true }: { animate?: boolean }) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-0 opacity-30 ${animate ? "grid-drift" : ""}`}
+      className={`pointer-events-none absolute inset-0 opacity-20 ${animate ? "grid-drift" : ""}`}
       style={{
         backgroundImage: `
           linear-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 1px),
@@ -329,53 +329,60 @@ type MainInterfaceProps = {
 
 function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
   return (
-    <motion.section
-      className="relative flex min-h-screen flex-col items-center overflow-hidden"
+    <motion.div
+      className="flex flex-col"
       variants={heroVariants}
       initial="hidden"
       animate="visible"
     >
-      <GridBackground animate={effectsEnabled} />
-      <FloatingParticles particles={particles} enabled={effectsEnabled} />
-      <ScanlineOverlay intensity="low" />
+      {/* Hero viewport — effects only here, not on terminal / below */}
+      <section className="relative flex min-h-screen flex-col items-center overflow-hidden">
+        <GridBackground animate={effectsEnabled} />
+        <FloatingParticles particles={particles} enabled={effectsEnabled} />
+        <ScanlineOverlay intensity="low" />
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-4 top-4 bottom-auto h-[calc(100vh-2rem)] border border-purple-500/20 shadow-[inset_0_0_30px_rgba(168,85,247,0.08)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]"
-      />
-      <HudFrame className="inset-x-4 top-4 h-[calc(100vh-2rem)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-4 top-4 bottom-auto h-[calc(100vh-2rem)] border border-purple-500/20 shadow-[inset_0_0_30px_rgba(168,85,247,0.08)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]"
+        />
+        <HudFrame className="inset-x-4 top-4 h-[calc(100vh-2rem)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]" />
 
-      <div className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-6 pb-16 text-center">
-        <motion.p
-          variants={itemVariants}
-          className="mb-4 text-xs tracking-[0.35em] text-purple-500/70 uppercase sm:text-sm"
-        >
-          Archive Node // Online
-        </motion.p>
+        <div className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-6 pb-16 text-center">
+          <motion.p
+            variants={itemVariants}
+            className="mb-4 text-xs tracking-[0.35em] text-purple-500/70 uppercase sm:text-sm"
+          >
+            Archive Node // Online
+          </motion.p>
 
-        <GlitchTitle />
+          <GlitchTitle />
 
-        <motion.p
-          variants={itemVariants}
-          className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400/80 sm:text-base"
-        >
-          CORE INTERFACE // WEB ARCHITECT &amp; AI INTEGRATOR
-        </motion.p>
+          <motion.p
+            variants={itemVariants}
+            className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400/80 sm:text-base"
+          >
+            CORE INTERFACE // WEB ARCHITECT &amp; AI INTEGRATOR
+          </motion.p>
 
-        <motion.div
-          variants={itemVariants}
-          className="mt-10 flex items-center gap-3 text-xs text-slate-500"
-        >
-          <span className="status-pulse inline-block h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-          <span>SYSTEM STATUS: NOMINAL</span>
-        </motion.div>
+          <motion.div
+            variants={itemVariants}
+            className="mt-10 flex items-center gap-3 text-xs text-slate-500"
+          >
+            <span className="status-pulse inline-block h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+            <span>SYSTEM STATUS: NOMINAL</span>
+          </motion.div>
 
-        <ScrollHint />
+          <ScrollHint />
+        </div>
+
+        <SystemTicker />
+      </section>
+
+      {/* Terminal — clean slate background, no purple grid bleed */}
+      <div className="relative z-10 border-t border-slate-800/80 bg-slate-950">
+        <TerminalPrompt />
       </div>
-
-      <SystemTicker />
-      <TerminalPrompt />
-    </motion.section>
+    </motion.div>
   );
 }
 

@@ -57,7 +57,7 @@ export default function ContactSection() {
 
       <motion.div
         variants={itemVariants}
-        className="terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm"
+        className="comm-panel relative overflow-hidden rounded-lg border border-cyan-400/20 bg-slate-950/95 shadow-[0_0_30px_rgba(34,211,238,0.08),inset_0_0_40px_rgba(0,0,0,0.4)]"
       >
         <span
           aria-hidden
