@@ -127,6 +127,7 @@ export default function ProjectsSection() {
 
   return (
     <motion.section
+      id="projects"
       aria-labelledby="projects-heading"
       className="relative border-t border-purple-500/10 bg-slate-950 px-4 py-16 font-mono sm:px-6 sm:py-20"
       variants={sectionVariants}
@@ -136,7 +137,7 @@ export default function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center sm:mb-12">
-          <p className="mb-2 text-xs tracking-[0.35em] text-purple-500/60 uppercase">
+          <p className="mb-2 text-xs tracking-[0.35em] text-purple-400/80 uppercase">
             Archive Modules
           </p>
           <h2
@@ -161,7 +162,7 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-slate-600 uppercase">
+        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
           ▸ Запросите demo: contact
         </p>
       </div>

@@ -76,7 +76,7 @@ feat/contact-section   ──PR #4──┘
 | TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `ready` | Wave 1 |
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
-| TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
+| TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `done` | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
@@ -140,6 +140,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/a11y-pass — 2026-07-22
+- **Done:** Skip-to-terminal link, global focus-visible rings, 44px touch targets on terminal quick buttons/links, aria-labelledby on hero/terminal/projects/contact, terminal log aria-live, reduced-motion guards on terminal animations, contrast bumps on muted purple/slate text.
+- **Files:** `src/index.css`, `src/App.tsx`, `src/components/TerminalPrompt.tsx`, `src/components/HeroSection.tsx`, `src/components/ProjectsSection.tsx`, `src/components/ContactSection.tsx`
+- **CI:** pass, bundle 112.19 KB gzip
+- **Next:** TASK-005 smoke tests can cover skip link and terminal keyboard
 
 ### Integrator merge — 2026-07-22 (Wave 1)
 - **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact

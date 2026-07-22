@@ -36,6 +36,7 @@ export default function ContactSection() {
 
   return (
     <motion.section
+      id="contact"
       className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-20 pt-4 sm:px-6"
       aria-labelledby="contact-heading"
       initial={reducedMotion ? false : "hidden"}
@@ -46,7 +47,7 @@ export default function ContactSection() {
       <motion.div variants={itemVariants} className="mb-4 flex items-center justify-between gap-4">
         <h2
           id="contact-heading"
-          className="text-xs tracking-[0.3em] text-purple-500/60 uppercase"
+          className="mb-4 text-xs tracking-[0.3em] text-purple-400/80 uppercase"
         >
           COMM_CHANNELS // OPEN
         </h2>
@@ -103,7 +104,7 @@ export default function ContactSection() {
                 href={line.href}
                 target={line.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={line.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="min-h-[44px] min-w-[44px] py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
               >
                 {line.display}
               </a>

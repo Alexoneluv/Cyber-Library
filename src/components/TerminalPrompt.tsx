@@ -61,7 +61,15 @@ function AnimatedStatBar({ value }: { value: number }) {
   );
 }
 
-function OutputLine({ line, index }: { line: TerminalLine; index: number }) {
+function OutputLine({
+  line,
+  index,
+  reducedMotion,
+}: {
+  line: TerminalLine;
+  index: number;
+  reducedMotion: boolean;
+}) {
   if (line.type === "blank") {
     return <div className="h-3" aria-hidden />;
   }
@@ -70,9 +78,13 @@ function OutputLine({ line, index }: { line: TerminalLine; index: number }) {
     return (
       <motion.div
         className="flex flex-wrap gap-2 py-1"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: index * 0.04, duration: 0.25 }}
+        {...(reducedMotion
+          ? {}
+          : {
+              initial: { opacity: 0, scale: 0.95 },
+              animate: { opacity: 1, scale: 1 },
+              transition: { delay: index * 0.04, duration: 0.25 },
+            })}
       >
         {line.tags.map((tag) => (
           <span
@@ -90,9 +102,13 @@ function OutputLine({ line, index }: { line: TerminalLine; index: number }) {
     return (
       <motion.div
         className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-0.5 sm:grid-cols-[140px_1fr_auto]"
-        initial={{ opacity: 0, x: -6 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: index * 0.05, duration: 0.3 }}
+        {...(reducedMotion
+          ? {}
+          : {
+              initial: { opacity: 0, x: -6 },
+              animate: { opacity: 1, x: 0 },
+              transition: { delay: index * 0.05, duration: 0.3 },
+            })}
       >
         <span className="text-slate-400">{line.label}</span>
         {line.bar !== undefined && <AnimatedStatBar value={line.bar} />}
@@ -105,16 +121,20 @@ function OutputLine({ line, index }: { line: TerminalLine; index: number }) {
     return (
       <motion.div
         className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-0.5"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: index * 0.04, duration: 0.25 }}
+        {...(reducedMotion
+          ? {}
+          : {
+              initial: { opacity: 0 },
+              animate: { opacity: 1 },
+              transition: { delay: index * 0.04, duration: 0.25 },
+            })}
       >
         <span className="text-slate-500">{line.label}:</span>
         <a
           href={line.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
         >
           {line.display}
         </a>
@@ -125,21 +145,33 @@ function OutputLine({ line, index }: { line: TerminalLine; index: number }) {
   return (
     <motion.p
       className={`whitespace-pre-wrap break-words ${toneClass(line.tone)}`}
-      initial={{ opacity: 0, x: -4 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: index * 0.03, duration: 0.25 }}
+      {...(reducedMotion
+        ? {}
+        : {
+            initial: { opacity: 0, x: -4 },
+            animate: { opacity: 1, x: 0 },
+            transition: { delay: index * 0.03, duration: 0.25 },
+          })}
     >
       {line.content}
     </motion.p>
   );
 }
 
-function HistoryBlock({ entry, isLatest }: { entry: HistoryEntry; isLatest: boolean }) {
+function HistoryBlock({
+  entry,
+  isLatest,
+  reducedMotion,
+}: {
+  entry: HistoryEntry;
+  isLatest: boolean;
+  reducedMotion: boolean;
+}) {
   const entryClass = isLatest ? "terminal-entry-enter" : "";
 
   if (entry.kind === "processing") {
     return (
-      <div className={entryClass}>
+      <div className={entryClass} aria-live="polite" aria-busy="true">
         <ProcessingIndicator />
       </div>
     );
@@ -165,7 +197,7 @@ function HistoryBlock({ entry, isLatest }: { entry: HistoryEntry; isLatest: bool
   return (
     <div className={`space-y-0.5 border-l border-purple-500/20 pl-3 ${entryClass}`}>
       {entry.lines.map((line, index) => (
-        <OutputLine key={index} line={line} index={index} />
+        <OutputLine key={index} line={line} index={index} reducedMotion={reducedMotion} />
       ))}
     </div>
   );
@@ -300,23 +332,28 @@ export default function TerminalPrompt() {
 
   return (
     <motion.section
+      id="terminal"
+      aria-labelledby="terminal-heading"
       className="relative z-10 w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6"
-      initial={{ opacity: 0, y: 32 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" }}
+      initial={reducedMotion ? false : { opacity: 0, y: 32 }}
+      animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      transition={reducedMotion ? undefined : { delay: 0.5, duration: 0.7, ease: "easeOut" }}
     >
       <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="text-xs tracking-[0.3em] text-purple-500/60 uppercase">
+        <h2
+          id="terminal-heading"
+          className="text-xs tracking-[0.3em] text-purple-400/80 uppercase"
+        >
           Terminal Access
-        </p>
-        <span className="hidden text-[10px] text-slate-600 sm:inline">
+        </h2>
+        <span className="hidden text-[10px] text-slate-500 sm:inline">
           ↑↓ history · Enter execute
         </span>
       </div>
 
       <div
         role="region"
-        aria-label="Интерактивный терминал"
+        aria-labelledby="terminal-heading"
         className={`terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >
@@ -336,6 +373,9 @@ export default function TerminalPrompt() {
 
         <div
           ref={scrollRef}
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
           className="terminal-scroll max-h-[min(420px,50vh)] overflow-y-auto px-4 py-4 text-xs leading-relaxed sm:text-sm"
         >
           <div className="space-y-3">
@@ -344,18 +384,24 @@ export default function TerminalPrompt() {
                 key={entry.id}
                 entry={entry}
                 isLatest={entry.id === latestId}
+                reducedMotion={reducedMotion}
               />
             ))}
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-purple-500/10 bg-slate-900/40 px-4 py-3">
+        <div
+          role="toolbar"
+          aria-label="Quick terminal commands"
+          className="flex flex-wrap gap-2 border-t border-purple-500/10 bg-slate-900/40 px-4 py-3"
+        >
           {QUICK_COMMANDS.map((cmd) => (
             <button
               key={cmd}
               type="button"
               onClick={() => runCommand(cmd)}
-              className="cmd-btn cursor-pointer rounded border border-purple-500/25 bg-purple-500/5 px-2.5 py-1 text-[10px] tracking-wide text-purple-300 uppercase transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300 sm:text-xs"
+              aria-label={`Run ${cmd} command`}
+              className="cmd-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-purple-500/25 bg-purple-500/5 px-3 py-2 text-[10px] tracking-wide text-purple-300 uppercase transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300 sm:text-xs"
             >
               {cmd}
             </button>
@@ -377,8 +423,8 @@ export default function TerminalPrompt() {
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            aria-label="Команда терминала"
-            className="min-w-0 flex-1 bg-transparent text-xs text-slate-100 outline-none placeholder:text-slate-600 sm:text-sm"
+            aria-label="Terminal command input"
+            className="min-w-0 flex-1 bg-transparent text-xs text-slate-100 placeholder:text-slate-500 sm:text-sm"
             placeholder="help"
           />
           <span
@@ -389,9 +435,9 @@ export default function TerminalPrompt() {
       </div>
 
       <motion.p
-        className="mt-6 text-center text-[10px] tracking-[0.25em] text-slate-600 uppercase"
-        animate={{ opacity: [0.4, 0.8, 0.4] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="mt-6 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase"
+        animate={reducedMotion ? undefined : { opacity: [0.4, 0.8, 0.4] }}
+        transition={reducedMotion ? undefined : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >
         End of archive stream · v2026
       </motion.p>

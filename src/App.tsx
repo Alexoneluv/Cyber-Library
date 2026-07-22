@@ -28,6 +28,9 @@ function ProjectsFallback() {
 export default function App() {
   return (
     <main className="min-h-screen bg-slate-950">
+      <a href="#terminal" className="skip-link">
+        Skip to terminal
+      </a>
       <HeroSection />
       <Suspense fallback={<ProjectsFallback />}>
         <ProjectsSection />
