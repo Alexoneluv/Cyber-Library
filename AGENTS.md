@@ -93,6 +93,13 @@ Integrator merges PRs in this order (lowest conflict risk first):
 
 <!-- Agents append here after each PR -->
 
+### Integrator merge — 2026-07-22
+- **Merged (Merge Order):** PR #3 `feat/seo-meta` → PR #2 `feat/boot-skip` → PR #1 `feat/projects-section` → PR #4 `feat/contact-section`
+- **Conflicts resolved:** `AGENTS.md` (task statuses + handoff notes); `App.tsx` (lazy `ProjectsSection` + `ContactSection` layout)
+- **CI:** `npm run check` pass after each merge on `main`
+- **Bundle:** 111.91 KB gzip JS (+ ProjectsSection lazy chunk 1.77 KB gzip)
+- **Next:** TASK-005 `test/smoke` (depends on TASK-003, now merged); TASK-006 blocked on user URLs
+
 ### Handoff: feat/seo-meta — 2026-07-22
 - **Done:** SEO title, description, Open Graph tags in `index.html`; `public/favicon.svg` (purple/cyan sci-fi icon) linked via `<link rel="icon">`
 - **Files:** `index.html`, `public/favicon.svg`, `AGENTS.md`
@@ -143,13 +150,13 @@ Placeholder URLs in `src/data/terminalCommands.ts` until then.
 - [x] ESLint + CI + Cursor rules
 - [x] Terminal animations, reduced-motion hooks
 - [x] GitHub push + multi-agent infrastructure
-
-### Next (via Task Queue above)
 - [x] TASK-001 Projects section
 - [x] TASK-002 Contact section
-- [x] TASK-003 Boot skip
-- [x] TASK-004 SEO meta
-- [ ] TASK-005 Vitest
+- [x] TASK-003 Boot skip (sessionStorage)
+- [x] TASK-004 SEO meta + favicon
+
+### Next (via Task Queue above)
+- [ ] TASK-005 Vitest smoke tests
 - [ ] TASK-006 Real links (blocked)
 
 ### Future
