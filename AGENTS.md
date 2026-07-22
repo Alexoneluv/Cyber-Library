@@ -67,7 +67,7 @@ Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-001 | Projects section | UI | `feat/projects-section` | `done` | — |
-| TASK-002 | Contact section | UI | `feat/contact-section` | `ready` | — |
+| TASK-002 | Contact section | UI | `feat/contact-section` | `done` | — |
 | TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `done` | — |
 | TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `done` | — |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | TASK-003 |
@@ -111,6 +111,12 @@ Integrator merges PRs in this order (lowest conflict risk first):
 - **CI:** pass, main bundle 111.29 KB gzip (+ lazy chunk ProjectsSection 1.77 KB gzip)
 - **Next:** Integrator merge per Merge Order; TASK-002 contact section can follow
 
+### Handoff: feat/contact-section — 2026-07-22
+- **Done:** Contact section with terminal-style link rows (email, GitHub, Telegram) sourced from `terminalCommands.ts`; header `COMM_CHANNELS // OPEN`; placed in `App.tsx` below projects section.
+- **Files:** `src/components/ContactSection.tsx`, `src/App.tsx`
+- **CI:** pass, bundle 111.04 KB gzip JS
+- **Next:** TASK-006 for real URLs when user provides them
+
 ### Initial setup — 2026-07-22
 - GitHub repo live: `Alexoneluv/Cyber-Library`
 - CI workflow: `.github/workflows/ci.yml`
@@ -140,7 +146,7 @@ Placeholder URLs in `src/data/terminalCommands.ts` until then.
 
 ### Next (via Task Queue above)
 - [x] TASK-001 Projects section
-- [ ] TASK-002 Contact section
+- [x] TASK-002 Contact section
 - [x] TASK-003 Boot skip
 - [x] TASK-004 SEO meta
 - [ ] TASK-005 Vitest

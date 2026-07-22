@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import ContactSection from "./components/ContactSection";
 import HeroSection from "./components/HeroSection";
 
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
@@ -31,6 +32,7 @@ export default function App() {
       <Suspense fallback={<ProjectsFallback />}>
         <ProjectsSection />
       </Suspense>
+      <ContactSection />
     </main>
   );
 }
