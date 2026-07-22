@@ -155,14 +155,17 @@ function FloatingParticles({
 
 type BootScreenProps = {
   onInitialize: () => void;
+  reducedMotion: boolean;
 };
 
-function BootScreen({ onInitialize }: BootScreenProps) {
+function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
   const { completedLines, typingLine, isDone, lineIndex, bootProgress } =
     useTypewriter(BOOT_LOGS);
 
   return (
     <motion.div
+      role="status"
+      aria-label="System boot sequence"
       className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black px-6"
       initial={{ opacity: 1 }}
       exit={{
@@ -217,7 +220,7 @@ function BootScreen({ onInitialize }: BootScreenProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
-              <InitializeButton onClick={onInitialize} />
+              <InitializeButton onClick={onInitialize} reducedMotion={reducedMotion} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -226,22 +229,33 @@ function BootScreen({ onInitialize }: BootScreenProps) {
   );
 }
 
-function InitializeButton({ onClick }: { onClick: () => void }) {
+function InitializeButton({
+  onClick,
+  reducedMotion,
+}: {
+  onClick: () => void;
+  reducedMotion: boolean;
+}) {
   return (
     <motion.button
       type="button"
       onClick={onClick}
-      className="cursor-pointer border border-cyan-400/60 bg-slate-950/80 px-6 py-3 font-mono text-sm tracking-widest text-cyan-400 uppercase shadow-[0_0_15px_rgba(34,211,238,0.35)] transition-colors hover:border-cyan-300 hover:text-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.55)] sm:text-base"
-      animate={{
-        boxShadow: [
-          "0 0 15px rgba(34, 211, 238, 0.35)",
-          "0 0 30px rgba(34, 211, 238, 0.65)",
-          "0 0 15px rgba(34, 211, 238, 0.35)",
-        ],
-      }}
-      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.98 }}
+      aria-label="Initialize system access"
+      className="min-h-[44px] cursor-pointer border border-cyan-400/60 bg-slate-950/80 px-6 py-3 font-mono text-sm tracking-widest text-cyan-400 uppercase shadow-[0_0_15px_rgba(34,211,238,0.35)] transition-colors hover:border-cyan-300 hover:text-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.55)] sm:text-base"
+      animate={
+        reducedMotion
+          ? undefined
+          : {
+              boxShadow: [
+                "0 0 15px rgba(34, 211, 238, 0.35)",
+                "0 0 30px rgba(34, 211, 238, 0.65)",
+                "0 0 15px rgba(34, 211, 238, 0.35)",
+              ],
+            }
+      }
+      transition={reducedMotion ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.98 }}
     >
       [ INITIALIZE SYSTEM ACCESS ]
     </motion.button>
@@ -277,6 +291,7 @@ function GlitchTitle() {
       onMouseLeave={() => setIsHovered(false)}
     >
       <h1
+        id="hero-title"
         className={`title-glow relative text-6xl font-bold tracking-[0.2em] text-slate-100 sm:text-7xl md:text-8xl ${
           isHovered ? "glitch-active" : ""
         }`}
@@ -336,7 +351,10 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
       animate="visible"
     >
       {/* Hero viewport — effects only here, not on terminal / below */}
-      <section className="relative flex min-h-screen flex-col items-center overflow-hidden">
+      <section
+        aria-labelledby="hero-title"
+        className="relative flex min-h-screen flex-col items-center overflow-hidden"
+      >
         <GridBackground animate={effectsEnabled} />
         <FloatingParticles particles={particles} enabled={effectsEnabled} />
         <ScanlineOverlay intensity="low" />
@@ -350,7 +368,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
         <div className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-6 pb-16 text-center">
           <motion.p
             variants={itemVariants}
-            className="mb-4 text-xs tracking-[0.35em] text-purple-500/70 uppercase sm:text-sm"
+            className="mb-4 text-xs tracking-[0.35em] text-purple-400/80 uppercase sm:text-sm"
           >
             Archive Node // Online
           </motion.p>
@@ -359,7 +377,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
 
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400/80 sm:text-base"
+            className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400 sm:text-base"
           >
             CORE INTERFACE // WEB ARCHITECT &amp; AI INTEGRATOR
           </motion.p>
@@ -415,7 +433,7 @@ export default function HeroSection() {
       <WarpFlash active={isWarping} />
       <AnimatePresence mode="wait">
         {!isBootComplete ? (
-          <BootScreen key="boot" onInitialize={handleInitialize} />
+          <BootScreen key="boot" onInitialize={handleInitialize} reducedMotion={reducedMotion} />
         ) : (
           <MainInterface key="main" particles={particles} effectsEnabled={effectsEnabled} />
         )}

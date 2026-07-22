@@ -104,7 +104,7 @@ export default function ContactSection() {
                 href={line.href}
                 target={line.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={line.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="min-h-[44px] min-w-[44px] py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
               >
                 {line.display}
               </a>

@@ -74,7 +74,7 @@ feat/contact-section   ──PR #4──┘
 | TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `done` ✅ PR #5 | Wave 1 |
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `done` ✅ PR #7 | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
-| TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
+| TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `done` ✅ PR #8 | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
@@ -140,12 +140,16 @@ npm run check after each. Update Handoff Notes.
 ## Handoff Notes
 
 ### Handoff: fix/visual-balance — 2026-07-22
-- **Done:** Hero effects scoped to first viewport; terminal/projects/contact on clean `bg-slate-950`; cyan accents; removed root `overflow-hidden`
+- **Done:** Hero effects scoped to first viewport; terminal/projects/contact on clean `bg-slate-950`; cyan accents
 - **Merged:** PR #5
 
 ### Handoff: feat/terminal-nav — 2026-07-22
-- **Done:** Terminal `projects`/`contact`/`home` scroll via `scrollToSection`; section ids `#hero`, `#projects`, `#contact`
-- **Merged:** PR #7 (conflict resolved: keep visual balance layout + nav ids)
+- **Done:** Terminal scroll commands; section ids `#hero`, `#projects`, `#contact`
+- **Merged:** PR #7
+
+### Handoff: feat/a11y-pass — 2026-07-22
+- **Done:** Skip link, focus rings, 44px targets, aria-labelledby, aria-live, reduced-motion guards
+- **Merged:** PR #8 (conflict resolved: keep cyan visual balance palette)
 
 ### Integrator merge — 2026-07-22 (Wave 1)
 - **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact

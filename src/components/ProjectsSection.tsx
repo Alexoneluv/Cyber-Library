@@ -162,7 +162,7 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-slate-600 uppercase">
+        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
           ▸ Запросите demo: contact
         </p>
       </div>
