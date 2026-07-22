@@ -1,0 +1,48 @@
+---
+description: Core standards for XODX portfolio — stack, style, quality gates
+alwaysApply: true
+---
+
+# XODX Portfolio — Core Rules
+
+## Stack
+- React 19 + TypeScript (strict) + Vite 7 + Tailwind CSS v4 + Framer Motion
+- No new dependencies unless clearly justified; prefer CSS over heavy JS animation libs
+
+## Visual Identity
+- Sci-Fi OS / cyber-archive aesthetic
+- Colors: `bg-slate-950`, accents `purple-500`, `cyan-400`
+- Font: `font-mono` everywhere
+- Glow via Tailwind: `shadow-[0_0_15px_rgba(...)]`
+
+## Quality Gates (run before finishing any task)
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+Or combined: `npm run check`
+
+## Performance
+- Keep bundle gzip JS under ~200 KB (CI enforces this)
+- Prefer CSS animations + `prefers-reduced-motion` over always-on Framer loops
+- Reduce particle/effect count on coarse pointers (`useIsCoarsePointer`)
+- Lazy-load heavy sections when the app grows
+
+## Cross-platform
+- Touch-friendly targets (min ~44px for interactive elements)
+- Quick-action buttons for terminal on mobile
+- Test layout at 375px and 1280px widths mentally; no hover-only critical UX
+
+## File Structure
+```
+src/components/   — UI components
+src/data/         — static content (terminal commands, copy)
+src/hooks/        — reusable hooks
+src/index.css     — Tailwind import + keyframe animations
+```
+
+## Do Not
+- Commit `.env`, secrets, or credentials
+- Add markdown/docs files unless explicitly requested
+- Break existing boot screen → main interface flow without reason

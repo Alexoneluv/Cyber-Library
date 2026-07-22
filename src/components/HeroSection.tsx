@@ -1,0 +1,416 @@
+import { useCallback, useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  type Variants,
+} from "framer-motion";
+import TerminalPrompt from "./TerminalPrompt";
+import {
+  BootProgressBar,
+  HudFrame,
+  ScanlineOverlay,
+  SystemTicker,
+  WarpFlash,
+} from "./CyberEffects";
+import { useIsCoarsePointer, useReducedMotion } from "../hooks/useReducedMotion";
+
+/* ─────────────────────────────────────────────
+   Конфигурация
+───────────────────────────────────────────── */
+
+const BOOT_LOGS = [
+  "CONNECTING TO COGNITIVE_NETWORK_X2026...",
+  "DECRYPTING ARCHIVE_DATA_CORE...",
+  "DECRYPTION SUCCESSFUL. ALL SYSTEMS NOMINAL.",
+] as const;
+
+const TYPEWRITER_SPEED_MS = 28;
+const LINE_PAUSE_MS = 400;
+const WARP_DELAY_MS = 550;
+
+const TOTAL_BOOT_CHARS = BOOT_LOGS.reduce((sum, line) => sum + line.length, 0);
+
+/* ─────────────────────────────────────────────
+   Хук: эффект печатающей машинки
+───────────────────────────────────────────── */
+
+function useTypewriter(lines: readonly string[]) {
+  const [lineIndex, setLineIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [completedLines, setCompletedLines] = useState<string[]>([]);
+
+  const isDone = lineIndex >= lines.length;
+  const currentLine = lines[lineIndex];
+
+  useEffect(() => {
+    if (isDone || !currentLine) return;
+
+    if (charIndex < currentLine.length) {
+      const timer = setTimeout(
+        () => setCharIndex((prev) => prev + 1),
+        TYPEWRITER_SPEED_MS,
+      );
+      return () => clearTimeout(timer);
+    }
+
+    const timer = setTimeout(() => {
+      setCompletedLines((prev) => [...prev, currentLine]);
+      setLineIndex((prev) => prev + 1);
+      setCharIndex(0);
+    }, LINE_PAUSE_MS);
+
+    return () => clearTimeout(timer);
+  }, [charIndex, currentLine, isDone]);
+
+  const typingLine = currentLine?.slice(0, charIndex) ?? "";
+  const typedChars =
+    completedLines.reduce((sum, line) => sum + line.length, 0) + charIndex;
+  const bootProgress = Math.min(100, Math.round((typedChars / TOTAL_BOOT_CHARS) * 100));
+
+  return { completedLines, typingLine, isDone, lineIndex, bootProgress };
+}
+
+/* ─────────────────────────────────────────────
+   Фон: сетка + частицы
+───────────────────────────────────────────── */
+
+type Particle = {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  duration: number;
+  delay: number;
+};
+
+function createParticles(count: number): Particle[] {
+  return Array.from({ length: count }, (_, id) => ({
+    id,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: 2 + Math.random() * 4,
+    duration: 12 + Math.random() * 10,
+    delay: Math.random() * 4,
+  }));
+}
+
+function GridBackground({ animate = true }: { animate?: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 opacity-30 ${animate ? "grid-drift" : ""}`}
+      style={{
+        backgroundImage: `
+          linear-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(168, 85, 247, 0.15) 1px, transparent 1px)
+        `,
+        backgroundSize: "48px 48px",
+      }}
+    />
+  );
+}
+
+function FloatingParticles({
+  particles,
+  enabled,
+}: {
+  particles: Particle[];
+  enabled: boolean;
+}) {
+  if (!enabled) return null;
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {particles.map((particle) => (
+        <motion.span
+          key={particle.id}
+          className="absolute rounded-full bg-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.8)]"
+          style={{
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: particle.size,
+            height: particle.size,
+          }}
+          animate={{
+            x: [0, 30, -20, 15, 0],
+            y: [0, -40, 20, -25, 0],
+            opacity: [0.2, 0.9, 0.5, 0.8, 0.2],
+          }}
+          transition={{
+            duration: particle.duration,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: particle.delay,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Экран загрузки (Boot Screen)
+───────────────────────────────────────────── */
+
+type BootScreenProps = {
+  onInitialize: () => void;
+};
+
+function BootScreen({ onInitialize }: BootScreenProps) {
+  const { completedLines, typingLine, isDone, lineIndex, bootProgress } =
+    useTypewriter(BOOT_LOGS);
+
+  return (
+    <motion.div
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black px-6"
+      initial={{ opacity: 1 }}
+      exit={{
+        opacity: 0,
+        filter: "blur(12px)",
+        scale: 1.05,
+        transition: { duration: 0.7, ease: "easeInOut" },
+      }}
+    >
+      <ScanlineOverlay intensity="high" />
+
+      <motion.div
+        className="absolute inset-y-0 left-0 w-1/2 bg-black"
+        exit={{ x: "-100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+      />
+      <motion.div
+        className="absolute inset-y-0 right-0 w-1/2 bg-black"
+        exit={{ x: "100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+      />
+
+      <div className="relative z-10 w-full max-w-2xl font-mono text-sm text-cyan-400/90 sm:text-base">
+        <p className="mb-6 text-purple-500/80">
+          {"// SYS_BOOT :: COGNITIVE_ARCHIVE_v2026"}
+        </p>
+
+        {completedLines.map((line) => (
+          <p key={line} className="boot-log-enter mb-2">
+            <span className="text-purple-500">&gt; </span>
+            {line}
+          </p>
+        ))}
+
+        {!isDone && lineIndex < BOOT_LOGS.length && (
+          <p className="mb-2">
+            <span className="text-purple-500">&gt; </span>
+            {typingLine}
+            <motion.span
+              className="ml-0.5 inline-block h-4 w-2 bg-cyan-400"
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.8, repeat: Infinity }}
+            />
+          </p>
+        )}
+
+        <BootProgressBar progress={bootProgress} />
+
+        <AnimatePresence>
+          {isDone && (
+            <motion.div
+              className="mt-8 flex justify-center"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+            >
+              <InitializeButton onClick={onInitialize} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
+function InitializeButton({ onClick }: { onClick: () => void }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      className="cursor-pointer border border-cyan-400/60 bg-slate-950/80 px-6 py-3 font-mono text-sm tracking-widest text-cyan-400 uppercase shadow-[0_0_15px_rgba(34,211,238,0.35)] transition-colors hover:border-cyan-300 hover:text-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.55)] sm:text-base"
+      animate={{
+        boxShadow: [
+          "0 0 15px rgba(34, 211, 238, 0.35)",
+          "0 0 30px rgba(34, 211, 238, 0.65)",
+          "0 0 15px rgba(34, 211, 238, 0.35)",
+        ],
+      }}
+      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.98 }}
+    >
+      [ INITIALIZE SYSTEM ACCESS ]
+    </motion.button>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Главный интерфейс
+───────────────────────────────────────────── */
+
+const heroVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.15 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
+function GlitchTitle() {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.div
+      variants={itemVariants}
+      className="relative select-none"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <h1
+        className={`title-glow relative text-6xl font-bold tracking-[0.2em] text-slate-100 sm:text-7xl md:text-8xl ${
+          isHovered ? "glitch-active" : ""
+        }`}
+      >
+        <span className="relative z-10">XODX</span>
+        {isHovered && (
+          <>
+            <span
+              aria-hidden
+              className="glitch-layer glitch-layer-cyan absolute inset-0 text-cyan-400"
+            >
+              XODX
+            </span>
+            <span
+              aria-hidden
+              className="glitch-layer glitch-layer-purple absolute inset-0 text-purple-500"
+            >
+              XODX
+            </span>
+          </>
+        )}
+      </h1>
+    </motion.div>
+  );
+}
+
+function ScrollHint() {
+  return (
+    <motion.div
+      variants={itemVariants}
+      className="mt-8 flex flex-col items-center gap-2 text-slate-600"
+      aria-hidden
+    >
+      <span className="text-[10px] tracking-[0.3em] uppercase">Access Terminal</span>
+      <motion.span
+        className="text-purple-500/60"
+        animate={{ y: [0, 6, 0], opacity: [0.4, 1, 0.4] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        ↓
+      </motion.span>
+    </motion.div>
+  );
+}
+
+type MainInterfaceProps = {
+  particles: Particle[];
+  effectsEnabled: boolean;
+};
+
+function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
+  return (
+    <motion.section
+      className="relative flex min-h-screen flex-col items-center overflow-hidden"
+      variants={heroVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      <GridBackground animate={effectsEnabled} />
+      <FloatingParticles particles={particles} enabled={effectsEnabled} />
+      <ScanlineOverlay intensity="low" />
+
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-4 top-4 bottom-auto h-[calc(100vh-2rem)] border border-purple-500/20 shadow-[inset_0_0_30px_rgba(168,85,247,0.08)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]"
+      />
+      <HudFrame className="inset-x-4 top-4 h-[calc(100vh-2rem)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]" />
+
+      <div className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-6 pb-16 text-center">
+        <motion.p
+          variants={itemVariants}
+          className="mb-4 text-xs tracking-[0.35em] text-purple-500/70 uppercase sm:text-sm"
+        >
+          Archive Node // Online
+        </motion.p>
+
+        <GlitchTitle />
+
+        <motion.p
+          variants={itemVariants}
+          className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400/80 sm:text-base"
+        >
+          CORE INTERFACE // WEB ARCHITECT &amp; AI INTEGRATOR
+        </motion.p>
+
+        <motion.div
+          variants={itemVariants}
+          className="mt-10 flex items-center gap-3 text-xs text-slate-500"
+        >
+          <span className="status-pulse inline-block h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+          <span>SYSTEM STATUS: NOMINAL</span>
+        </motion.div>
+
+        <ScrollHint />
+      </div>
+
+      <SystemTicker />
+      <TerminalPrompt />
+    </motion.section>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Hero Section (корневой компонент)
+───────────────────────────────────────────── */
+
+export default function HeroSection() {
+  const reducedMotion = useReducedMotion();
+  const coarsePointer = useIsCoarsePointer();
+  const effectsEnabled = !reducedMotion;
+
+  const particleCount = reducedMotion || coarsePointer ? 6 : 12;
+  const [particles] = useState(() => createParticles(particleCount));
+
+  const [isBootComplete, setIsBootComplete] = useState(false);
+  const [isWarping, setIsWarping] = useState(false);
+
+  const handleInitialize = useCallback(() => {
+    setIsWarping(true);
+    window.setTimeout(() => {
+      setIsBootComplete(true);
+      setIsWarping(false);
+    }, WARP_DELAY_MS);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-slate-950 font-mono">
+      <WarpFlash active={isWarping} />
+      <AnimatePresence mode="wait">
+        {!isBootComplete ? (
+          <BootScreen key="boot" onInitialize={handleInitialize} />
+        ) : (
+          <MainInterface key="main" particles={particles} effectsEnabled={effectsEnabled} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

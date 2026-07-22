@@ -1,0 +1,48 @@
+---
+description: Autonomous agent workflow — continue development without user input
+alwaysApply: true
+---
+
+# Autonomous Development Protocol
+
+When continuing work without the user, follow this loop:
+
+## 1. Read Context First
+- `AGENTS.md` — roadmap, priorities, done/not-done
+- Recent changes in `src/` before editing
+
+## 2. Pick Next Task
+Work top-down from **AGENTS.md → Roadmap**. Prefer:
+1. Incomplete items marked `[ ]`
+2. Integrations started but not wired (e.g. CyberEffects in HeroSection)
+3. UX polish that matches Sci-Fi theme
+4. Tests/CI hardening only when features are stable
+
+## 3. Implement
+- Minimal focused diff; match existing code style
+- Update `AGENTS.md` checklist when completing a roadmap item
+- Run `npm run check` before marking done
+
+## 4. Self-Review
+- No ESLint errors; warnings only if unavoidable (document why)
+- Build passes; bundle size within CI budget
+- Mobile + reduced-motion still work
+
+## 5. Commit Message Style (when user asks to commit)
+```
+feat: add project gallery section
+fix: terminal processing animation on mobile
+refactor: extract boot screen into separate file
+```
+
+## Escalate to User Only When
+- Need real URLs/credentials (email, GitHub, Telegram)
+- Architectural fork (e.g. switch to Next.js)
+- Git remote / deploy target unknown
+
+## Commands Reference
+```bash
+npm run dev      # local dev server
+npm run check    # lint + typecheck + build
+npm run lint:fix # auto-fix ESLint issues
+```

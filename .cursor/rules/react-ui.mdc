@@ -1,0 +1,33 @@
+---
+description: React and UI component patterns for XODX
+globs: src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# React & UI Patterns
+
+## Components
+- Functional components only; extract hooks for reusable logic (`useTypewriter`, `useReducedMotion`)
+- One main export per file; sub-components can stay colocated if small
+- Use `motion.*` from Framer Motion for enter/exit; CSS keyframes for infinite ambient effects
+
+## Tailwind
+- Utility-first; arbitrary values OK for glow: `shadow-[0_0_20px_rgba(168,85,247,0.4)]`
+- Responsive: mobile-first (`sm:`, `md:`)
+- Group related classes: layout → spacing → color → effects
+
+## Animations
+- Always respect reduced motion — gate heavy effects with `useReducedMotion()`
+- Boot screen: typewriter + progress; main UI: stagger children via Framer variants
+- Terminal: brief processing state before output; stagger new history entries
+
+## Accessibility
+- `aria-label` on interactive regions (terminal, buttons)
+- `aria-hidden` on decorative HUD/particles/scanlines
+- Keyboard: terminal supports Enter, ArrowUp/Down history
+
+## Example: reduced-motion guard
+```tsx
+const reduced = useReducedMotion();
+const count = reduced || coarse ? 6 : 12;
+```
