@@ -10,6 +10,7 @@ Sci-Fi portfolio SPA: boot screen → hero HUD → interactive terminal → proj
 npm install
 npm run dev          # http://localhost:5173
 npm run check        # lint + typecheck + build
+npm run test         # vitest smoke tests
 ```
 
 Repo: `https://github.com/Alexoneluv/Cyber-Library`
@@ -75,7 +76,7 @@ feat/contact-section   ──PR #4──┘
 |----|------|-------|--------|--------|---------|
 | TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `ready` | Wave 1 |
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
-| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
+| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `done` | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
@@ -155,6 +156,12 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: feat/boot-skip — 2026-07-22
 - sessionStorage `xodx_boot_complete`, `reboot` command
 
+### Handoff: test/smoke — 2026-07-22
+- **Done:** Vitest + jsdom + Testing Library devDeps; `vitest.config.ts`; smoke tests for `resolveCommand()` and `bootSession` helpers; CI `npm run test` step
+- **Files:** `package.json`, `package-lock.json`, `vitest.config.ts`, `tests/bootSession.test.ts`, `tests/terminalCommands.test.ts`, `.github/workflows/ci.yml`, `AGENTS.md`
+- **CI:** pass, 7 tests, bundle unchanged (devDeps only)
+- **Next:** Integrator merge TASK-005 last per Merge Order
+
 ### Handoff: feat/seo-meta — 2026-07-22
 - OG tags + favicon.svg
 
@@ -170,7 +177,7 @@ npm run check after each. Update Handoff Notes.
 
 ## CI
 
-`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → build → bundle ≤ 200 KB gzip
+`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → test → build → bundle ≤ 200 KB gzip
 
 ---
 
