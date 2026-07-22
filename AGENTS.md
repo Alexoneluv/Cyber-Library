@@ -10,6 +10,7 @@ Sci-Fi portfolio SPA: boot screen → hero HUD → interactive terminal → proj
 npm install
 npm run dev          # http://localhost:5173
 npm run check        # lint + typecheck + build
+npm run test         # vitest smoke tests
 ```
 
 Repo: `https://github.com/Alexoneluv/Cyber-Library`
@@ -38,7 +39,7 @@ feat/contact-section   ──PR #4──┘
 | #1 | `feat/projects-section` | TASK-001 Projects | ✅ |
 | #4 | `feat/contact-section` | TASK-002 Contact | ✅ |
 
-Последний коммит на GitHub `main`: `f55b9ff` — TASK-007 merged PR #5.
+Последний коммит на GitHub `main`: Wave 2 complete (TASK-007, 008, 009, 005 merged).
 
 ---
 
@@ -67,14 +68,14 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — Wave 2 (ACTIVE — запускайте агентов)
+## Task Queue — Wave 2 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `done` ✅ PR #5 | Wave 1 |
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `done` ✅ PR #7 | Wave 1 |
-| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `done` ✅ PR #8 | Wave 1 |
+| TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `done` ✅ PR #6 | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
@@ -139,6 +140,12 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Integrator merge — 2026-07-22 (Wave 2)
+- **Merged (in order):** PR #5 visual-balance → PR #7 terminal-nav → PR #8 a11y → PR #6 smoke
+- **CI:** `npm run check` + `npm run test` pass locally after each merge
+- **Bundle:** ~112.55 KB gzip JS
+- **Next:** TASK-006 blocked (user contact URLs)
+
 ### Handoff: fix/visual-balance — 2026-07-22
 - **Done:** Hero effects scoped to first viewport; terminal/projects/contact on clean `bg-slate-950`; cyan accents
 - **Merged:** PR #5
@@ -165,6 +172,10 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: feat/boot-skip — 2026-07-22
 - sessionStorage `xodx_boot_complete`, `reboot` command
 
+### Handoff: test/smoke — 2026-07-22
+- **Done:** Vitest smoke tests; CI `npm run test` step
+- **Merged:** PR #6
+
 ### Handoff: feat/seo-meta — 2026-07-22
 - OG tags + favicon.svg
 
@@ -180,7 +191,7 @@ npm run check after each. Update Handoff Notes.
 
 ## CI
 
-`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → build → bundle ≤ 200 KB gzip
+`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → test → build → bundle ≤ 200 KB gzip
 
 ---
 
