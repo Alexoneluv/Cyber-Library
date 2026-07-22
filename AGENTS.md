@@ -74,7 +74,7 @@ feat/contact-section   ──PR #4──┘
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-007 | Visual balance (purple/cyan) | UI | `fix/visual-balance` | `ready` | Wave 1 |
-| TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `ready` | Wave 1 |
+| TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `done` | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `ready` | Wave 1 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
@@ -140,6 +140,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/terminal-nav — 2026-07-22
+- **Done:** Terminal `projects`/`contact` scroll to `#projects`/`#contact`; `home` scrolls to top; aliases `goto projects`, `goto contact`, `goto home`, `top`; `scrollToSection` hook respects `prefers-reduced-motion`.
+- **Files:** `src/hooks/scrollToSection.ts`, `src/data/sections.ts`, `src/data/terminalCommands.ts`; section ids on `HeroSection`, `ProjectsSection`, `ContactSection`.
+- **CI:** pass, bundle 112.33 KB gzip JS
+- **Next:** Integrator merge per Wave 2 order (after visual-balance)
 
 ### Integrator merge — 2026-07-22 (Wave 1)
 - **Merged:** PR #3 seo → PR #2 boot → PR #1 projects → PR #4 contact
