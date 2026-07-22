@@ -69,7 +69,7 @@ Merge open PRs in Merge Order. npm run check after each. Update Handoff Notes.
 | TASK-001 | Projects section | UI | `feat/projects-section` | `ready` | — |
 | TASK-002 | Contact section | UI | `feat/contact-section` | `ready` | — |
 | TASK-003 | sessionStorage boot skip | Features | `feat/boot-skip` | `ready` | — |
-| TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `ready` | — |
+| TASK-004 | SEO meta + favicon | Quality | `feat/seo-meta` | `done` | — |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `ready` | TASK-003 |
 | TASK-006 | Real contact links | — | — | `blocked` | user URLs |
 
@@ -92,6 +92,12 @@ Integrator merges PRs in this order (lowest conflict risk first):
 ## Handoff Notes
 
 <!-- Agents append here after each PR -->
+
+### Handoff: feat/seo-meta — 2026-07-22
+- **Done:** SEO title, description, Open Graph tags in `index.html`; `public/favicon.svg` (purple/cyan sci-fi icon) linked via `<link rel="icon">`
+- **Files:** `index.html`, `public/favicon.svg`, `AGENTS.md`
+- **CI:** pass, bundle +0 KB gzip (meta/favicon only)
+- **Next:** Integrator merge TASK-004 first per Merge Order
 
 ### Initial setup — 2026-07-22
 - GitHub repo live: `Alexoneluv/Cyber-Library`
@@ -124,7 +130,7 @@ Placeholder URLs in `src/data/terminalCommands.ts` until then.
 - [ ] TASK-001 Projects section
 - [ ] TASK-002 Contact section
 - [ ] TASK-003 Boot skip
-- [ ] TASK-004 SEO meta
+- [x] TASK-004 SEO meta
 - [ ] TASK-005 Vitest
 - [ ] TASK-006 Real links (blocked)
 
