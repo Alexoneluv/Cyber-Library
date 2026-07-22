@@ -36,6 +36,7 @@ export default function ContactSection() {
 
   return (
     <motion.section
+      id="contact"
       className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-20 pt-4 sm:px-6"
       aria-labelledby="contact-heading"
       initial={reducedMotion ? false : "hidden"}
