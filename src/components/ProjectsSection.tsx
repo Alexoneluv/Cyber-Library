@@ -127,6 +127,7 @@ export default function ProjectsSection() {
 
   return (
     <motion.section
+      id="projects"
       aria-labelledby="projects-heading"
       className="relative border-t border-purple-500/10 bg-slate-950 px-4 py-16 font-mono sm:px-6 sm:py-20"
       variants={sectionVariants}
