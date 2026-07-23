@@ -78,9 +78,23 @@ feat/contact-section   ──PR #4──┘
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `done` ✅ PR #6 | Wave 1 |
 | TASK-006 | Real contact links | — | — | `done` ✅ | user URLs |
 
+---
+
+## Task Queue — Wave 3 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-011 | Chill player (desktop lg+) | UI | `feat/chill-player` | `done` | Wave 2 |
+
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
 
-### Wave 2 Merge Order (Integrator)
+### Wave 3 Merge Order (Integrator)
+
+1. TASK-011 `feat/chill-player`
+
+---
+
+## Task Queue — Wave 2 (DONE ✅)
 
 1. TASK-007 `fix/visual-balance` — CSS/layout, low conflict
 2. TASK-008 `feat/terminal-nav` — data + hooks
@@ -139,6 +153,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/chill-player — 2026-07-23
+- **Done:** Desktop-only (`lg+`) Chill Stream ambient player beside terminal; Web Audio synth (3 tracks); matched `max-w-3xl` HUD panel; EQ bars respect reduced motion
+- **Files:** `src/components/ChillPlayer.tsx`, `src/components/HeroSection.tsx` (layout only), `src/index.css`, `.cursor/agents/ui-chill-player.md`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~114.06 KB gzip JS (+~1.5 KB)
+- **Next:** Integrator merge TASK-011
 
 ### Integrator merge — 2026-07-22 (Wave 2)
 - **Merged (in order):** PR #5 visual-balance → PR #7 terminal-nav → PR #8 a11y → PR #6 smoke
