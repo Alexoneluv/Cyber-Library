@@ -167,7 +167,7 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
     <motion.div
       role="status"
       aria-label="System boot sequence"
-      className="relative z-20 flex min-h-dvh w-full flex-col items-center justify-center overflow-y-auto bg-black px-6 py-10"
+      className="relative z-20 flex h-dvh max-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-black px-5 py-6 sm:px-6 sm:py-10"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
@@ -187,20 +187,20 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
         exit={{ x: "100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
       />
 
-      <div className="relative z-10 my-auto w-full max-w-2xl font-mono text-sm text-cyan-400/90 sm:text-base">
-        <p className="mb-6 text-purple-400/80">
+      <div className="relative z-10 w-full max-w-2xl shrink font-mono text-sm text-cyan-400/90 sm:text-base">
+        <p className="mb-4 text-purple-400/80 sm:mb-6">
           {"// SYS_BOOT :: COGNITIVE_ARCHIVE_v2026"}
         </p>
 
         {completedLines.map((line) => (
-          <p key={line} className="boot-log-enter mb-2">
+          <p key={line} className="boot-log-enter mb-1.5 sm:mb-2">
             <span className="text-purple-500">&gt; </span>
             {line}
           </p>
         ))}
 
         {!isDone && lineIndex < BOOT_LOGS.length && (
-          <p className="mb-2">
+          <p className="mb-1.5 sm:mb-2">
             <span className="text-purple-500">&gt; </span>
             {typingLine}
             <motion.span
@@ -216,7 +216,7 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
         <AnimatePresence>
           {isDone && (
             <motion.div
-              className="mt-8 flex justify-center"
+              className="mt-6 flex justify-center sm:mt-8"
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reducedMotion ? { duration: 0 } : { delay: 0.3, duration: 0.5 }}
@@ -429,10 +429,26 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (isBootComplete) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const html = document.documentElement;
+    const { body } = document;
+    const previous = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverscroll: body.style.overscrollBehavior,
+    };
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.overscrollBehavior = "none";
+
     return () => {
-      document.body.style.overflow = previousOverflow;
+      html.style.overflow = previous.htmlOverflow;
+      body.style.overflow = previous.bodyOverflow;
+      html.style.overscrollBehavior = previous.htmlOverscroll;
+      body.style.overscrollBehavior = previous.bodyOverscroll;
     };
   }, [isBootComplete]);
 

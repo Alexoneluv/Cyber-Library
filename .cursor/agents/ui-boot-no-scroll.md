@@ -7,34 +7,30 @@
 
 ## Mission
 
-Remove **all scrolling** from the boot / loading screen. The boot sequence must feel like a fixed full-screen overlay — no scrollbars, no scroll gestures, no content drifting off-screen.
-
-## Problem (current)
-
-- `BootScreen` uses `overflow-y-auto` on the boot container (`HeroSection.tsx` ~line 170)
-- On some viewports boot content can scroll; user wants **zero scroll** during boot
+Eliminate **all scrolling during the boot sequence** — fixed viewport lock, no rubber-band / overflow scroll on desktop or mobile.
 
 ## Requirements
 
-1. Boot container: **no vertical scroll** — use `overflow-hidden` (not `overflow-y-auto`)
-2. Keep boot content **fully visible** without scrolling at 1280×720, 1920×1080, and 375×667
-   - If needed: slightly reduce padding, font size, or spacing — do **not** re-enable scroll
-3. **Body scroll lock** during boot — verify existing `document.body.style.overflow = "hidden"` in `HeroSection` works; fix gaps (e.g. `html` overflow, iOS touch scroll)
-4. Optional: `overscroll-behavior: none` on boot layer
-5. After boot completes, restore normal page scroll (existing cleanup must remain)
-6. Do **not** change boot copy, typewriter timing, or `bootSession` logic
-7. `prefers-reduced-motion`: layout-only fix, no new animations
+1. Boot screen uses fixed viewport height (`h-dvh max-h-dvh`), **not** `min-h-dvh` + `overflow-y-auto`
+2. Boot container: `overflow-hidden` — no internal scroll
+3. Lock scroll on both `html` and `body` while boot is active; restore on complete
+4. Set `overscroll-behavior: none` during boot to block bounce
+5. Content (logs + progress + initialize CTA) must fit within one viewport at **375px** without scrolling — tighten spacing if needed
+6. Do **not** put `overflow-hidden` on the hero root after boot (keeps projects/contact scroll)
+7. Preserve boot exit animation and `prefers-reduced-motion`
+8. Initialize button remains ≥ 44px touch target
 
-## Files (expected)
+## Files
 
-- `src/components/HeroSection.tsx` — `BootScreen`, body lock effect
-- Optional: `src/index.css` — boot utility class
+- `src/components/HeroSection.tsx` — `BootScreen` + body/html scroll lock
+- Optional: `src/index.css` only if a boot-specific utility is needed
 
 ## Do NOT
 
-- Touch `src/data/bootSession.ts`
-- Re-add hero root `overflow-hidden` (breaks section scroll after boot)
+- Change `bootSession` / sessionStorage logic
+- Break post-boot page scroll
 - Merge to `main`
+- Add npm dependencies
 
 ## Before PR
 
@@ -42,8 +38,8 @@ Remove **all scrolling** from the boot / loading screen. The boot sequence must 
 npm run check && npm run test
 ```
 
-Update AGENTS.md TASK-013 + Handoff Notes.
+Update `AGENTS.md`: mark TASK-013 `done`, Handoff Notes.
 
 ## PR title
 
-`fix: disable scroll on boot loading screen`
+`fix: lock viewport — no scroll during boot`

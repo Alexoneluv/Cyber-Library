@@ -107,11 +107,11 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — Wave 4 (ACTIVE — запускайте агентов)
+## Task Queue — Wave 4 (ACTIVE)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-013 | Boot screen no scroll | UI | `fix/boot-no-scroll` | `ready` | Wave 3 |
+| TASK-013 | Boot screen no scroll | UI | `fix/boot-no-scroll` | `done` ✅ PR #13 | Wave 3 |
 | TASK-014 | Project card flip + holo back | UI | `feat/project-card-flip` | `ready` | Wave 3 |
 | TASK-015 | Optimize + security pass | Quality | `chore/optimize-security` | `ready` | Wave 3 |
 
@@ -310,13 +310,19 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: fix/boot-no-scroll — 2026-07-23
+- **Done:** Boot uses `h-dvh max-h-dvh overflow-hidden` (no internal scroll); lock `html`+`body` overflow and `overscroll-behavior` during boot; tightened mobile spacing so logs+CTA fit 375px
+- **Files:** `src/components/HeroSection.tsx`, `src/components/CyberEffects.tsx` (progress margin), `.cursor/agents/ui-boot-no-scroll.md`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~114.30 KB gzip JS
+- **Next:** Integrator merge TASK-013
+
 - **Merged:** PR #11
 - **Done:** Desktop-only chill YouTube player (lg+)
 ### Handoff: feat/chill-player - 2026-07-23
 - **Merged:** PR #9
 - **Done:** Brand-first X glow on hero title
 ### Handoff: fix/x-glow - 2026-07-23
-- **Next:** Wave 4 planning (TBD)
+- **Next:** Wave 4 — TASK-013 boot no-scroll
 - **Bundle:** ~114.17 KB gzip JS
 - **CI:** npm run check + npm run test pass locally after each merge
 - **Merged (in order):** PR #10 fix/boot-layout -> PR #9 fix/x-glow -> PR #11 feat/chill-player
