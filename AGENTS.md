@@ -89,11 +89,11 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — Wave 3 (ACTIVE — запускайте агентов)
+## Task Queue — Wave 3 (ACTIVE)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-012 | Boot screen layout (desktop) | UI | `fix/boot-layout` | `ready` | Wave 2 |
+| TASK-012 | Boot screen layout (desktop) | UI | `fix/boot-layout` | `done` ✅ PR #10 | Wave 2 |
 | TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `ready` | Wave 2 |
 | TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `ready` | Wave 2 |
 
@@ -224,6 +224,10 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/boot-layout — 2026-07-23
+- **Done:** Boot `min-h-dvh`, body scroll lock, BootProgressBar label fix
+- **Merged:** PR #10
 
 ### Integrator merge — 2026-07-22 (Wave 2)
 - **Merged (in order):** PR #5 visual-balance → PR #7 terminal-nav → PR #8 a11y → PR #6 smoke

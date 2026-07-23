@@ -72,15 +72,17 @@ export function WarpFlash({ active }: { active: boolean }) {
 
 export function BootProgressBar({ progress }: { progress: number }) {
   return (
-    <div className="mt-8 h-1 w-full overflow-hidden rounded-full bg-slate-800">
-      <motion.div
-        className="h-full origin-left rounded-full bg-gradient-to-r from-purple-500 via-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.6)]"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: progress / 100 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        style={{ transformOrigin: "left center" }}
-      />
-      <p className="mt-2 text-[10px] tracking-widest text-slate-600 uppercase">
+    <div className="mt-8 w-full">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
+        <motion.div
+          className="h-full origin-left rounded-full bg-gradient-to-r from-purple-500 via-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.6)]"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: progress / 100 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          style={{ transformOrigin: "left center" }}
+        />
+      </div>
+      <p className="mt-2 text-[10px] tracking-widest text-slate-500 uppercase">
         Boot sequence {Math.round(progress)}%
       </p>
     </div>
