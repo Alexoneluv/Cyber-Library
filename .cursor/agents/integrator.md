@@ -18,10 +18,13 @@
 
 ## Merge order (default)
 
-Wave 3 (current):
-1. `fix/boot-layout` (TASK-012)
-2. `fix/x-glow` (TASK-010)
-3. `feat/chill-player` (TASK-011)
+Wave 4 (current):
+1. `fix/boot-no-scroll` (TASK-013)
+2. `feat/project-card-flip` (TASK-014)
+3. `chore/optimize-security` (TASK-015)
+
+Wave 3 (completed):
+1. `fix/boot-layout` → 2. `fix/x-glow` → 3. `feat/chill-player`
 
 Wave 2 (completed):
 1. `fix/visual-balance` → 2. `feat/terminal-nav` → 3. `feat/a11y-pass` → 4. `test/smoke`

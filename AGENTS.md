@@ -107,6 +107,91 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — Wave 4 (ACTIVE — запускайте агентов)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-013 | Boot screen no scroll | UI | `fix/boot-no-scroll` | `ready` | Wave 3 |
+| TASK-014 | Project card flip + holo back | UI | `feat/project-card-flip` | `ready` | Wave 3 |
+| TASK-015 | Optimize + security pass | Quality | `chore/optimize-security` | `ready` | Wave 3 |
+
+**Status values:** `ready` → `in_progress` → `done` | `blocked`
+
+### Wave 4 Merge Order (Integrator)
+
+1. TASK-013 `fix/boot-no-scroll` — boot only, lowest conflict
+2. TASK-014 `feat/project-card-flip` — ProjectsSection isolated
+3. TASK-015 `chore/optimize-security` — scattered audit, merge last
+
+---
+
+## Launch Wave 4 — 3 Cloud Agents параллельно
+
+**Общее для всех:** base branch = `main`, не merge в main.
+
+### Agent A — UI (TASK-013) Boot no scroll
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/boot-no-scroll
+
+Read AGENTS.md, .cursor/agents/ui-boot-no-scroll.md, all .cursor/rules/
+Execute TASK-013. npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Agent B — UI (TASK-014) Card flip
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/project-card-flip
+
+Read AGENTS.md, .cursor/agents/ui-project-card-flip.md, all .cursor/rules/
+Execute TASK-014. Flip cards: title front, details holo back. npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Agent C — Quality (TASK-015) Optimize + security
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch chore/optimize-security
+
+Read AGENTS.md, .cursor/agents/quality-optimize-security.md, all .cursor/rules/
+Execute TASK-015. npm audit, npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Integrator — Wave 4 (когда PR зелёные ✅)
+
+**Cursor → New Cloud Agent → Repository: Alexoneluv/Cyber-Library → Branch: main**
+
+```
+You are the Integrator Agent for Cyber-Library.
+
+Repository: Alexoneluv/Cyber-Library
+Base branch: main
+
+Read AGENTS.md, .cursor/agents/integrator.md, all .cursor/rules/
+
+Merge open PRs targeting main ONLY if CI check "quality" is green.
+
+Merge in this EXACT order (do not reorder):
+
+1. fix/boot-no-scroll        (TASK-013 — boot no scroll)
+2. feat/project-card-flip    (TASK-014 — flip cards)
+3. chore/optimize-security   (TASK-015 — optimize + security)
+
+After EACH merge:
+- pull main
+- run npm run check && npm run test
+- stop if check fails
+
+After ALL merges:
+- update AGENTS.md: mark TASK-013, 014, 015 as done
+- append Handoff Notes with PR numbers and bundle size
+
+Do NOT merge if quality CI is red.
+Do NOT force-push main.
+Do NOT implement new features — integrate only.
+```
+
+---
+
 ## Launch Wave 3 — 3 Cloud Agents параллельно
 
 **Общее для всех:** base branch = `main`, не merge в main.
