@@ -231,7 +231,7 @@ npm run check after each. Update Handoff Notes.
 - **Done:** CI `npm audit --audit-level=moderate`; `npm run audit` script; Dependabot (npm + actions weekly); Vite security headers; referrer meta in `index.html`. Audit: **0 vulnerabilities**.
 - **Files:** `.github/workflows/ci.yml`, `.github/dependabot.yml`, `vite.config.ts`, `index.html`, `package.json`, `.cursor/agents/quality-optimize-security.md`
 - **Note:** Agent prompt was missing on `main` at start — added with inferred Quality TASK-015 spec.
-- **CI:** pass (see commit for bundle size)
+- **CI:** pass, bundle 114.19 KB gzip JS; `npm run test` 7/7; `npm audit` 0 vulns
 - **Next:** Integrator merge when CI green
 
 - **Merged:** PR #11
