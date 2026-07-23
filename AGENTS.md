@@ -78,14 +78,15 @@ feat/contact-section   ──PR #4──┘
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `done` ✅ PR #6 | Wave 1 |
 | TASK-006 | Real contact links | — | — | `done` ✅ | user URLs |
 
+---
+
+## Task Queue — Wave 3 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-010 | X brand glow (hero title) | UI | `fix/x-glow` | `done` | Wave 2 |
+
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
-
-### Wave 2 Merge Order (Integrator)
-
-1. TASK-007 `fix/visual-balance` — CSS/layout, low conflict
-2. TASK-008 `feat/terminal-nav` — data + hooks
-3. TASK-009 `feat/a11y-pass` — scattered a11y fixes
-4. TASK-005 `test/smoke` — last (CI + test deps)
 
 ---
 
@@ -139,6 +140,13 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/x-glow — 2026-07-23
+- **Done:** Brand-first X glow on hero `XODX` — `.x-glow` on each X (cyan primary / purple secondary breathe); `OD` quieter; ambient `.title-glow` softened; reduced-motion disables animation.
+- **Files:** `src/components/HeroSection.tsx`, `src/index.css`, `.cursor/agents/ui-x-glow.md`
+- **Note:** `.cursor/agents/ui-x-glow.md` was missing on `main` at start — added with task spec inferred from branch `fix/x-glow` + visual identity rules.
+- **CI:** pass (see commit)
+- **Next:** Integrator merge when CI green
 
 ### Integrator merge — 2026-07-22 (Wave 2)
 - **Merged (in order):** PR #5 visual-balance → PR #7 terminal-nav → PR #8 a11y → PR #6 smoke
