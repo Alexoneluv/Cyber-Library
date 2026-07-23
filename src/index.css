@@ -386,6 +386,31 @@
     }
   }
 
+  .chill-eq-bar {
+    min-height: 12%;
+    transform-origin: bottom;
+    opacity: 0.45;
+  }
+
+  .chill-eq-bar--active {
+    animation: chill-eq-pulse 0.85s ease-in-out infinite alternate;
+    animation-delay: var(--eq-delay, 0s);
+    opacity: 0.95;
+  }
+
+  @keyframes chill-eq-pulse {
+    from {
+      transform: scaleY(var(--eq-scale, 0.35));
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  .chill-volume {
+    accent-color: #22d3ee;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .grid-drift,
     .scanline-overlay::after,
@@ -400,6 +425,7 @@
     .boot-log-enter,
     .terminal-entry-enter,
     .terminal-shake,
+    .chill-eq-bar--active,
     .glitch-layer-cyan,
     .glitch-layer-purple {
       animation: none !important;
