@@ -39,7 +39,7 @@ feat/contact-section   ──PR #4──┘
 | #1 | `feat/projects-section` | TASK-001 Projects | ✅ |
 | #4 | `feat/contact-section` | TASK-002 Contact | ✅ |
 
-Последний коммит на GitHub `main`: Wave 2 complete (TASK-007, 008, 009, 005 merged).
+Последний коммит на GitHub `main`: Wave 3 complete (TASK-012, 010, 011 merged).
 
 ---
 
@@ -89,13 +89,13 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — Wave 3 (ACTIVE)
+## Task Queue — Wave 3 (DONE)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-012 | Boot screen layout (desktop) | UI | `fix/boot-layout` | `done` ✅ PR #10 | Wave 2 |
-| TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `ready` | Wave 2 |
-| TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `ready` | Wave 2 |
+| TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `done` PR #9 | Wave 2 |
+| TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `done` PR #11 | Wave 2 |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
 
@@ -225,6 +225,17 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+- **Merged:** PR #11
+- **Done:** Desktop-only chill YouTube player (lg+)
+### Handoff: feat/chill-player - 2026-07-23
+- **Merged:** PR #9
+- **Done:** Brand-first X glow on hero title
+### Handoff: fix/x-glow - 2026-07-23
+- **Next:** Wave 4 planning (TBD)
+- **Bundle:** ~114.17 KB gzip JS
+- **CI:** npm run check + npm run test pass locally after each merge
+- **Merged (in order):** PR #10 fix/boot-layout -> PR #9 fix/x-glow -> PR #11 feat/chill-player
+### Integrator merge - 2026-07-23 (Wave 3)
 ### Handoff: fix/boot-layout — 2026-07-23
 - **Done:** Boot `min-h-dvh`, body scroll lock, BootProgressBar label fix
 - **Merged:** PR #10
