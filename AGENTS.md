@@ -39,7 +39,7 @@ feat/contact-section   ──PR #4──┘
 | #1 | `feat/projects-section` | TASK-001 Projects | ✅ |
 | #4 | `feat/contact-section` | TASK-002 Contact | ✅ |
 
-Последний коммит на GitHub `main`: Wave 3 complete (TASK-012, 010, 011 merged).
+Последний коммит на GitHub `main`: Wave 4 complete (TASK-013, 014, 015 merged).
 
 ---
 
@@ -97,31 +97,23 @@ feat/contact-section   ──PR #4──┘
 | TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `done` PR #9 | Wave 2 |
 | TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `done` PR #11 | Wave 2 |
 
-**Status values:** `ready` → `in_progress` → `done` | `blocked`
-
-### Wave 3 Merge Order (Integrator)
-
-1. TASK-012 `fix/boot-layout` — boot screen only, lowest conflict
-2. TASK-010 `fix/x-glow` — CSS/title, low conflict
-3. TASK-011 `feat/chill-player` — terminal layout + new component, merge last
-
 ---
 
-## Task Queue — Wave 4 (ACTIVE)
+## Task Queue — Wave 4 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-013 | Boot screen no scroll | UI | `fix/boot-no-scroll` | `done` ✅ PR #13 | Wave 3 |
 | TASK-014 | Project card flip + holo back | UI | `feat/project-card-flip` | `done` ✅ PR #14 | Wave 3 |
-| TASK-015 | Optimize + security pass | Quality | `chore/optimize-security` | `ready` | Wave 3 |
+| TASK-015 | Optimize + security pass | Quality | `chore/optimize-security` | `done` ✅ PR #15 | Wave 3 |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
 
-### Wave 4 Merge Order (Integrator)
+### Wave 4 Merge Order (Integrator) — DONE ✅
 
-1. TASK-013 `fix/boot-no-scroll` — boot only, lowest conflict
-2. TASK-014 `feat/project-card-flip` — ProjectsSection isolated
-3. TASK-015 `chore/optimize-security` — scattered audit, merge last
+1. TASK-013 `fix/boot-no-scroll` — ✅ PR #13
+2. TASK-014 `feat/project-card-flip` — ✅ PR #14
+3. TASK-015 `chore/optimize-security` — ✅ PR #15
 
 ---
 
@@ -310,6 +302,16 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Integrator merge — 2026-07-23 (Wave 4)
+- **Merged (in order):** PR #13 boot-no-scroll → PR #14 project-card-flip → PR #15 optimize-security
+- **CI:** `npm run check` + `npm run test` pass; `npm audit` 0 vulns
+- **Bundle:** ~114.30 KB gzip JS
+- **Next:** Wave 5 planning (TBD)
+
+### Handoff: chore/optimize-security — 2026-07-23
+- **Done:** CI npm audit, Dependabot, Vite security headers, referrer meta
+- **Merged:** PR #15
+
 ### Handoff: fix/boot-no-scroll — 2026-07-23
 - **Done:** Boot viewport lock, no scroll during boot
 - **Merged:** PR #13
@@ -385,7 +387,7 @@ _(none — TASK-006 resolved 2026-07-23: email + GitHub)_
 
 ## CI
 
-`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → test → build → bundle ≤ 200 KB gzip
+`.github/workflows/ci.yml` on push/PR to `main`: audit → lint → typecheck → test → build → bundle ≤ 200 KB gzip
 
 ---
 
