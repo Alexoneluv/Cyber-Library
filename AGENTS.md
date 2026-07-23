@@ -107,6 +107,18 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — Wave 4 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-014 | Project card flip (holo back) | UI | `feat/project-card-flip` | `done` | Wave 3 |
+
+### Wave 4 Merge Order (Integrator)
+
+1. TASK-014 `feat/project-card-flip`
+
+---
+
 ## Launch Wave 3 — 3 Cloud Agents параллельно
 
 **Общее для всех:** base branch = `main`, не merge в main.
@@ -224,6 +236,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/project-card-flip — 2026-07-23
+- **Done:** Project cards flip (tap/Enter/Space): title front, holographic details back with sheen. Reduced-motion uses opacity crossfade.
+- **Files:** `src/components/ProjectsSection.tsx`, `src/index.css`, `.cursor/agents/ui-project-card-flip.md`
+- **CI:** `npm run check` + `npm run test` pass
+- **Next:** Integrator merge TASK-014
 
 - **Merged:** PR #11
 - **Done:** Desktop-only chill YouTube player (lg+)

@@ -411,6 +411,107 @@
     accent-color: #22d3ee;
   }
 
+  .project-card-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+
+  .project-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .project-card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .project-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .project-card-reduced {
+    transition: none;
+  }
+
+  .project-card-reduced .project-card-front {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .project-card-reduced .project-card-back {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .project-card-reduced.is-flipped .project-card-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .project-card-reduced.is-flipped .project-card-back {
+    opacity: 1;
+  }
+
+  .project-card-holo {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(34, 211, 238, 0.12) 35%,
+        rgba(168, 85, 247, 0.18) 65%,
+        rgba(15, 23, 42, 0.95) 100%
+      );
+    overflow: hidden;
+  }
+
+  .project-card-holo::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(34, 211, 238, 0.18) 45%,
+      rgba(168, 85, 247, 0.22) 55%,
+      transparent 70%
+    );
+    animation: holo-sheen 4.5s ease-in-out infinite;
+  }
+
+  .project-card-holo::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(34, 211, 238, 0.04) 2px,
+      rgba(34, 211, 238, 0.04) 4px
+    );
+    z-index: 0;
+  }
+
+  .project-card-holo > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes holo-sheen {
+    0%,
+    100% {
+      transform: translateX(-18%) translateY(-8%) rotate(8deg);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(18%) translateY(8%) rotate(8deg);
+      opacity: 0.85;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .grid-drift,
     .scanline-overlay::after,
@@ -426,9 +527,14 @@
     .terminal-entry-enter,
     .terminal-shake,
     .chill-eq-bar--active,
+    .project-card-holo::before,
     .glitch-layer-cyan,
     .glitch-layer-purple {
       animation: none !important;
+    }
+
+    .project-card-inner {
+      transition: none;
     }
   }
 }
