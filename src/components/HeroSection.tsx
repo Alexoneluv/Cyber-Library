@@ -166,7 +166,7 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
     <motion.div
       role="status"
       aria-label="System boot sequence"
-      className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black px-6"
+      className="relative z-20 flex min-h-dvh w-full flex-col items-center justify-center overflow-y-auto bg-black px-6 py-10"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
@@ -186,8 +186,8 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
         exit={{ x: "100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
       />
 
-      <div className="relative z-10 w-full max-w-2xl font-mono text-sm text-cyan-400/90 sm:text-base">
-        <p className="mb-6 text-purple-500/80">
+      <div className="relative z-10 my-auto w-full max-w-2xl font-mono text-sm text-cyan-400/90 sm:text-base">
+        <p className="mb-6 text-purple-400/80">
           {"// SYS_BOOT :: COGNITIVE_ARCHIVE_v2026"}
         </p>
 
@@ -204,8 +204,8 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
             {typingLine}
             <motion.span
               className="ml-0.5 inline-block h-4 w-2 bg-cyan-400"
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
+              animate={reducedMotion ? { opacity: 1 } : { opacity: [1, 0, 1] }}
+              transition={reducedMotion ? undefined : { duration: 0.8, repeat: Infinity }}
             />
           </p>
         )}
@@ -216,9 +216,9 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
           {isDone && (
             <motion.div
               className="mt-8 flex justify-center"
-              initial={{ opacity: 0, y: 16 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
+              transition={reducedMotion ? { duration: 0 } : { delay: 0.3, duration: 0.5 }}
             >
               <InitializeButton onClick={onInitialize} reducedMotion={reducedMotion} />
             </motion.div>
@@ -418,6 +418,15 @@ export default function HeroSection() {
 
   const [isBootComplete, setIsBootComplete] = useState(() => isBootSessionComplete());
   const [isWarping, setIsWarping] = useState(false);
+
+  useEffect(() => {
+    if (isBootComplete) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isBootComplete]);
 
   const handleInitialize = useCallback(() => {
     setIsWarping(true);
