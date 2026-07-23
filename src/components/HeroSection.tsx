@@ -296,7 +296,11 @@ function GlitchTitle() {
           isHovered ? "glitch-active" : ""
         }`}
       >
-        <span className="relative z-10">XODX</span>
+        <span className="relative z-10">
+          <span className="x-glow">X</span>
+          <span className="text-slate-100">OD</span>
+          <span className="x-glow">X</span>
+        </span>
         {isHovered && (
           <>
             <span
