@@ -145,7 +145,7 @@ npm run check after each. Update Handoff Notes.
 - **Done:** Brand-first X glow on hero `XODX` — `.x-glow` on each X (cyan primary / purple secondary breathe); `OD` quieter; ambient `.title-glow` softened; reduced-motion disables animation.
 - **Files:** `src/components/HeroSection.tsx`, `src/index.css`, `.cursor/agents/ui-x-glow.md`
 - **Note:** `.cursor/agents/ui-x-glow.md` was missing on `main` at start — added with task spec inferred from branch `fix/x-glow` + visual identity rules.
-- **CI:** pass (see commit)
+- **CI:** pass, bundle 112.56 KB gzip JS; `npm run test` 7/7
 - **Next:** Integrator merge when CI green
 
 ### Integrator merge — 2026-07-22 (Wave 2)
