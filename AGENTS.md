@@ -89,6 +89,18 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — Wave 3 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-012 | Boot screen layout fix | UI | `fix/boot-layout` | `done` | Wave 2 |
+
+### Wave 3 Merge Order (Integrator)
+
+1. TASK-012 `fix/boot-layout`
+
+---
+
 ## Launch Wave 2 — 4 Cloud Agents параллельно
 
 **Общее для всех:** base branch = `main`, не merge в main.
@@ -139,6 +151,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/boot-layout — 2026-07-23
+- **Done:** Boot screen fills viewport again after visual-balance removed hero `min-h-screen`. `BootScreen` uses `relative min-h-dvh` (not absolute). Body scroll locked during boot. `BootProgressBar` label moved outside `h-1 overflow-hidden`.
+- **Files:** `src/components/HeroSection.tsx`, `src/components/CyberEffects.tsx`, `.cursor/agents/ui-boot-layout.md`
+- **CI:** `npm run check` + `npm run test` pass
+- **Next:** Integrator merge TASK-012
 
 ### Integrator merge — 2026-07-22 (Wave 2)
 - **Merged (in order):** PR #5 visual-balance → PR #7 terminal-nav → PR #8 a11y → PR #6 smoke
