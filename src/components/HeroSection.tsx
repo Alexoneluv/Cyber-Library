@@ -5,6 +5,7 @@ import {
   type Variants,
 } from "framer-motion";
 import TerminalPrompt from "./TerminalPrompt";
+import ChillPlayer from "./ChillPlayer";
 import {
   BootProgressBar,
   HudFrame,
@@ -400,9 +401,12 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
         <SystemTicker />
       </section>
 
-      {/* Terminal — clean slate background, no purple grid bleed */}
+      {/* Terminal + chill player (lg+) — clean slate, matched panel width */}
       <div className="relative z-10 border-t border-slate-800/80 bg-slate-950">
-        <TerminalPrompt />
+        <div className="mx-auto flex w-full flex-col items-center lg:max-w-[min(100%,96rem)] lg:flex-row lg:items-stretch lg:justify-center lg:gap-6 lg:px-6">
+          <TerminalPrompt />
+          <ChillPlayer />
+        </div>
       </div>
     </motion.div>
   );
