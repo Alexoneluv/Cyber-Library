@@ -16,25 +16,25 @@ const TRACKS: ChillTrack[] = [
   {
     id: "neural-drift",
     title: "Neural Drift",
-    subtitle: "ambient pad · archive deep",
-    freq: 110,
-    cutoff: 480,
-  },
-  {
-    id: "cyan-pulse",
-    title: "Cyan Pulse",
-    subtitle: "soft drone · cognitive calm",
-    freq: 98,
-    cutoff: 420,
-  },
-  {
-    id: "purple-haze",
-    title: "Purple Haze Loop",
-    subtitle: "detuned hum · night mode",
-    freq: 130.81,
-    cutoff: 520,
-  },
-];
+            subtitle: "encrypted pad · night ops",
+            freq: 110,
+            cutoff: 480,
+          },
+          {
+            id: "cyan-pulse",
+            title: "Cyan Pulse",
+            subtitle: "soft drone · ghost channel",
+            freq: 98,
+            cutoff: 420,
+          },
+          {
+            id: "purple-haze",
+            title: "Purple Haze Loop",
+            subtitle: "detuned hum · black ICE",
+            freq: 130.81,
+            cutoff: 520,
+          },
+        ];
 
 const EQ_BARS = 12;
 
@@ -182,9 +182,9 @@ export default function ChillPlayer() {
           id="chill-heading"
           className="text-xs tracking-[0.3em] text-cyan-400/80 uppercase"
         >
-          Chill Stream
+          Cyberpunk Hacker Radio
         </h2>
-        <span className="text-[10px] text-slate-500">Web Audio · ambient synth</span>
+        <span className="text-[10px] text-slate-500">Web Audio · pirate freq</span>
       </div>
 
       <div
@@ -212,7 +212,7 @@ export default function ChillPlayer() {
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
           <span className="ml-2 text-[10px] tracking-widest text-slate-500 uppercase">
-            chill_stream — ambient
+            hacker_radio — encrypted
           </span>
           <span
             className={`ml-auto text-[10px] tracking-widest uppercase ${
@@ -258,7 +258,7 @@ export default function ChillPlayer() {
 
           <div
             role="toolbar"
-            aria-label="Chill player controls"
+            aria-label="Cyberpunk Hacker Radio controls"
             className="mt-6 flex flex-wrap items-center gap-2 border-t border-cyan-400/10 pt-4"
           >
             <button
@@ -272,7 +272,7 @@ export default function ChillPlayer() {
             <button
               type="button"
               onClick={togglePlay}
-              aria-label={playing ? "Pause ambient stream" : "Play ambient stream"}
+              aria-label={playing ? "Pause hacker radio" : "Play hacker radio"}
               aria-pressed={playing}
               className="inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200"
             >
@@ -296,7 +296,7 @@ export default function ChillPlayer() {
                 step={0.01}
                 value={volume}
                 onChange={(event) => setVolume(Number(event.target.value))}
-                aria-label="Ambient volume"
+                aria-label="Radio volume"
                 className="chill-volume h-1.5 w-24 cursor-pointer accent-cyan-400"
               />
             </label>
@@ -305,7 +305,7 @@ export default function ChillPlayer() {
       </div>
 
       <p className="mt-6 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
-        Desktop signal · lg+ only
+        Encrypted broadcast · lg+ only
       </p>
     </motion.section>
   );
