@@ -89,6 +89,91 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — Wave 3 (ACTIVE — запускайте агентов)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-012 | Boot screen layout (desktop) | UI | `fix/boot-layout` | `ready` | Wave 2 |
+| TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `ready` | Wave 2 |
+| TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `ready` | Wave 2 |
+
+**Status values:** `ready` → `in_progress` → `done` | `blocked`
+
+### Wave 3 Merge Order (Integrator)
+
+1. TASK-012 `fix/boot-layout` — boot screen only, lowest conflict
+2. TASK-010 `fix/x-glow` — CSS/title, low conflict
+3. TASK-011 `feat/chill-player` — terminal layout + new component, merge last
+
+---
+
+## Launch Wave 3 — 3 Cloud Agents параллельно
+
+**Общее для всех:** base branch = `main`, не merge в main.
+
+### Agent A — UI (TASK-012) Boot layout
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/boot-layout
+
+Read AGENTS.md, .cursor/agents/ui-boot-layout.md, all .cursor/rules/
+Execute TASK-012. npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Agent B — UI (TASK-010) X glow
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/x-glow
+
+Read AGENTS.md, .cursor/agents/ui-x-glow.md, all .cursor/rules/
+Execute TASK-010. npm run check. Open PR. Do not merge.
+```
+
+### Agent C — UI (TASK-011) Chill player
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/chill-player
+
+Read AGENTS.md, .cursor/agents/ui-chill-player.md, all .cursor/rules/
+Execute TASK-011. Player desktop-only (lg+). Match terminal panel size. npm run check && npm run test. Open PR. Do not merge.
+```
+
+### Integrator — Wave 3 (когда PR зелёные ✅)
+
+**Cursor → New Cloud Agent → Repository: Alexoneluv/Cyber-Library → Branch: main**
+
+```
+You are the Integrator Agent for Cyber-Library.
+
+Repository: Alexoneluv/Cyber-Library
+Base branch: main
+
+Read AGENTS.md, .cursor/agents/integrator.md, all .cursor/rules/
+
+Merge open PRs targeting main ONLY if CI check "quality" is green.
+
+Merge in this EXACT order (do not reorder):
+
+1. fix/boot-layout       (TASK-012 — boot screen layout)
+2. fix/x-glow            (TASK-010 — rounded X glow)
+3. feat/chill-player     (TASK-011 — desktop YouTube player)
+
+After EACH merge:
+- pull main
+- run npm run check && npm run test
+- stop if check fails
+
+After ALL merges:
+- update AGENTS.md: mark TASK-012, 010, 011 as done
+- append Handoff Notes with PR numbers and bundle size
+
+Do NOT merge if quality CI is red.
+Do NOT force-push main.
+Do NOT implement new features — integrate only.
+```
+
+---
+
 ## Launch Wave 2 — 4 Cloud Agents параллельно
 
 **Общее для всех:** base branch = `main`, не merge в main.
@@ -179,7 +264,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: TASK-006 contact links — 2026-07-23
 - **Done:** Email `xuaxelios@gmail.com`, GitHub [Alexoneluv](https://github.com/Alexoneluv)
 - **Files:** `src/data/terminalCommands.ts` (ContactSection reads from there)
-- **Note:** Telegram not provided — placeholder removed
+- **Note:** Telegram — placeholder `@xodx` (как раньше)
 
 ### Handoff: feat/seo-meta — 2026-07-22
 - OG tags + favicon.svg

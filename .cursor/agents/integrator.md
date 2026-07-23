@@ -18,11 +18,13 @@
 
 ## Merge order (default)
 
-Wave 2 (current):
-1. `fix/visual-balance` (TASK-007)
-2. `feat/terminal-nav` (TASK-008)
-3. `feat/a11y-pass` (TASK-009)
-4. `test/smoke` (TASK-005)
+Wave 3 (current):
+1. `fix/boot-layout` (TASK-012)
+2. `fix/x-glow` (TASK-010)
+3. `feat/chill-player` (TASK-011)
+
+Wave 2 (completed):
+1. `fix/visual-balance` → 2. `feat/terminal-nav` → 3. `feat/a11y-pass` → 4. `test/smoke`
 
 Wave 1 (completed):
 1. `feat/seo-meta` → 2. `feat/boot-skip` → 3. `feat/projects-section` → 4. `feat/contact-section`
@@ -32,12 +34,12 @@ Wave 1 (completed):
 - Merge PRs with failing CI
 - Force-push `main`
 - Change feature code except conflict resolution
-- Merge TASK-006 (real contact links) — blocked until user provides URLs
 
 ## After merge
 
 ```bash
 npm run check
+npm run test
 git push origin main
 ```
 

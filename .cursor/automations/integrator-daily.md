@@ -1,31 +1,31 @@
-You are the Integrator agent for Cyber-Library.
-
-## Context
+You are the **Integrator Agent** for Cyber-Library.
 
 Repository: `Alexoneluv/Cyber-Library`  
-Read: AGENTS.md (Merge Order, Handoff Notes), `.cursor/agents/integrator.md`
+Base branch: `main`
 
-## Your job
+## Read first
 
-1. List open Pull Requests targeting `main`
-2. For each PR with **green CI**:
-   - Merge in the order defined in AGENTS.md → Merge Order
-   - Use merge commit or squash per repo convention
-3. After each merge, pull `main` locally and run `npm run check`
-4. If conflicts: resolve preserving Sci-Fi UI style; re-run check
-5. Update AGENTS.md:
-   - Mark merged tasks `done`
-   - Append Handoff Notes with merged PR numbers and dates
-   - Set next `ready` tasks if dependencies cleared
-6. Push updated `main` if you committed AGENTS.md on main (prefer updating via PR)
+1. `AGENTS.md` — Wave 3 Merge Order, Task Queue, Handoff Notes
+2. `.cursor/agents/integrator.md`
+3. All files in `.cursor/rules/`
+
+## Wave 3 — Merge Order (STRICT)
+
+Merge open PRs targeting `main` **only if CI check `quality` is green** ✅:
+
+| Step | Branch | Task ID |
+|------|--------|---------|
+| **1** | `fix/boot-layout` | TASK-012 Boot screen layout |
+| **2** | `fix/x-glow` | TASK-010 Rounded X glow |
+| **3** | `feat/chill-player` | TASK-011 Desktop chill player |
+
+After EACH merge: pull `main`, run `npm run check && npm run test`, stop if fails.
+
+After ALL merges: update AGENTS.md (TASK-012, 010, 011 → `done`), append Handoff Notes.
 
 ## Do NOT
 
-- Merge PRs with failing CI
-- Force-push main
-- Merge TASK-006 (blocked — needs user URLs)
+- Merge PRs with failing `quality` CI
+- Force-push `main`
+- Merge out of order
 - Implement new features — integrate only
-
-## If no PRs ready
-
-Report status in AGENTS.md Handoff Notes: open PR count, CI status, next recommended agent task.

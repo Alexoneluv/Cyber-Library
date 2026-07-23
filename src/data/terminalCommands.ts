@@ -139,6 +139,7 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
         { type: "blank" },
         { type: "link-row", label: "Email", href: "mailto:xuaxelios@gmail.com", display: "xuaxelios@gmail.com" },
         { type: "link-row", label: "GitHub", href: "https://github.com/Alexoneluv", display: "github.com/Alexoneluv" },
+        { type: "link-row", label: "Telegram", href: "https://t.me/xodx", display: "@xodx" },
         { type: "blank" },
         { type: "text", content: "  Ответ обычно в течение 24h. Шифрование: optional.", tone: "success" },
         { type: "blank" },
