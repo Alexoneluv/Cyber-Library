@@ -97,13 +97,15 @@ feat/contact-section   ──PR #4──┘
 | TASK-010 | Rounded glow on letter X | UI | `fix/x-glow` | `done` PR #9 | Wave 2 |
 | TASK-011 | Desktop chill YouTube player | UI | `feat/chill-player` | `done` PR #11 | Wave 2 |
 
+---
+
+## Task Queue — Wave 4 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-015 | Optimize + security (npm audit) | Quality | `chore/optimize-security` | `done` | Wave 3 |
+
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
-
-### Wave 3 Merge Order (Integrator)
-
-1. TASK-012 `fix/boot-layout` — boot screen only, lowest conflict
-2. TASK-010 `fix/x-glow` — CSS/title, low conflict
-3. TASK-011 `feat/chill-player` — terminal layout + new component, merge last
 
 ---
 
@@ -225,6 +227,13 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: chore/optimize-security — 2026-07-23
+- **Done:** CI `npm audit --audit-level=moderate`; `npm run audit` script; Dependabot (npm + actions weekly); Vite security headers; referrer meta in `index.html`. Audit: **0 vulnerabilities**.
+- **Files:** `.github/workflows/ci.yml`, `.github/dependabot.yml`, `vite.config.ts`, `index.html`, `package.json`, `.cursor/agents/quality-optimize-security.md`
+- **Note:** Agent prompt was missing on `main` at start — added with inferred Quality TASK-015 spec.
+- **CI:** pass (see commit for bundle size)
+- **Next:** Integrator merge when CI green
+
 - **Merged:** PR #11
 - **Done:** Desktop-only chill YouTube player (lg+)
 ### Handoff: feat/chill-player - 2026-07-23
@@ -294,7 +303,7 @@ _(none — TASK-006 resolved 2026-07-23: email + GitHub)_
 
 ## CI
 
-`.github/workflows/ci.yml` on push/PR to `main`: lint → typecheck → test → build → bundle ≤ 200 KB gzip
+`.github/workflows/ci.yml` on push/PR to `main`: audit → lint → typecheck → test → build → bundle ≤ 200 KB gzip
 
 ---
 

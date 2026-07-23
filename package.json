@@ -12,6 +12,7 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "audit": "npm audit --audit-level=moderate",
     "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
