@@ -137,9 +137,8 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
       return [
         { type: "text", content: "[ COMM_CHANNELS ]", tone: "accent" },
         { type: "blank" },
-        { type: "link-row", label: "Email", href: "mailto:hello@xodx.dev", display: "hello@xodx.dev" },
-        { type: "link-row", label: "GitHub", href: "https://github.com/xodx", display: "github.com/xodx" },
-        { type: "link-row", label: "Telegram", href: "https://t.me/xodx", display: "@xodx" },
+        { type: "link-row", label: "Email", href: "mailto:xuaxelios@gmail.com", display: "xuaxelios@gmail.com" },
+        { type: "link-row", label: "GitHub", href: "https://github.com/Alexoneluv", display: "github.com/Alexoneluv" },
         { type: "blank" },
         { type: "text", content: "  Ответ обычно в течение 24h. Шифрование: optional.", tone: "success" },
         { type: "blank" },

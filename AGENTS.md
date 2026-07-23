@@ -76,7 +76,7 @@ feat/contact-section   ──PR #4──┘
 | TASK-008 | Terminal nav → sections | Features | `feat/terminal-nav` | `done` ✅ PR #7 | Wave 1 |
 | TASK-009 | Accessibility pass | Quality | `feat/a11y-pass` | `done` ✅ PR #8 | Wave 1 |
 | TASK-005 | Vitest smoke tests | Quality | `test/smoke` | `done` ✅ PR #6 | Wave 1 |
-| TASK-006 | Real contact links | — | — | `blocked` | user URLs |
+| TASK-006 | Real contact links | — | — | `done` ✅ | user URLs |
 
 **Status values:** `ready` → `in_progress` → `done` | `blocked`
 
@@ -176,6 +176,11 @@ npm run check after each. Update Handoff Notes.
 - **Done:** Vitest smoke tests; CI `npm run test` step
 - **Merged:** PR #6
 
+### Handoff: TASK-006 contact links — 2026-07-23
+- **Done:** Email `xuaxelios@gmail.com`, GitHub [Alexoneluv](https://github.com/Alexoneluv)
+- **Files:** `src/data/terminalCommands.ts` (ContactSection reads from there)
+- **Note:** Telegram not provided — placeholder removed
+
 ### Handoff: feat/seo-meta — 2026-07-22
 - OG tags + favicon.svg
 
@@ -183,9 +188,7 @@ npm run check after each. Update Handoff Notes.
 
 ## Blocked
 
-| ID | Reason | User action |
-|----|--------|-------------|
-| TASK-006 | Real contact URLs | Provide email, GitHub, Telegram |
+_(none — TASK-006 resolved 2026-07-23: email + GitHub)_
 
 ---
 
