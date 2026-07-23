@@ -240,22 +240,38 @@
 
   .title-glow {
     text-shadow:
-      0 0 16px rgba(34, 211, 238, 0.25),
-      0 0 32px rgba(168, 85, 247, 0.2);
-    animation: title-breathe 3s ease-in-out infinite;
+      0 0 10px rgba(34, 211, 238, 0.12),
+      0 0 24px rgba(168, 85, 247, 0.1);
   }
 
-  @keyframes title-breathe {
+  /* Brand mark: letter X carries the primary sci-fi glow */
+  .x-glow {
+    position: relative;
+    display: inline-block;
+    color: #e2e8f0;
+    text-shadow:
+      0 0 8px rgba(34, 211, 238, 0.55),
+      0 0 18px rgba(34, 211, 238, 0.4),
+      0 0 36px rgba(168, 85, 247, 0.35),
+      0 0 56px rgba(34, 211, 238, 0.2);
+    animation: x-glow-breathe 2.8s ease-in-out infinite;
+  }
+
+  @keyframes x-glow-breathe {
     0%,
     100% {
       text-shadow:
-        0 0 16px rgba(34, 211, 238, 0.25),
-        0 0 32px rgba(168, 85, 247, 0.2);
+        0 0 8px rgba(34, 211, 238, 0.55),
+        0 0 18px rgba(34, 211, 238, 0.4),
+        0 0 36px rgba(168, 85, 247, 0.35),
+        0 0 56px rgba(34, 211, 238, 0.2);
     }
     50% {
       text-shadow:
-        0 0 22px rgba(34, 211, 238, 0.35),
-        0 0 40px rgba(168, 85, 247, 0.28);
+        0 0 12px rgba(34, 211, 238, 0.75),
+        0 0 26px rgba(34, 211, 238, 0.55),
+        0 0 48px rgba(168, 85, 247, 0.45),
+        0 0 72px rgba(34, 211, 238, 0.28);
     }
   }
 
@@ -377,6 +393,7 @@
     .hud-ring,
     .ticker-track,
     .title-glow,
+    .x-glow,
     .status-pulse,
     .processing-dots span,
     .bar-fill,
