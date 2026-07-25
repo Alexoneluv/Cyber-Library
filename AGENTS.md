@@ -406,7 +406,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: chore/site-audit — 2026-07-25
 - **Done:** TASK-022 full site audit after PR #25/#26 — lazy `ContactSection`; defer YouTube IFrame API/player boot until `lg+`; `safeHref` for terminal/contact links; CSP + COOP headers; removed stale `data-terminal-panel`; verified XSS (React text), touch 44px, reduced-motion, player `hidden` <lg, no secrets
 - **Files:** `src/App.tsx`, `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/components/ContactSection.tsx`, `src/lib/safeHref.ts`, `tests/safeHref.test.ts`, `vite.config.ts`, `index.html`, `.cursor/agents/quality-site-audit.md`, `AGENTS.md`
-- **CI:** pending local audit/check/test
+- **CI:** `npm audit --audit-level=moderate` 0 vulns; `npm run check` pass; `npm run test` 10/10; main JS **114.97 KB gzip** (+ ContactSection lazy 1.23 KB, ProjectsSection 2.20 KB)
 - **Next:** Integrator merge when green
 
 ### Handoff: feat/player-volume-always-open — 2026-07-25
