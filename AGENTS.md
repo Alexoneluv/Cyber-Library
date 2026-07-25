@@ -117,7 +117,7 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — Wave 5 (TASK-020 pending)
+## Task Queue — Wave 5 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
@@ -125,9 +125,36 @@ feat/contact-section   ──PR #4──┘
 | TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
 | TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `done` ✅ PR #22 | TASK-017 |
 | TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `done` ✅ PR #24 | TASK-017 |
-| TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `ready` | TASK-017 |
+| TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `done` ✅ PR #23 | TASK-017 |
 
-### Wave 5 Merge Order (Integrator)
+---
+
+## Task Queue — TASK-021 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-021 | Volume slider + always-open player | UI | `feat/player-volume-always-open` | `done` | Wave 5 |
+
+### Launch — UI Agent (TASK-021)
+
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/player-volume-always-open
+
+Read AGENTS.md, .cursor/agents/ui-player-volume-always-open.md, all .cursor/rules/
+
+Execute TASK-021:
+1. git pull origin main — работать с актуальным кодом
+2. Вернуть ползунок громкости (Vol) в ChillPlayer — синхрон с YouTube setVolume, Mute совместим
+3. Плеер на lg+ всегда открыт и полного размера сразу после boot — без клика по терминалу
+4. CSS-first stretch + min-height; ResizeObserver только как дополнение
+
+npm run check && npm run test. Open PR. Do not merge.
+```
+
+---
+
+## Task Queue — Wave 5 archive (merge order)
 
 1. TASK-018 `fix/player-unmute`
 2. TASK-019 `fix/player-match-terminal`
@@ -351,29 +378,31 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: feat/player-volume-always-open — 2026-07-25
+- **Done:** Volume slider (Vol) synced with YouTube `setVolume`; Mute restores last non-zero volume. Player panel uses CSS `min-h-[min(420px,50vh)]` + `lg:flex-1` so it is full size on first paint without terminal click; ResizeObserver only bumps `minHeight` when terminal grows.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~115.31 KB gzip JS
+- **Next:** Integrator merge PR
+
 ### Handoff: fix/player-eq-refine — 2026-07-25
 - **Done:** Taller EQ (`h-24` / `sm:h-32`); wider bar scale range + staggered delays/durations; softer red→yellow→green→cyan→purple gradient and glow
 - **Files:** `src/components/ChillPlayer.tsx`, `src/index.css`, `.cursor/agents/ui-player-eq-refine.md`, `AGENTS.md`
 - **CI:** pass (check + test), bundle ~115.04 KB gzip JS
-- **Next:** Integrator merge TASK-020 (Wave 5 last)
+- **Merged:** PR #23 → `main` (`b37519b`)
+
+### Integrator merge — 2026-07-25 (Wave 5 complete)
+- **Merged (in order):** PR #21 wave5-prompts → PR #22 player-unmute → PR #24 player-match-terminal → PR #23 player-eq-refine
+- **CI:** `npm run check` + `npm run test` pass after each merge
+- **Bundle:** ~115.04 KB gzip JS
+- **Next:** TASK-021 volume slider + always-open player
 
 ### Handoff: fix/player-match-terminal — 2026-07-25
-- **Done:** Hacker radio `terminal-panel` matches open terminal panel width (`max-w-3xl` / `lg:flex-1`) and height on `lg+` via `ResizeObserver` on `[data-terminal-panel]`; video cover (`chill-yt-cover`) fills remaining space (`min-height: 0` on lg); columns `lg:items-stretch` + `lg:self-stretch`
-- **Files:** `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/index.css`, `src/components/HeroSection.tsx` (comment)
-- **CI:** pass, bundle 115.03 KB gzip JS; `npm run test` 7/7
+- **Done:** Hacker radio panel matches terminal width/height on `lg+` via `ResizeObserver` on `[data-terminal-panel]`
 - **Merged:** PR #24 → `main` (`f1c6939`)
 
 ### Handoff: fix/player-unmute — 2026-07-25
-- **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
-- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
-- **CI:** pass, bundle 114.83 KB gzip JS; `npm run test` 7/7
+- **Done:** Play / Stop / Mute only; default unmuted at volume 50; muted autoplay fallback → unmute on Play
 - **Merged:** PR #22 → `main` (`cf307b2`)
-
-### Integrator merge — 2026-07-25 (Wave 5 partial)
-- **Merged (in order):** PR #21 wave5-prompts → PR #22 player-unmute → PR #24 player-match-terminal
-- **CI:** `npm run check` + `npm run test` pass after each merge
-- **Bundle:** ~115.03 KB gzip JS
-- **Next:** PR #23 player-eq-refine (TASK-020)
 
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.

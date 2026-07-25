@@ -355,7 +355,7 @@ export default function TerminalPrompt() {
         role="region"
         aria-labelledby="terminal-heading"
         data-terminal-panel
-        className={`terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
+        className={`terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:flex-1 ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >
         <span aria-hidden className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-cyan-400/50" />
