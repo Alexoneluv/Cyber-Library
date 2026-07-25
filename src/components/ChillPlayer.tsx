@@ -326,7 +326,7 @@ export default function ChillPlayer() {
 
           <div
             aria-hidden
-            className="chill-eq flex h-16 items-end justify-between gap-0.5 sm:h-[4.5rem] sm:gap-1"
+            className="chill-eq flex h-24 items-end justify-between gap-0.5 sm:h-32 sm:gap-1"
           >
             {Array.from({ length: EQ_BARS }, (_, i) => (
               <span
@@ -336,12 +336,12 @@ export default function ChillPlayer() {
                 }`}
                 style={
                   {
-                    "--eq-delay": `${(i * 0.037) % 0.55}s`,
-                    "--eq-duration": `${0.28 + ((i * 13) % 9) * 0.04}s`,
+                    "--eq-delay": `${(i * 0.041 + (i % 5) * 0.018) % 0.72}s`,
+                    "--eq-duration": `${0.22 + ((i * 17) % 11) * 0.045}s`,
                     "--eq-scale": playing
-                      ? 0.12 + ((i * 29 + 11) % 14) / 18
-                      : 0.12,
-                    height: reducedMotion || !playing ? "18%" : undefined,
+                      ? 0.06 + ((i * 37 + 7) % 17) / 22
+                      : 0.08,
+                    height: reducedMotion || !playing ? "14%" : "100%",
                   } as CSSProperties
                 }
               />

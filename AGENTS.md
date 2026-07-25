@@ -122,7 +122,18 @@ feat/contact-section   ──PR #4──┘
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
-| TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` | TASK-016 |
+| TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
+| TASK-020 | Player EQ refine (height + soft gradient) | UI | `fix/player-eq-refine` | `done` | TASK-017 |
+
+### Launch — UI Agent (TASK-020)
+
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-eq-refine
+
+Read AGENTS.md, .cursor/agents/ui-player-eq-refine.md, all .cursor/rules/
+Execute TASK-020. More dynamic EQ height; softer red→yellow→green + cyan/purple gradient. npm run check && npm run test. Open PR. Do not merge.
+```
 
 ### Launch — UI Agent (TASK-017)
 
@@ -320,6 +331,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/player-eq-refine — 2026-07-25
+- **Done:** Taller EQ (`h-24` / `sm:h-32`); wider bar scale range + staggered delays/durations; softer red→yellow→green→cyan→purple gradient and glow
+- **Files:** `src/components/ChillPlayer.tsx`, `src/index.css`, `.cursor/agents/ui-player-eq-refine.md`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~114.87 KB gzip JS
+- **Next:** Integrator merge TASK-020
 
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
