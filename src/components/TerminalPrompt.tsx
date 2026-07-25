@@ -349,7 +349,7 @@ export default function TerminalPrompt() {
       <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <h2
           id="terminal-heading"
-          className="text-xs tracking-[0.3em] text-red-500/80 uppercase"
+          className="text-xs font-bold tracking-[0.3em] text-red-400 uppercase"
         >
           Terminal Access
         </h2>
@@ -361,7 +361,7 @@ export default function TerminalPrompt() {
       <div
         role="region"
         aria-labelledby="terminal-heading"
-        className={`terminal-panel relative overflow-hidden rounded-lg border border-red-600/25 bg-black/90 shadow-[0_0_40px_rgba(220,38,38,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
+        className={`terminal-panel relative overflow-hidden rounded-lg border-2 border-red-500 bg-black shadow-[0_0_50px_rgba(239,68,68,0.35),inset_0_0_60px_rgba(0,0,0,0.8)] ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >
         <span aria-hidden className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-red-400/50" />

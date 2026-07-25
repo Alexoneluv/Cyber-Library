@@ -167,7 +167,11 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
     <motion.div
       role="status"
       aria-label="System boot sequence"
-      className="relative z-20 flex h-dvh max-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-black px-5 py-6 sm:px-6 sm:py-10"
+      className="relative z-20 flex h-dvh max-h-dvh w-full flex-col items-center justify-center overflow-hidden px-5 py-6 sm:px-6 sm:py-10"
+      style={{
+        background:
+          "radial-gradient(ellipse at center, #3f0a0a 0%, #000000 55%, #000000 100%)",
+      }}
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
@@ -187,9 +191,9 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
         exit={{ x: "100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
       />
 
-      <div className="relative z-10 w-full max-w-2xl shrink font-mono text-sm text-red-400/90 sm:text-base">
-        <p className="mb-4 text-red-500/80 sm:mb-6">
-          {"// SYS_BOOT :: COGNITIVE_ARCHIVE_v2026"}
+      <div className="relative z-10 w-full max-w-2xl shrink rounded-lg border-2 border-red-500 bg-black/80 p-5 font-mono text-sm text-red-400 shadow-[0_0_40px_rgba(239,68,68,0.55)] sm:p-6 sm:text-base">
+        <p className="mb-4 text-base font-bold tracking-[0.2em] text-white sm:mb-6 sm:text-lg">
+          {"// SYS_BOOT :: BLACK_RED_THEME_v2026"}
         </p>
 
         {completedLines.map((line) => (

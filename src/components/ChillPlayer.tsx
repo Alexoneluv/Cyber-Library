@@ -359,7 +359,7 @@ export default function ChillPlayer() {
       </div>
 
       <div
-        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-red-400/25 bg-black/90 shadow-[0_0_40px_rgba(248,113,113,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))] lg:flex-1"
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border-2 border-red-500 bg-black shadow-[0_0_50px_rgba(239,68,68,0.35),inset_0_0_60px_rgba(0,0,0,0.8)] lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))] lg:flex-1"
       >
         <span
           aria-hidden

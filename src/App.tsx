@@ -38,7 +38,7 @@ function ContactFallback() {
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-black text-white" style={{ backgroundColor: "#000000", color: "#ffffff" }}>
       <a href="#terminal" className="skip-link">
         Skip to terminal
       </a>
