@@ -117,14 +117,14 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — next (TASK-016 / TASK-017 done → Wave 5)
+## Task Queue — next (TASK-016 / TASK-017 / TASK-018 done → Wave 5 in progress)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
 | TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
-| TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `ready` | TASK-017 |
-| TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `done` | TASK-017 |
+| TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `done` ✅ PR #22 | TASK-017 |
+| TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `ready` | TASK-017 |
 | TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `ready` | TASK-017 |
 
 ### Wave 5 Merge Order (Integrator)
@@ -132,6 +132,37 @@ feat/contact-section   ──PR #4──┘
 1. TASK-018 `fix/player-unmute`
 2. TASK-019 `fix/player-match-terminal`
 3. TASK-020 `fix/player-eq-refine`
+
+> Все три трогают ChillPlayer — лучше **последовательно** (или один агент за другим). Не запускать 018–020 параллельно на одном `main` без координации.
+
+### Launch Wave 5 — 3 UI Agents (copy-paste)
+
+**Agent 1 — TASK-018 (controls + unmute)**
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-unmute
+
+Read AGENTS.md, .cursor/agents/ui-player-unmute.md, all .cursor/rules/
+Execute TASK-018. Buttons: Play, Stop, Mute only. Default unmuted (fallback muted autoplay → unmute on Play). npm run check && npm run test. Open PR. Do not merge.
+```
+
+**Agent 2 — TASK-019 (size = terminal)**
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-match-terminal
+
+Read AGENTS.md, .cursor/agents/ui-player-match-terminal.md, all .cursor/rules/
+Execute TASK-019. Player panel same width/height as open terminal on lg+. npm run check && npm run test. Open PR. Do not merge.
+```
+
+**Agent 3 — TASK-020 (EQ refine)**
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-eq-refine
+
+Read AGENTS.md, .cursor/agents/ui-player-eq-refine.md, all .cursor/rules/
+Execute TASK-020. More dynamic EQ height; softer red→yellow→green + cyan/purple gradient. npm run check && npm run test. Open PR. Do not merge.
+```
 
 ---
 
@@ -323,8 +354,14 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: fix/player-match-terminal — 2026-07-25
 - **Done:** Hacker radio `terminal-panel` matches open terminal panel width (`max-w-3xl` / `lg:flex-1`) and height on `lg+` via `ResizeObserver` on `[data-terminal-panel]`; video cover (`chill-yt-cover`) fills remaining space (`min-height: 0` on lg); columns `lg:items-stretch` + `lg:self-stretch`
 - **Files:** `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/index.css`, `src/components/HeroSection.tsx` (comment)
-- **CI:** pass locally — bundle 115.08 KB gzip JS (+ ProjectsSection 2.20 KB); `npm run test` 7/7
+- **CI:** pass locally — bundle 115.03 KB gzip JS; `npm run test` 7/7
 - **Next:** Integrator merge after TASK-018 per Wave 5 order
+
+### Handoff: fix/player-unmute — 2026-07-25
+- **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
+- **CI:** pass, bundle 114.83 KB gzip JS; `npm run test` 7/7
+- **Merged:** PR #22 → `main` (`cf307b2`)
 
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
