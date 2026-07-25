@@ -123,7 +123,7 @@ feat/contact-section   ──PR #4──┘
 |----|------|-------|--------|--------|---------|
 | TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
 | TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
-| TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `done` | TASK-017 |
+| TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `ready` | TASK-017 |
 | TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `ready` | TASK-017 |
 | TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `ready` | TASK-017 |
 
