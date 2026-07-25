@@ -117,20 +117,21 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — next (TASK-016)
+## Task Queue — next (TASK-016 / TASK-017)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` | Wave 4 |
+| TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
+| TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` | TASK-016 |
 
-### Launch — UI Agent (TASK-016)
+### Launch — UI Agent (TASK-017)
 
 ```
 Repository: Alexoneluv/Cyber-Library
-Base: main → branch feat/youtube-chill-player
+Base: main → branch fix/player-polish
 
-Read AGENTS.md, .cursor/agents/ui-youtube-player.md, all .cursor/rules/
-Execute TASK-016. Single YouTube video sjSnCKudqj0, cover-fit, autoplay on main (lg+), Play/Pause/Stop, dynamic EQ. npm run check && npm run test. Open PR. Do not merge.
+Read AGENTS.md, .cursor/agents/ui-player-polish.md, all .cursor/rules/
+Execute TASK-017. npm run check && npm run test. Open PR. Do not merge.
 ```
 
 ---
@@ -319,6 +320,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/player-polish — 2026-07-25
+- **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-player-polish.md`
+- **CI:** pass, bundle 114.86 KB gzip JS; `npm run test` 7/7; audit 0
+- **Next:** Integrator merge when CI green
 
 ### Handoff: feat/youtube-chill-player — 2026-07-25
 - **Done:** ChillPlayer → single YouTube iframe (`sjSnCKudqj0`); muted autoplay on lg+ when main mounts; Play/Pause/Stop (stop = pause + seek 0); cover-fit scale crop; EQ red→yellow→green + cyan/purple; reduced-motion static bars.

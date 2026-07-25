@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { CHILL_VIDEO, getChillEmbedOrigin } from "../data/chillVideos";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
-const EQ_BARS = 18;
+const EQ_BARS = 24;
 const LG_QUERY = "(min-width: 1024px)";
 
-type PlayerState = "idle" | "playing" | "paused" | "stopped";
+type PlayerState = "idle" | "playing" | "stopped";
 
 type YtPlayer = {
   playVideo: () => void;
@@ -19,6 +19,9 @@ type YtPlayer = {
   setVolume: (volume: number) => void;
   getPlayerState: () => number;
   destroy: () => void;
+  setPlaybackQuality?: (quality: string) => void;
+  setPlaybackQualityRange?: (suggestedQualityMin: string, suggestedQualityMax: string) => void;
+  getAvailableQualityLevels?: () => string[];
 };
 
 type YtNamespace = {
@@ -55,6 +58,29 @@ function isDesktopLg(): boolean {
   return window.matchMedia(LG_QUERY).matches;
 }
 
+/** Prefer highest available quality (highres → hd1080 → hd720). */
+function preferMaxQuality(player: YtPlayer): void {
+  try {
+    player.setPlaybackQualityRange?.("hd1080", "highres");
+  } catch {
+    // optional API
+  }
+
+  const levels = player.getAvailableQualityLevels?.() ?? [];
+  const preferred = [...CHILL_VIDEO.preferredQualities, "large"] as string[];
+  const best = preferred.find((level) => levels.includes(level)) ?? "hd1080";
+
+  try {
+    player.setPlaybackQuality?.(best);
+  } catch {
+    try {
+      player.setPlaybackQuality?.("hd1080");
+    } catch {
+      // quality hint unsupported
+    }
+  }
+}
+
 function loadYouTubeApi(): Promise<YtNamespace> {
   if (window.YT?.Player) {
     return Promise.resolve(window.YT);
@@ -87,10 +113,10 @@ function loadYouTubeApi(): Promise<YtNamespace> {
 }
 
 const btnClass =
-  "inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-cyan-400/25 bg-cyan-400/5 px-3 text-xs text-cyan-300 transition-colors hover:border-purple-500/40 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-cyan-400/25 bg-cyan-400/5 px-4 text-xs tracking-widest text-cyan-300 uppercase transition-colors hover:border-purple-500/40 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
 const primaryBtnClass =
-  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
 export default function ChillPlayer() {
   const reducedMotion = useReducedMotion();
@@ -125,6 +151,8 @@ export default function ChillPlayer() {
             playsinline: 1,
             rel: 0,
             enablejsapi: 1,
+            // Hint HD; runtime preferMaxQuality reinforces after levels load
+            vq: "hd1080",
             origin: window.location.origin,
           },
           events: {
@@ -133,13 +161,15 @@ export default function ChillPlayer() {
               playerRef.current = event.target;
               event.target.mute();
               event.target.setVolume(Math.round(volume * 100));
+              preferMaxQuality(event.target);
               setMuted(true);
               setReady(true);
 
-              // Autoplay only on desktop lg+ once main interface mounts this player.
+              // Autoplay after boot when main interface mounts this player (lg+).
               if (isDesktopLg()) {
                 event.target.mute();
                 event.target.playVideo();
+                preferMaxQuality(event.target);
                 setPlayerState("playing");
               }
             },
@@ -147,18 +177,19 @@ export default function ChillPlayer() {
               if (cancelled || !YT.PlayerState) return;
               const { data } = event;
               if (data === YT.PlayerState.PLAYING) {
+                preferMaxQuality(event.target);
                 setPlayerState("playing");
-              } else if (data === YT.PlayerState.PAUSED) {
-                setPlayerState("paused");
               } else if (data === YT.PlayerState.ENDED) {
                 setPlayerState("stopped");
+              } else if (data === YT.PlayerState.PAUSED) {
+                // No Pause control — treat external pause as stopped/idle visually
+                setPlayerState((prev) => (prev === "playing" ? "stopped" : prev));
               }
             },
           },
         });
         playerRef.current = player;
       } catch {
-        // Keep HUD usable even if the embed script is blocked.
         if (!cancelled) setReady(false);
       }
     };
@@ -174,7 +205,6 @@ export default function ChillPlayer() {
       }
       playerRef.current = null;
     };
-    // Mount once when main interface shows ChillPlayer
     // eslint-disable-next-line react-hooks/exhaustive-deps -- volume applied in separate effect
   }, []);
 
@@ -190,15 +220,9 @@ export default function ChillPlayer() {
   const handlePlay = useCallback(() => {
     const player = playerRef.current;
     if (!player) return;
+    preferMaxQuality(player);
     player.playVideo();
     setPlayerState("playing");
-  }, []);
-
-  const handlePause = useCallback(() => {
-    const player = playerRef.current;
-    if (!player) return;
-    player.pauseVideo();
-    setPlayerState("paused");
   }, []);
 
   /** Stop = pause + seek to start (cue at 0), keep embed mounted. */
@@ -226,29 +250,28 @@ export default function ChillPlayer() {
     }
   }, [muted, volume]);
 
-  const statusLabel =
-    playerState === "playing" ? "● live" : playerState === "paused" ? "◐ paused" : "○ idle";
+  const statusLabel = playing ? "● live" : "○ idle";
 
   return (
     <motion.section
       id="chill-player"
       aria-labelledby="chill-heading"
-      className="relative z-10 hidden w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6 lg:block"
+      className="relative z-10 hidden w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:flex lg:h-auto lg:self-stretch"
       initial={reducedMotion ? false : { opacity: 0, y: 32 }}
       animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={reducedMotion ? undefined : { delay: 0.65, duration: 0.7, ease: "easeOut" }}
     >
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <h2
           id="chill-heading"
           className="text-xs tracking-[0.3em] text-cyan-400/80 uppercase"
         >
           Cyberpunk Hacker Radio
         </h2>
-        <span className="text-[10px] text-slate-500">YouTube uplink · lg+</span>
+        <span className="text-[10px] text-slate-500">YouTube HD · lg+</span>
       </div>
 
-      <div className="terminal-panel relative flex h-full min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+      <div className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-1 flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:h-full lg:min-h-0">
         <span
           aria-hidden
           className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-purple-500/50"
@@ -266,7 +289,7 @@ export default function ChillPlayer() {
           className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-purple-500/50"
         />
 
-        <div className="flex items-center gap-2 border-b border-cyan-400/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-cyan-400/15 bg-slate-900/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
@@ -282,7 +305,7 @@ export default function ChillPlayer() {
           </span>
         </div>
 
-        <div className="chill-yt-cover relative mx-3 mt-3 overflow-hidden rounded border border-cyan-400/15 bg-black sm:mx-4">
+        <div className="chill-yt-cover relative mx-3 mt-3 min-h-0 flex-1 overflow-hidden rounded border border-cyan-400/15 bg-black sm:mx-4">
           <div className="chill-yt-host" title={CHILL_VIDEO.title}>
             <div id={`yt-host-${hostId}`} ref={hostRef} />
           </div>
@@ -292,7 +315,7 @@ export default function ChillPlayer() {
           />
         </div>
 
-        <div className="flex flex-col gap-4 px-4 py-4">
+        <div className="flex shrink-0 flex-col gap-3 px-4 py-4">
           <div>
             <p className="text-[10px] tracking-[0.25em] text-purple-400/70 uppercase">
               Now playing
@@ -303,7 +326,7 @@ export default function ChillPlayer() {
 
           <div
             aria-hidden
-            className="chill-eq flex h-14 items-end justify-between gap-1 sm:h-16 sm:gap-1.5"
+            className="chill-eq flex h-16 items-end justify-between gap-0.5 sm:h-[4.5rem] sm:gap-1"
           >
             {Array.from({ length: EQ_BARS }, (_, i) => (
               <span
@@ -313,11 +336,12 @@ export default function ChillPlayer() {
                 }`}
                 style={
                   {
-                    "--eq-delay": `${(i % 7) * 0.05}s`,
+                    "--eq-delay": `${(i * 0.037) % 0.55}s`,
+                    "--eq-duration": `${0.28 + ((i * 13) % 9) * 0.04}s`,
                     "--eq-scale": playing
-                      ? 0.18 + ((i * 23 + 5) % 12) / 16
-                      : 0.15,
-                    height: reducedMotion || !playing ? "22%" : undefined,
+                      ? 0.12 + ((i * 29 + 11) % 14) / 18
+                      : 0.12,
+                    height: reducedMotion || !playing ? "18%" : undefined,
                   } as CSSProperties
                 }
               />
@@ -329,17 +353,14 @@ export default function ChillPlayer() {
             aria-label="Cyberpunk Hacker Radio controls"
             className="flex flex-wrap items-center gap-2 border-t border-cyan-400/10 pt-4"
           >
-            <button type="button" onClick={handlePlay} aria-label="Play hacker radio" className={primaryBtnClass}>
-              Play
-            </button>
             <button
               type="button"
-              onClick={handlePause}
-              aria-label="Pause hacker radio"
-              aria-pressed={playerState === "paused"}
-              className={btnClass}
+              onClick={handlePlay}
+              aria-label="Play hacker radio"
+              aria-pressed={playing}
+              className={primaryBtnClass}
             >
-              Pause
+              Play
             </button>
             <button
               type="button"
@@ -356,7 +377,7 @@ export default function ChillPlayer() {
               onClick={toggleMute}
               aria-label={muted ? "Unmute radio" : "Mute radio"}
               aria-pressed={muted}
-              className={`${btnClass} ml-auto`}
+              className={`${btnClass} ml-auto min-w-[44px] px-3`}
             >
               {muted ? "Unmute" : "Mute"}
             </button>
@@ -372,14 +393,14 @@ export default function ChillPlayer() {
                 onChange={(event) => {
                   const next = Number(event.target.value);
                   setVolume(next);
-                  const player = playerRef.current;
-                  if (!player) return;
-                  player.setVolume(Math.round(next * 100));
+                  const yt = playerRef.current;
+                  if (!yt) return;
+                  yt.setVolume(Math.round(next * 100));
                   if (next <= 0.001) {
-                    player.mute();
+                    yt.mute();
                     setMuted(true);
                   } else if (muted) {
-                    player.unMute();
+                    yt.unMute();
                     setMuted(false);
                   }
                 }}
@@ -391,7 +412,7 @@ export default function ChillPlayer() {
         </div>
       </div>
 
-      <p className="mt-6 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
+      <p className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
         Encrypted YouTube broadcast · lg+ only
       </p>
     </motion.section>
