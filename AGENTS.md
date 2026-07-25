@@ -117,21 +117,51 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — next (TASK-016 / TASK-017)
+## Task Queue — next (TASK-016 / TASK-017 done → Wave 5 ready)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
-| TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` | TASK-016 |
+| TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
+| TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `done` | TASK-017 |
+| TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `ready` | TASK-017 |
+| TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `ready` | TASK-017 |
 
-### Launch — UI Agent (TASK-017)
+### Wave 5 Merge Order (Integrator)
 
+1. TASK-018 `fix/player-unmute`
+2. TASK-019 `fix/player-match-terminal`
+3. TASK-020 `fix/player-eq-refine`
+
+> Все три трогают ChillPlayer — лучше **последовательно** (или один агент за другим). Не запускать 018–020 параллельно на одном `main` без координации.
+
+### Launch Wave 5 — 3 UI Agents (copy-paste)
+
+**Agent 1 — TASK-018 (controls + unmute)**
 ```
 Repository: Alexoneluv/Cyber-Library
-Base: main → branch fix/player-polish
+Base: main → branch fix/player-unmute
 
-Read AGENTS.md, .cursor/agents/ui-player-polish.md, all .cursor/rules/
-Execute TASK-017. npm run check && npm run test. Open PR. Do not merge.
+Read AGENTS.md, .cursor/agents/ui-player-unmute.md, all .cursor/rules/
+Execute TASK-018. Buttons: Play, Stop, Mute only. Default unmuted (fallback muted autoplay → unmute on Play). npm run check && npm run test. Open PR. Do not merge.
+```
+
+**Agent 2 — TASK-019 (size = terminal)**
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-match-terminal
+
+Read AGENTS.md, .cursor/agents/ui-player-match-terminal.md, all .cursor/rules/
+Execute TASK-019. Player panel same width/height as open terminal on lg+. npm run check && npm run test. Open PR. Do not merge.
+```
+
+**Agent 3 — TASK-020 (EQ refine)**
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch fix/player-eq-refine
+
+Read AGENTS.md, .cursor/agents/ui-player-eq-refine.md, all .cursor/rules/
+Execute TASK-020. More dynamic EQ height; softer red→yellow→green + cyan/purple gradient. npm run check && npm run test. Open PR. Do not merge.
 ```
 
 ---
@@ -320,6 +350,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: fix/player-unmute — 2026-07-25
+- **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
+- **CI:** `npm run check` + `npm run test` pass
+- **Next:** Integrator Wave 5 — merge TASK-018 before 019/020
 
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
