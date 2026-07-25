@@ -26,25 +26,25 @@
 
 ### 2. Always-open player (lg+)
 
-- On `lg+`, after boot completes, the hacker radio panel must appear **immediately** at the same visual size as the terminal — **no click on terminal required**
-- Current bug/UX: height may depend on `[data-terminal-panel]` + `ResizeObserver`; ensure sizing works on **first paint** without terminal focus/click
-- Preferred approach (pick cleanest):
-  - **CSS-first:** parent row `lg:items-stretch`, both columns `lg:self-stretch`, both panels `lg:flex-1` + shared min-height (`min-h-[min(420px,50vh)]` aligned with terminal scroll area)
-  - **ResizeObserver** may remain as enhancement, but player must never collapse/wait for terminal interaction
+- On `lg+`, after boot completes, the hacker radio panel must appear **immediately** at full visual size — **no click on terminal required**
+- Use **CSS-only** fixed min-height on the player panel: `lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))]` (matches terminal scroll max + chrome)
+- **Do not** read `[data-terminal-panel]`, ResizeObserver, or inline height from terminal
+- **Do not** edit `TerminalPrompt.tsx`
 - Autoplay on mount (`lg+`) unchanged — must still work without terminal click
 - Mobile: player stays `hidden` below `lg` (no change)
 - Do not remove terminal; side-by-side layout preserved
 
 ## Files
 
-- `src/components/ChillPlayer.tsx` (primary — volume state + toolbar + height logic)
-- `src/index.css` — `.chill-volume` tweaks if needed
+- `src/components/ChillPlayer.tsx` (primary — volume state + toolbar + panel height)
+- `src/index.css` — `.chill-yt-cover` / `.chill-volume` tweaks if needed
 - `src/data/chillVideos.ts` — only if volume constants need adjustment
-- Optional layout touch: `src/components/TerminalPrompt.tsx`, `src/components/HeroSection.tsx` (stretch/min-height only — no terminal command logic)
+- Optional layout touch: `src/components/HeroSection.tsx` (player row stretch only)
 
 ## Do NOT
 
 - Remove Play / Stop / Mute or break TASK-018 unmute-on-Play fallback
+- Edit `TerminalPrompt.tsx` or terminal layout/logic
 - Change EQ gradient (TASK-020) or YouTube video id
 - Add npm dependencies
 - Merge to `main`

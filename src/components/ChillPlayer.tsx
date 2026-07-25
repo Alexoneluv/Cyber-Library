@@ -119,59 +119,6 @@ const btnClass =
 const primaryBtnClass =
   "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
-/** Optional: sync player min-height when terminal grows taller than CSS baseline. */
-function useTerminalPanelMinHeight(): number | undefined {
-  const [minHeight, setMinHeight] = useState<number | undefined>(undefined);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const media = window.matchMedia(LG_QUERY);
-    let observer: ResizeObserver | null = null;
-
-    const disconnect = () => {
-      observer?.disconnect();
-      observer = null;
-    };
-
-    const sync = () => {
-      if (!media.matches) {
-        disconnect();
-        setMinHeight(undefined);
-        return;
-      }
-
-      const terminalPanel = document.querySelector<HTMLElement>("[data-terminal-panel]");
-      if (!terminalPanel) {
-        setMinHeight(undefined);
-        return;
-      }
-
-      const apply = () => {
-        const next = Math.round(terminalPanel.getBoundingClientRect().height);
-        setMinHeight(next > 0 ? next : undefined);
-      };
-
-      apply();
-      disconnect();
-      observer = new ResizeObserver(apply);
-      observer.observe(terminalPanel);
-    };
-
-    sync();
-    media.addEventListener("change", sync);
-    const raf = window.requestAnimationFrame(sync);
-
-    return () => {
-      media.removeEventListener("change", sync);
-      window.cancelAnimationFrame(raf);
-      disconnect();
-    };
-  }, []);
-
-  return minHeight;
-}
-
 const DEFAULT_VOLUME_NORM = DEFAULT_VOLUME / 100;
 
 export default function ChillPlayer() {
@@ -186,7 +133,6 @@ export default function ChillPlayer() {
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(DEFAULT_VOLUME_NORM);
   const [ready, setReady] = useState(false);
-  const terminalMinHeight = useTerminalPanelMinHeight();
 
   const playing = playerState === "playing";
 
@@ -396,8 +342,7 @@ export default function ChillPlayer() {
       </div>
 
       <div
-        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:flex-1"
-        style={terminalMinHeight != null ? { minHeight: terminalMinHeight } : undefined}
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))] lg:flex-1"
       >
         <span
           aria-hidden
