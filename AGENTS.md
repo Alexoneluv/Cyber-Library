@@ -412,10 +412,13 @@ npm run check after each. Update Handoff Notes.
 ## Handoff Notes
 
 ### Handoff: chore/github-pages — 2026-07-25
-- **Done:** GitHub Pages deploy workflow (`deploy-pages.yml`); Vite `base` via `VITE_BASE=/Cyber-Library/`; SPA `404.html` fallback
-- **Files:** `.github/workflows/deploy-pages.yml`, `vite.config.ts`, `AGENTS.md`
-- **User action:** Settings → Pages → Source = **GitHub Actions**; repo должен быть **Public** (или Pro) для публичного сайта
-- **URL:** https://alexoneluv.github.io/Cyber-Library/
+- **Done:** GitHub Pages deploy workflow merged PR #28 → `main` (`da2af36`). Build job OK; deploy failed until Pages enabled.
+- **Files:** `.github/workflows/deploy-pages.yml`, `vite.config.ts`, `package.json`, `AGENTS.md`
+- **User action (обязательно):**
+  1. Репозиторий **Public** (на Free) или GitHub Pro для private Pages
+  2. https://github.com/Alexoneluv/Cyber-Library/settings/pages → Source: **GitHub Actions**
+  3. Actions → **Deploy GitHub Pages** → Re-run failed jobs / Run workflow
+- **URL после успеха:** https://alexoneluv.github.io/Cyber-Library/
 
 ### Integrator merge — 2026-07-25 (TASK-022)
 - **Merged:** PR #27 `chore/site-audit` → `main` (`3f97947`)
