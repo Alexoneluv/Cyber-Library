@@ -440,7 +440,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: feat/black-red-theme — 2026-07-25
 - **Done:** Site recolor to black + red shades (red-600/red-400/rose-400); removed purple/cyan accents; EQ deep-crimson→rose gradient; panels/glow/focus/favicon updated; logic untouched
 - **Files:** `src/index.css`, `src/components/*.tsx`, `src/App.tsx`, `src/data/terminalCommands.ts` (theme line only), `public/favicon.svg`, `.cursor/rules/project-core.mdc`, `.cursor/agents/ui-black-red-theme.md`, `AGENTS.md`
-- **CI:** pass (check + test)
+- **CI:** pass (check + test), bundle ~114.92 KB gzip JS; tests 10/10
 - **Next:** Integrator merge TASK-023
 
 ### Handoff: chore/github-pages — 2026-07-25
