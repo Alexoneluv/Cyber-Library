@@ -323,7 +323,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: feat/youtube-chill-player — 2026-07-25
 - **Done:** ChillPlayer → single YouTube iframe (`sjSnCKudqj0`); muted autoplay on lg+ when main mounts; Play/Pause/Stop (stop = pause + seek 0); cover-fit scale crop; EQ red→yellow→green + cyan/purple; reduced-motion static bars.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-youtube-player.md`
-- **CI:** pass (see commit for bundle)
+- **CI:** pass, bundle 114.66 KB gzip JS; `npm run test` 7/7
 - **Next:** Integrator merge when CI green
 
 ### Integrator merge — 2026-07-23 (Wave 4)
