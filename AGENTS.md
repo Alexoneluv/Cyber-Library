@@ -13,7 +13,15 @@ npm run check        # lint + typecheck + build
 npm run test         # vitest smoke tests
 ```
 
-Repo: `https://github.com/Alexoneluv/Cyber-Library`
+Repo: `https://github.com/Alexoneluv/Cyber-Library`  
+**Live (GitHub Pages):** `https://alexoneluv.github.io/Cyber-Library/`
+
+### Deploy (GitHub Pages)
+
+1. Repo **Public** (или GitHub Pro для private Pages)
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions**
+3. Workflow: `.github/workflows/deploy-pages.yml` (push to `main` / manual `workflow_dispatch`)
+4. Vite `base` = `/Cyber-Library/` via `VITE_BASE` in the deploy job
 
 ---
 
@@ -402,6 +410,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: chore/github-pages — 2026-07-25
+- **Done:** GitHub Pages deploy workflow (`deploy-pages.yml`); Vite `base` via `VITE_BASE=/Cyber-Library/`; SPA `404.html` fallback
+- **Files:** `.github/workflows/deploy-pages.yml`, `vite.config.ts`, `AGENTS.md`
+- **User action:** Settings → Pages → Source = **GitHub Actions**; repo должен быть **Public** (или Pro) для публичного сайта
+- **URL:** https://alexoneluv.github.io/Cyber-Library/
 
 ### Integrator merge — 2026-07-25 (TASK-022)
 - **Merged:** PR #27 `chore/site-audit` → `main` (`3f97947`)

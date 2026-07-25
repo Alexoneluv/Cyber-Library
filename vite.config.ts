@@ -55,6 +55,8 @@ function htmlCspMeta(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages project site: set VITE_BASE=/Cyber-Library/ in the deploy workflow.
+  base: process.env.VITE_BASE || "/",
   plugins: [react(), tailwindcss(), htmlCspMeta()],
   server: {
     headers: securityHeaders(true),
