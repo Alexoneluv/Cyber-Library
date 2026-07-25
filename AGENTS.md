@@ -147,7 +147,7 @@ Execute TASK-021:
 1. git pull origin main — работать с актуальным кодом
 2. Вернуть ползунок громкости (Vol) в ChillPlayer — синхрон с YouTube setVolume, Mute совместим
 3. Плеер на lg+ всегда открыт и полного размера сразу после boot — без клика по терминалу
-4. CSS-first stretch + min-height; ResizeObserver только как дополнение
+4. CSS-only фиксированная `lg:min-h` на панели плеера; **не трогать** `TerminalPrompt.tsx`
 
 npm run check && npm run test. Open PR. Do not merge.
 ```
@@ -379,8 +379,8 @@ npm run check after each. Update Handoff Notes.
 ## Handoff Notes
 
 ### Handoff: feat/player-volume-always-open — 2026-07-25
-- **Done:** Volume slider (Vol) synced with YouTube `setVolume`; Mute restores last non-zero volume. Player panel uses CSS `min-h-[min(420px,50vh)]` + `lg:flex-1` so it is full size on first paint without terminal click; ResizeObserver only bumps `minHeight` when terminal grows.
-- **Files:** `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `AGENTS.md`
+- **Done:** Volume slider (Vol) synced with YouTube `setVolume`; Mute restores last non-zero volume. Player panel uses fixed CSS `lg:min-h` (terminal scroll max + chrome) with no terminal DOM reads or ResizeObserver; terminal untouched.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/index.css`, `AGENTS.md`
 - **CI:** pass (check + test), bundle ~115.31 KB gzip JS
 - **Next:** Integrator merge PR
 

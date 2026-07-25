@@ -394,8 +394,8 @@
 
   @media (min-width: 1024px) {
     .chill-yt-cover {
-      /* Stretch with matched terminal panel — no fixed floor on desktop */
-      min-height: 0;
+      /* Player panel has fixed lg min-height — flex-1 fills remaining space */
+      min-height: 8rem;
     }
   }
 
