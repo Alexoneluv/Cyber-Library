@@ -5,6 +5,7 @@ import {
   type TerminalLine,
 } from "../data/terminalCommands";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { isMailtoHref, safeHref } from "../lib/safeHref";
 
 const contactOutput = getCommandOutput(TERMINAL_COMMANDS.contact);
 
@@ -93,23 +94,31 @@ export default function ContactSection() {
 
           <div className="h-3" aria-hidden />
 
-          {linkRows.map((line) => (
-            <motion.div
-              key={line.label}
-              variants={itemVariants}
-              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-0.5"
-            >
-              <span className="text-slate-500">{line.label}:</span>
-              <a
-                href={line.href}
-                target={line.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={line.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+          {linkRows.map((line) => {
+            const href = safeHref(line.href);
+
+            return (
+              <motion.div
+                key={line.label}
+                variants={itemVariants}
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-0.5"
               >
-                {line.display}
-              </a>
-            </motion.div>
-          ))}
+                <span className="text-slate-500">{line.label}:</span>
+                {href ? (
+                  <a
+                    href={href}
+                    target={isMailtoHref(href) ? undefined : "_blank"}
+                    rel={isMailtoHref(href) ? undefined : "noopener noreferrer"}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+                  >
+                    {line.display}
+                  </a>
+                ) : (
+                  <span className="text-slate-500">{line.display}</span>
+                )}
+              </motion.div>
+            );
+          })}
 
           <div className="h-3" aria-hidden />
 

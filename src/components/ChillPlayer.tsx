@@ -54,12 +54,6 @@ declare global {
   }
 }
 
-function isDesktopLg(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia(LG_QUERY).matches;
-}
-
-/** Prefer highest available quality (highres → hd1080 → hd720). */
 function preferMaxQuality(player: YtPlayer): void {
   try {
     player.setPlaybackQualityRange?.("hd1080", "highres");
@@ -137,14 +131,36 @@ export default function ChillPlayer() {
   const playing = playerState === "playing";
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const media = window.matchMedia(LG_QUERY);
     let cancelled = false;
     let player: YtPlayer | null = null;
     let autoplayFallbackTimer = 0;
+    let booting = false;
+
+    const destroyPlayer = () => {
+      window.clearTimeout(autoplayFallbackTimer);
+      autoplayFallbackTimer = 0;
+      try {
+        player?.destroy();
+      } catch {
+        // player may already be gone
+      }
+      player = null;
+      playerRef.current = null;
+      unmuteOnPlayRef.current = false;
+      setReady(false);
+      setPlayerState("idle");
+    };
 
     const boot = async () => {
+      if (cancelled || booting || player || !hostRef.current) return;
+      booting = true;
+
       try {
         const YT = await loadYouTubeApi();
-        if (cancelled || !hostRef.current) return;
+        if (cancelled || !media.matches || !hostRef.current) return;
 
         player = new YT.Player(hostRef.current, {
           videoId: CHILL_VIDEO.id,
@@ -164,7 +180,7 @@ export default function ChillPlayer() {
           },
           events: {
             onReady: (event) => {
-              if (cancelled) return;
+              if (cancelled || !media.matches) return;
               playerRef.current = event.target;
               event.target.setVolume(DEFAULT_VOLUME);
               preferMaxQuality(event.target);
@@ -175,36 +191,31 @@ export default function ChillPlayer() {
               // Autoplay after boot when main interface mounts this player (lg+).
               // Prefer unmuted + default volume. Browsers often block unmuted autoplay —
               // fall back to muted autoplay, then unmute on the first user Play click.
-              if (isDesktopLg()) {
-                event.target.unMute();
-                event.target.setVolume(DEFAULT_VOLUME);
-                event.target.playVideo();
-                preferMaxQuality(event.target);
-                setMuted(false);
-                setPlayerState("playing");
+              event.target.unMute();
+              event.target.setVolume(DEFAULT_VOLUME);
+              event.target.playVideo();
+              preferMaxQuality(event.target);
+              setMuted(false);
+              setPlayerState("playing");
 
-                autoplayFallbackTimer = window.setTimeout(() => {
-                  if (cancelled) return;
-                  const yt = playerRef.current;
-                  if (!yt || !YT.PlayerState) return;
+              autoplayFallbackTimer = window.setTimeout(() => {
+                if (cancelled || !media.matches) return;
+                const yt = playerRef.current;
+                if (!yt || !YT.PlayerState) return;
 
-                  const state = yt.getPlayerState();
-                  const isActive =
-                    state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
-                  const stillMuted = yt.isMuted();
+                const state = yt.getPlayerState();
+                const isActive =
+                  state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
+                const stillMuted = yt.isMuted();
 
-                  if (!isActive || stillMuted) {
-                    yt.mute();
-                    yt.playVideo();
-                    unmuteOnPlayRef.current = true;
-                    setMuted(true);
-                    setPlayerState("playing");
-                  }
-                }, 450);
-              } else {
-                event.target.unMute();
-                setMuted(false);
-              }
+                if (!isActive || stillMuted) {
+                  yt.mute();
+                  yt.playVideo();
+                  unmuteOnPlayRef.current = true;
+                  setMuted(true);
+                  setPlayerState("playing");
+                }
+              }, 450);
             },
             onStateChange: (event) => {
               if (cancelled || !YT.PlayerState) return;
@@ -225,20 +236,26 @@ export default function ChillPlayer() {
         playerRef.current = player;
       } catch {
         if (!cancelled) setReady(false);
+      } finally {
+        booting = false;
       }
     };
 
-    void boot();
+    const syncViewport = () => {
+      if (media.matches) {
+        void boot();
+      } else {
+        destroyPlayer();
+      }
+    };
+
+    syncViewport();
+    media.addEventListener("change", syncViewport);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(autoplayFallbackTimer);
-      try {
-        player?.destroy();
-      } catch {
-        // player may already be gone
-      }
-      playerRef.current = null;
+      media.removeEventListener("change", syncViewport);
+      destroyPlayer();
     };
   }, []);
 

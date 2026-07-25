@@ -16,6 +16,7 @@ import {
   WELCOME_LINES,
   type TerminalLine,
 } from "../data/terminalCommands";
+import { isMailtoHref, safeHref } from "../lib/safeHref";
 
 const MAX_HISTORY = 80;
 const PROCESS_DELAY_MS = 180;
@@ -118,6 +119,8 @@ function OutputLine({
   }
 
   if (line.type === "link-row") {
+    const href = safeHref(line.href);
+
     return (
       <motion.div
         className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-0.5"
@@ -130,14 +133,18 @@ function OutputLine({
             })}
       >
         <span className="text-slate-500">{line.label}:</span>
-        <a
-          href={line.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
-        >
-          {line.display}
-        </a>
+        {href ? (
+          <a
+            href={href}
+            target={isMailtoHref(href) ? undefined : "_blank"}
+            rel={isMailtoHref(href) ? undefined : "noopener noreferrer"}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+          >
+            {line.display}
+          </a>
+        ) : (
+          <span className="text-slate-500">{line.display}</span>
+        )}
       </motion.div>
     );
   }
@@ -354,7 +361,6 @@ export default function TerminalPrompt() {
       <div
         role="region"
         aria-labelledby="terminal-heading"
-        data-terminal-panel
         className={`terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >

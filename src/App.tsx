@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
-import ContactSection from "./components/ContactSection";
 import HeroSection from "./components/HeroSection";
 
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
+const ContactSection = lazy(() => import("./components/ContactSection"));
 
 function ProjectsFallback() {
   return (
@@ -25,6 +25,17 @@ function ProjectsFallback() {
   );
 }
 
+function ContactFallback() {
+  return (
+    <section
+      aria-hidden
+      className="mx-auto w-full max-w-3xl px-4 pb-20 pt-4 sm:px-6"
+    >
+      <div className="h-40 animate-pulse rounded-lg border border-slate-800/60 bg-slate-900/40" />
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <main className="min-h-screen bg-slate-950">
@@ -35,7 +46,9 @@ export default function App() {
       <Suspense fallback={<ProjectsFallback />}>
         <ProjectsSection />
       </Suspense>
-      <ContactSection />
+      <Suspense fallback={<ContactFallback />}>
+        <ContactSection />
+      </Suspense>
     </main>
   );
 }

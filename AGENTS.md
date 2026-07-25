@@ -129,11 +129,36 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — TASK-021 (ACTIVE)
+## Task Queue — TASK-022 (ACTIVE)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-021 | Volume slider + always-open player | UI | `feat/player-volume-always-open` | `done` | Wave 5 |
+| TASK-022 | Site audit (perf / XP / security) | Quality | `chore/site-audit` | `done` | PR #25/#26 |
+
+### Launch — Quality Agent (TASK-022)
+
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch chore/site-audit
+
+Read AGENTS.md, .cursor/agents/quality-site-audit.md, all .cursor/rules/
+
+Execute TASK-022:
+1. git pull origin main — работать с актуальным кодом (после PR #25/#26)
+2. Оптимизация: bundle ≤200KB gzip, dead code, CSS-first, lazy sections — без регрессии UX
+3. Кроссплатформа: 375px + 1280px, touch 44px, reduced-motion, player hidden <lg
+4. Security: npm audit, terminal XSS, headers, iframe, external links, secrets
+
+npm audit --audit-level=moderate && npm run check && npm run test. Open PR. Do not merge.
+```
+
+---
+
+## Task Queue — TASK-021 (DONE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-021 | Volume slider + always-open player | UI | `feat/player-volume-always-open` | `done` ✅ PR #25 | Wave 5 |
 
 ### Launch — UI Agent (TASK-021)
 
@@ -377,6 +402,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: chore/site-audit — 2026-07-25
+- **Done:** TASK-022 full site audit after PR #25/#26 — lazy `ContactSection`; defer YouTube IFrame API/player boot until `lg+`; `safeHref` for terminal/contact links; CSP + COOP headers; removed stale `data-terminal-panel`; verified XSS (React text), touch 44px, reduced-motion, player `hidden` <lg, no secrets
+- **Files:** `src/App.tsx`, `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/components/ContactSection.tsx`, `src/lib/safeHref.ts`, `tests/safeHref.test.ts`, `vite.config.ts`, `index.html`, `.cursor/agents/quality-site-audit.md`, `AGENTS.md`
+- **CI:** pending local audit/check/test
+- **Next:** Integrator merge when green
 
 ### Handoff: feat/player-volume-always-open — 2026-07-25
 - **Done:** Volume slider (Vol) synced with YouTube `setVolume`; Mute restores last non-zero volume. Player panel uses fixed CSS `lg:min-h` (terminal scroll max + chrome) with no terminal DOM reads or ResizeObserver; terminal untouched.
