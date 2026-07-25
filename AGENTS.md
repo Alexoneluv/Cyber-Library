@@ -117,6 +117,24 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — next (TASK-016)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` | Wave 4 |
+
+### Launch — UI Agent (TASK-016)
+
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/youtube-chill-player
+
+Read AGENTS.md, .cursor/agents/ui-youtube-player.md, all .cursor/rules/
+Execute TASK-016. Single YouTube video sjSnCKudqj0, cover-fit, autoplay on main (lg+), Play/Pause/Stop, dynamic EQ. npm run check && npm run test. Open PR. Do not merge.
+```
+
+---
+
 ## Launch Wave 4 — 3 Cloud Agents параллельно
 
 **Общее для всех:** base branch = `main`, не merge в main.
@@ -301,6 +319,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/youtube-chill-player — 2026-07-25
+- **Done:** ChillPlayer → single YouTube iframe (`sjSnCKudqj0`); muted autoplay on lg+ when main mounts; Play/Pause/Stop (stop = pause + seek 0); cover-fit scale crop; EQ red→yellow→green + cyan/purple; reduced-motion static bars.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-youtube-player.md`
+- **CI:** pass, bundle 114.66 KB gzip JS; `npm run test` 7/7
+- **Next:** Integrator merge when CI green
 
 ### Integrator merge — 2026-07-23 (Wave 4)
 - **Merged (in order):** PR #13 boot-no-scroll → PR #14 project-card-flip → PR #15 optimize-security
