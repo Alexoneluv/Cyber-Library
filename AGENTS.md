@@ -351,6 +351,12 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: fix/player-unmute — 2026-07-25
+- **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
+- **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
+- **CI:** pass, bundle 114.83 KB gzip JS; `npm run test` 7/7
+- **Next:** Integrator Wave 5 — merge TASK-018 before 019/020
+
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-player-polish.md`
