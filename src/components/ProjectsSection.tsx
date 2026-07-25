@@ -114,15 +114,15 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
         } ${reducedMotion ? "project-card-reduced" : ""}`}
       >
         {/* Front — title */}
-        <div className="project-card-face project-card-front absolute inset-0 flex flex-col rounded-lg border border-slate-700/50 bg-black/95 p-5 shadow-[0_0_20px_rgba(248,113,113,0.06),inset_0_0_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-shadow hover:border-red-400/35 hover:shadow-[0_0_30px_rgba(248,113,113,0.12)] sm:p-6">
+        <div className="project-card-face project-card-front absolute inset-0 flex flex-col rounded-lg border border-white/50 bg-black/95 p-5 shadow-[0_0_20px_rgba(248,113,113,0.06),inset_0_0_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-shadow hover:border-red-400/35 hover:shadow-[0_0_30px_rgba(248,113,113,0.12)] sm:p-6">
           <HudCorners />
 
           <div className="mb-4 flex items-start justify-between gap-3">
             <span className="text-[10px] tracking-[0.25em] text-red-600/70 uppercase">
               MOD_{String(index + 1).padStart(2, "0")}
             </span>
-            <span className="flex items-center gap-1.5 text-[10px] tracking-widest text-emerald-400/90 uppercase">
-              <span className="status-pulse inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
+            <span className="flex items-center gap-1.5 text-[10px] tracking-widest text-red-300/90 uppercase">
+              <span className="status-pulse inline-block h-1.5 w-1.5 rounded-full bg-red-400 shadow-[0_0_6px_rgba(239,68,68,0.9)]" />
               Active
             </span>
           </div>
@@ -135,7 +135,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
               <span className="text-red-600/80">◈ </span>
               {project.name}
             </h3>
-            <p className="mt-4 text-[10px] tracking-[0.3em] text-slate-500 uppercase">
+            <p className="mt-4 text-[10px] tracking-[0.3em] text-white/45 uppercase">
               Tap to decrypt
             </p>
           </div>
@@ -157,7 +157,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
             <span className="text-[10px] tracking-[0.25em] text-red-400/70 uppercase">
               HOLO_MANIFEST
             </span>
-            <span className="text-[10px] tracking-widest text-rose-400/80 uppercase">
+            <span className="text-[10px] tracking-widest text-red-400/80 uppercase">
               MOD_{String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -168,7 +168,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
 
           <p
             id={detailsId}
-            className="mb-4 flex-1 text-xs leading-relaxed text-slate-200/90 sm:text-sm"
+            className="mb-4 flex-1 text-xs leading-relaxed text-white/90/90 sm:text-sm"
           >
             {project.description}
           </p>
@@ -184,7 +184,7 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
             ))}
           </div>
 
-          <p className="mt-4 text-center text-[10px] tracking-[0.25em] text-rose-400/70 uppercase">
+          <p className="mt-4 text-center text-[10px] tracking-[0.25em] text-red-400/70 uppercase">
             Tap to seal
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function ProjectsSection() {
     <motion.section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-slate-800/80 bg-black px-4 py-16 font-mono sm:px-6 sm:py-20"
+      className="relative border-t border-white/80 bg-black px-4 py-16 font-mono sm:px-6 sm:py-20"
       variants={sectionVariants}
       initial="hidden"
       whileInView="visible"
@@ -217,7 +217,7 @@ export default function ProjectsSection() {
           >
             [ ACTIVE_MODULES ]
           </h2>
-          <p className="mt-3 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-3 text-xs text-white/45 sm:text-sm">
             Tap a module · holographic decrypt
           </p>
         </header>
@@ -233,7 +233,7 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
+        <p className="mt-10 text-center text-[10px] tracking-[0.25em] text-white/45 uppercase">
           ▸ Запросите demo: contact
         </p>
       </div>

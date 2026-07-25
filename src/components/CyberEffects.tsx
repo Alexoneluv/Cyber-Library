@@ -44,7 +44,7 @@ export function SystemTicker() {
       aria-hidden
       className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden border-t border-red-600/10 bg-black/60 py-2 backdrop-blur-sm"
     >
-      <div className="ticker-track flex w-max gap-10 px-4 text-[10px] tracking-[0.2em] text-slate-600 uppercase">
+      <div className="ticker-track flex w-max gap-10 px-4 text-[10px] tracking-[0.2em] text-white/35 uppercase">
         {track.map((item, index) => (
           <span key={`${item}-${index}`} className="flex shrink-0 items-center gap-2">
             <span className="inline-block h-1 w-1 rounded-full bg-red-400/70 shadow-[0_0_6px_rgba(248,113,113,0.8)]" />
@@ -73,16 +73,16 @@ export function WarpFlash({ active }: { active: boolean }) {
 export function BootProgressBar({ progress }: { progress: number }) {
   return (
     <div className="mt-6 w-full sm:mt-8">
-      <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-black">
         <motion.div
-          className="h-full origin-left rounded-full bg-gradient-to-r from-red-600 via-red-400 to-red-600 shadow-[0_0_12px_rgba(248,113,113,0.6)]"
+          className="h-full origin-left rounded-full bg-gradient-to-r from-black via-red-600 to-white shadow-[0_0_12px_rgba(239,68,68,0.7)]"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: progress / 100 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
           style={{ transformOrigin: "left center" }}
         />
       </div>
-      <p className="mt-2 text-[10px] tracking-widest text-slate-500 uppercase">
+      <p className="mt-2 text-[10px] tracking-widest text-white/45 uppercase">
         Boot sequence {Math.round(progress)}%
       </p>
     </div>

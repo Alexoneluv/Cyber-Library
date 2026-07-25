@@ -191,7 +191,7 @@ export const TERMINAL_COMMANDS: Record<string, TerminalCommand> = {
       { type: "text", content: "  Kernel: React 19 + Vite 7", tone: "default" },
       { type: "text", content: "  Shell: terminal-prompt/2.0", tone: "default" },
       { type: "text", content: `  Uptime: ${Math.floor(performance.now() / 1000)}s (session)`, tone: "default" },
-      { type: "text", content: "  Theme: red-600 / red-400", tone: "default" },
+      { type: "text", content: "  Theme: black / white / red-gradient", tone: "default" },
     ],
   },
 

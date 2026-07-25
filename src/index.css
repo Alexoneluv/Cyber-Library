@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  --xodx-bg: #000000;
+  --xodx-fg: #ffffff;
+  --xodx-red: #ef4444;
+  --xodx-red-deep: #7f1d1d;
+  --xodx-red-bright: #f87171;
+}
+
 @layer base {
   html,
   body,
@@ -8,7 +16,9 @@
   }
 
   body {
-    @apply bg-black font-mono text-zinc-100 antialiased;
+    @apply bg-black font-mono text-white antialiased;
+    background-color: var(--xodx-bg);
+    color: var(--xodx-fg);
   }
 
   a:focus-visible,
@@ -244,34 +254,29 @@
       0 0 24px rgba(220, 38, 38, 0.1);
   }
 
-  /* Brand mark: letter X carries the primary sci-fi glow */
+  /* Brand mark: letter X — red→white gradient glow */
   .x-glow {
     position: relative;
     display: inline-block;
-    color: #e2e8f0;
-    text-shadow:
-      0 0 8px rgba(248, 113, 113, 0.55),
-      0 0 18px rgba(248, 113, 113, 0.4),
-      0 0 36px rgba(220, 38, 38, 0.35),
-      0 0 56px rgba(248, 113, 113, 0.2);
+    background: linear-gradient(180deg, #ffffff 0%, #f87171 35%, #ef4444 65%, #7f1d1d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.7))
+      drop-shadow(0 0 20px rgba(220, 38, 38, 0.45));
     animation: x-glow-breathe 2.8s ease-in-out infinite;
   }
 
   @keyframes x-glow-breathe {
     0%,
     100% {
-      text-shadow:
-        0 0 8px rgba(248, 113, 113, 0.55),
-        0 0 18px rgba(248, 113, 113, 0.4),
-        0 0 36px rgba(220, 38, 38, 0.35),
-        0 0 56px rgba(248, 113, 113, 0.2);
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.7))
+        drop-shadow(0 0 20px rgba(220, 38, 38, 0.45));
     }
     50% {
-      text-shadow:
-        0 0 12px rgba(248, 113, 113, 0.75),
-        0 0 26px rgba(248, 113, 113, 0.55),
-        0 0 48px rgba(220, 38, 38, 0.45),
-        0 0 72px rgba(248, 113, 113, 0.28);
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.35))
+        drop-shadow(0 0 28px rgba(239, 68, 68, 0.85))
+        drop-shadow(0 0 48px rgba(127, 29, 29, 0.55));
     }
   }
 
@@ -420,21 +425,22 @@
   .chill-eq-bar {
     min-height: 6%;
     transform-origin: bottom;
-    opacity: 0.55;
+    opacity: 0.7;
     background: linear-gradient(
       to top,
-      #450a0a 0%,
-      #7f1d1d 18%,
-      #b91c1c 38%,
-      #dc2626 55%,
-      #ef4444 72%,
+      #000000 0%,
+      #450a0a 12%,
+      #7f1d1d 28%,
+      #991b1b 42%,
+      #dc2626 58%,
+      #ef4444 74%,
       #f87171 88%,
-      #fb7185 100%
+      #ffffff 100%
     );
     box-shadow:
-      0 0 5px rgba(127, 29, 29, 0.35),
-      0 0 8px rgba(220, 38, 38, 0.28),
-      0 0 12px rgba(248, 113, 113, 0.2);
+      0 0 6px rgba(0, 0, 0, 0.6),
+      0 0 10px rgba(220, 38, 38, 0.45),
+      0 0 16px rgba(239, 68, 68, 0.3);
   }
 
   .chill-eq-bar--active {
@@ -524,10 +530,11 @@
     background:
       linear-gradient(
         135deg,
-        rgba(15, 23, 42, 0.92) 0%,
-        rgba(248, 113, 113, 0.12) 35%,
-        rgba(220, 38, 38, 0.18) 65%,
-        rgba(15, 23, 42, 0.95) 100%
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(127, 29, 29, 0.35) 30%,
+        rgba(239, 68, 68, 0.28) 55%,
+        rgba(255, 255, 255, 0.06) 75%,
+        rgba(0, 0, 0, 0.98) 100%
       );
     overflow: hidden;
   }
@@ -539,10 +546,11 @@
     inset: -40%;
     background: linear-gradient(
       115deg,
-      transparent 30%,
-      rgba(248, 113, 113, 0.18) 45%,
-      rgba(220, 38, 38, 0.22) 55%,
-      transparent 70%
+      transparent 28%,
+      rgba(255, 255, 255, 0.12) 42%,
+      rgba(239, 68, 68, 0.35) 52%,
+      rgba(127, 29, 29, 0.25) 62%,
+      transparent 72%
     );
     animation: holo-sheen 4.5s ease-in-out infinite;
   }

@@ -52,7 +52,7 @@ export default function ContactSection() {
         >
           COMM_CHANNELS // OPEN
         </h2>
-        <span className="hidden text-[10px] text-slate-600 sm:inline">
+        <span className="hidden text-[10px] text-white/35 sm:inline">
           secure link · outbound
         </span>
       </motion.div>
@@ -78,11 +78,11 @@ export default function ContactSection() {
           className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-400/50"
         />
 
-        <div className="flex items-center gap-2 border-b border-slate-800/80 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex items-center gap-2 border-b border-white/80 bg-black/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
-          <span className="ml-2 text-[10px] tracking-widest text-slate-500 uppercase">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" aria-hidden />
+          <span className="ml-2 text-[10px] tracking-widest text-white/45 uppercase">
             comm_relay — open
           </span>
         </div>
@@ -103,7 +103,7 @@ export default function ContactSection() {
                 variants={itemVariants}
                 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-0.5"
               >
-                <span className="text-slate-500">{line.label}:</span>
+                <span className="text-white/45">{line.label}:</span>
                 {href ? (
                   <a
                     href={href}
@@ -114,7 +114,7 @@ export default function ContactSection() {
                     {line.display}
                   </a>
                 ) : (
-                  <span className="text-slate-500">{line.display}</span>
+                  <span className="text-white/45">{line.display}</span>
                 )}
               </motion.div>
             );
@@ -123,7 +123,7 @@ export default function ContactSection() {
           <div className="h-3" aria-hidden />
 
           {footerLine?.type === "text" && (
-            <motion.p variants={itemVariants} className="text-emerald-400">
+            <motion.p variants={itemVariants} className="text-red-300">
               {footerLine.content}
             </motion.p>
           )}
