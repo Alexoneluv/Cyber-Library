@@ -117,14 +117,14 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — next (TASK-016 / TASK-017 / TASK-018 done → Wave 5 in progress)
+## Task Queue — Wave 5 (TASK-020 pending)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
 | TASK-016 | YouTube Cyberpunk Hacker Radio | UI | `feat/youtube-chill-player` | `done` ✅ PR #19 | Wave 4 |
 | TASK-017 | Player polish (EQ, HD, Play/Stop) | UI | `fix/player-polish` | `done` ✅ PR #20 | TASK-016 |
 | TASK-018 | Play/Stop/Mute + default unmute | UI | `fix/player-unmute` | `done` ✅ PR #22 | TASK-017 |
-| TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `ready` | TASK-017 |
+| TASK-019 | Match player size to terminal | UI | `fix/player-match-terminal` | `done` ✅ PR #24 | TASK-017 |
 | TASK-020 | EQ height motion + soft gradient | UI | `fix/player-eq-refine` | `ready` | TASK-017 |
 
 ### Wave 5 Merge Order (Integrator)
@@ -351,17 +351,29 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: fix/player-eq-refine — 2026-07-25
+- **Done:** Taller EQ (`h-24` / `sm:h-32`); wider bar scale range + staggered delays/durations; softer red→yellow→green→cyan→purple gradient and glow
+- **Files:** `src/components/ChillPlayer.tsx`, `src/index.css`, `.cursor/agents/ui-player-eq-refine.md`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~115.04 KB gzip JS
+- **Next:** Integrator merge TASK-020 (Wave 5 last)
+
 ### Handoff: fix/player-match-terminal — 2026-07-25
 - **Done:** Hacker radio `terminal-panel` matches open terminal panel width (`max-w-3xl` / `lg:flex-1`) and height on `lg+` via `ResizeObserver` on `[data-terminal-panel]`; video cover (`chill-yt-cover`) fills remaining space (`min-height: 0` on lg); columns `lg:items-stretch` + `lg:self-stretch`
 - **Files:** `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/index.css`, `src/components/HeroSection.tsx` (comment)
-- **CI:** pass locally — bundle 115.03 KB gzip JS; `npm run test` 7/7
-- **Next:** Integrator merge after TASK-018 per Wave 5 order
+- **CI:** pass, bundle 115.03 KB gzip JS; `npm run test` 7/7
+- **Merged:** PR #24 → `main` (`f1c6939`)
 
 ### Handoff: fix/player-unmute — 2026-07-25
 - **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
 - **CI:** pass, bundle 114.83 KB gzip JS; `npm run test` 7/7
 - **Merged:** PR #22 → `main` (`cf307b2`)
+
+### Integrator merge — 2026-07-25 (Wave 5 partial)
+- **Merged (in order):** PR #21 wave5-prompts → PR #22 player-unmute → PR #24 player-match-terminal
+- **CI:** `npm run check` + `npm run test` pass after each merge
+- **Bundle:** ~115.03 KB gzip JS
+- **Next:** PR #23 player-eq-refine (TASK-020)
 
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
