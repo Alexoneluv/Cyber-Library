@@ -324,7 +324,8 @@ npm run check after each. Update Handoff Notes.
 - **Done:** ChillPlayer → single YouTube iframe (`sjSnCKudqj0`); muted autoplay on lg+ when main mounts; Play/Pause/Stop (stop = pause + seek 0); cover-fit scale crop; EQ red→yellow→green + cyan/purple; reduced-motion static bars.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-youtube-player.md`
 - **CI:** pass, bundle 114.66 KB gzip JS; `npm run test` 7/7
-- **Next:** Integrator merge when CI green
+- **Merged:** PR #19 → `main` (`6be2b58`); also `npm audit fix` for brace-expansion
+- **Next:** —
 
 ### Integrator merge — 2026-07-23 (Wave 4)
 - **Merged (in order):** PR #13 boot-no-scroll → PR #14 project-card-flip → PR #15 optimize-security
