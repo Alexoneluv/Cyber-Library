@@ -37,13 +37,13 @@ function toneClass(tone: "default" | "muted" | "accent" | "success" | "warn" = "
     case "accent":
       return "text-red-400";
     case "success":
-      return "text-emerald-400";
+      return "text-red-300";
     case "warn":
-      return "text-amber-400";
+      return "text-red-300";
     case "muted":
-      return "text-slate-500";
+      return "text-white/45";
     default:
-      return "text-slate-300";
+      return "text-white/80";
   }
 }
 
@@ -51,9 +51,9 @@ function AnimatedStatBar({ value }: { value: number }) {
   const reduced = useReducedMotion();
 
   return (
-    <div className="col-span-2 hidden h-1.5 overflow-hidden rounded-full bg-slate-800 sm:col-span-1 sm:block">
+    <div className="col-span-2 hidden h-1.5 overflow-hidden rounded-full bg-black sm:col-span-1 sm:block">
       <motion.div
-        className="bar-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400"
+        className="bar-fill h-full rounded-full bg-gradient-to-r from-black via-red-600 to-red-400"
         initial={{ width: reduced ? `${value}%` : "0%" }}
         animate={{ width: `${value}%` }}
         transition={{ duration: reduced ? 0 : 0.7, ease: "easeOut" }}
@@ -90,7 +90,7 @@ function OutputLine({
         {line.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded border border-red-600/30 bg-red-600/10 px-2 py-0.5 text-xs text-rose-400"
+            className="rounded border border-red-600/30 bg-red-600/10 px-2 py-0.5 text-xs text-red-400"
           >
             {tag}
           </span>
@@ -111,9 +111,9 @@ function OutputLine({
               transition: { delay: index * 0.05, duration: 0.3 },
             })}
       >
-        <span className="text-slate-400">{line.label}</span>
+        <span className="text-white/60">{line.label}</span>
         {line.bar !== undefined && <AnimatedStatBar value={line.bar} />}
-        <span className="font-mono text-xs text-rose-400/90 sm:text-sm">{line.value}</span>
+        <span className="font-mono text-xs text-red-400/90 sm:text-sm">{line.value}</span>
       </motion.div>
     );
   }
@@ -132,7 +132,7 @@ function OutputLine({
               transition: { delay: index * 0.04, duration: 0.25 },
             })}
       >
-        <span className="text-slate-500">{line.label}:</span>
+        <span className="text-white/45">{line.label}:</span>
         {href ? (
           <a
             href={href}
@@ -143,7 +143,7 @@ function OutputLine({
             {line.display}
           </a>
         ) : (
-          <span className="text-slate-500">{line.display}</span>
+          <span className="text-white/45">{line.display}</span>
         )}
       </motion.div>
     );
@@ -188,14 +188,14 @@ function HistoryBlock({
     return (
       <div className={`flex flex-wrap gap-x-2 ${entryClass}`}>
         <span className="shrink-0 text-red-600">{PROMPT}</span>
-        <span className="text-slate-200">{entry.text}</span>
+        <span className="text-white/90">{entry.text}</span>
       </div>
     );
   }
 
   if (entry.kind === "error") {
     return (
-      <p className={`text-amber-400/90 ${isLatest ? "terminal-shake" : ""}`}>
+      <p className={`text-red-300/90 ${isLatest ? "terminal-shake" : ""}`}>
         <span className="text-red-600/70">err::</span> {entry.text}
       </p>
     );
@@ -353,7 +353,7 @@ export default function TerminalPrompt() {
         >
           Terminal Access
         </h2>
-        <span className="hidden text-[10px] text-slate-500 sm:inline">
+        <span className="hidden text-[10px] text-white/45 sm:inline">
           ↑↓ history · Enter execute
         </span>
       </div>
@@ -369,11 +369,11 @@ export default function TerminalPrompt() {
         <span aria-hidden className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-red-400/50" />
         <span aria-hidden className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-400/50" />
 
-        <div className="flex shrink-0 items-center gap-2 border-b border-red-600/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-red-600/15 bg-black/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
-          <span className="ml-2 text-[10px] tracking-widest text-slate-500 uppercase">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" aria-hidden />
+          <span className="ml-2 text-[10px] tracking-widest text-white/45 uppercase">
             cognitive_shell — bash
           </span>
         </div>
@@ -400,7 +400,7 @@ export default function TerminalPrompt() {
         <div
           role="toolbar"
           aria-label="Quick terminal commands"
-          className="flex shrink-0 flex-wrap gap-2 border-t border-red-600/10 bg-slate-900/40 px-4 py-3"
+          className="flex shrink-0 flex-wrap gap-2 border-t border-red-600/10 bg-black/60 px-4 py-3"
         >
           {QUICK_COMMANDS.map((cmd) => (
             <button
@@ -408,7 +408,7 @@ export default function TerminalPrompt() {
               type="button"
               onClick={() => runCommand(cmd)}
               aria-label={`Run ${cmd} command`}
-              className="cmd-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-red-600/25 bg-red-600/5 px-3 py-2 text-[10px] tracking-wide text-rose-400 uppercase transition-colors hover:border-red-400/40 hover:bg-red-400/10 hover:text-red-300 sm:text-xs"
+              className="cmd-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-red-600/25 bg-red-600/5 px-3 py-2 text-[10px] tracking-wide text-red-400 uppercase transition-colors hover:border-red-400/40 hover:bg-red-400/10 hover:text-red-300 sm:text-xs"
             >
               {cmd}
             </button>
@@ -431,7 +431,7 @@ export default function TerminalPrompt() {
             autoCapitalize="off"
             spellCheck={false}
             aria-label="Terminal command input"
-            className="min-w-0 flex-1 bg-transparent text-xs text-slate-100 placeholder:text-slate-500 sm:text-sm"
+            className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-white/45 sm:text-sm"
             placeholder="help"
           />
           <span
@@ -442,7 +442,7 @@ export default function TerminalPrompt() {
       </div>
 
       <motion.p
-        className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase"
+        className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-white/45 uppercase"
         animate={reducedMotion ? undefined : { opacity: [0.4, 0.8, 0.4] }}
         transition={reducedMotion ? undefined : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >

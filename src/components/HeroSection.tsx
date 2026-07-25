@@ -242,15 +242,15 @@ function InitializeButton({
       type="button"
       onClick={onClick}
       aria-label="Initialize system access"
-      className="min-h-[44px] cursor-pointer border border-red-400/60 bg-black/80 px-6 py-3 font-mono text-sm tracking-widest text-red-400 uppercase shadow-[0_0_15px_rgba(248,113,113,0.35)] transition-colors hover:border-red-300 hover:text-red-300 hover:shadow-[0_0_25px_rgba(248,113,113,0.55)] sm:text-base"
+      className="min-h-[44px] cursor-pointer border border-red-500/70 bg-gradient-to-r from-black via-red-700 to-red-500 px-6 py-3 font-mono text-sm tracking-widest text-white uppercase shadow-[0_0_20px_rgba(239,68,68,0.55)] transition-colors hover:via-red-500 hover:to-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] sm:text-base"
       animate={
         reducedMotion
           ? undefined
           : {
               boxShadow: [
-                "0 0 15px rgba(248, 113, 113, 0.35)",
-                "0 0 30px rgba(248, 113, 113, 0.65)",
-                "0 0 15px rgba(248, 113, 113, 0.35)",
+                "0 0 15px rgba(239, 68, 68, 0.45)",
+                "0 0 32px rgba(239, 68, 68, 0.75)",
+                "0 0 15px rgba(239, 68, 68, 0.45)",
               ],
             }
       }
@@ -293,13 +293,13 @@ function GlitchTitle() {
     >
       <h1
         id="hero-title"
-        className={`title-glow relative text-6xl font-bold tracking-[0.2em] text-slate-100 sm:text-7xl md:text-8xl ${
+        className={`title-glow relative text-6xl font-bold tracking-[0.2em] text-white sm:text-7xl md:text-8xl ${
           isHovered ? "glitch-active" : ""
         }`}
       >
         <span className="relative z-10">
           <span className="x-glow">X</span>
-          <span className="text-slate-100">OD</span>
+          <span className="text-white">OD</span>
           <span className="x-glow">X</span>
         </span>
         {isHovered && (
@@ -327,7 +327,7 @@ function ScrollHint() {
   return (
     <motion.div
       variants={itemVariants}
-      className="mt-8 flex flex-col items-center gap-2 text-slate-600"
+      className="mt-8 flex flex-col items-center gap-2 text-white/35"
       aria-hidden
     >
       <span className="text-[10px] tracking-[0.3em] uppercase">Access Terminal</span>
@@ -389,7 +389,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
 
           <motion.div
             variants={itemVariants}
-            className="mt-10 flex items-center gap-3 text-xs text-slate-500"
+            className="mt-10 flex items-center gap-3 text-xs text-white/45"
           >
             <span className="status-pulse inline-block h-2 w-2 rounded-full bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)]" />
             <span>SYSTEM STATUS: NOMINAL</span>
@@ -402,7 +402,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
       </section>
 
       {/* Terminal + chill player (lg+) — clean slate, matched panel width */}
-      <div className="relative z-10 border-t border-slate-800/80 bg-black">
+      <div className="relative z-10 border-t border-white/80 bg-black">
         <div className="mx-auto flex w-full flex-col items-center lg:max-w-[min(100%,96rem)] lg:flex-row lg:items-stretch lg:justify-center lg:gap-6 lg:px-6">
           <TerminalPrompt />
           <ChillPlayer />

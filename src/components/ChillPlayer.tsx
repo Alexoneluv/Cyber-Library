@@ -108,10 +108,10 @@ function loadYouTubeApi(): Promise<YtNamespace> {
 }
 
 const btnClass =
-  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-red-400/25 bg-red-400/5 px-4 text-xs tracking-widest text-red-300 uppercase transition-colors hover:border-red-600/40 hover:bg-red-600/10 hover:text-rose-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-red-400/25 bg-red-400/5 px-4 text-xs tracking-widest text-red-300 uppercase transition-colors hover:border-red-600/40 hover:bg-red-600/10 hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 const primaryBtnClass =
-  "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-red-600/40 bg-red-600/15 px-4 text-xs tracking-widest text-rose-300 uppercase shadow-[0_0_15px_rgba(220,38,38,0.25)] transition-colors hover:border-red-400/50 hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-red-500/50 bg-gradient-to-r from-red-950 via-red-600 to-red-500 px-4 text-xs tracking-widest text-white uppercase shadow-[0_0_18px_rgba(239,68,68,0.45)] transition-colors hover:from-red-900 hover:via-red-500 hover:to-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 const DEFAULT_VOLUME_NORM = DEFAULT_VOLUME / 100;
 
@@ -355,7 +355,7 @@ export default function ChillPlayer() {
         >
           Cyberpunk Hacker Radio
         </h2>
-        <span className="text-[10px] text-slate-500">YouTube HD · lg+</span>
+        <span className="text-[10px] text-white/45">YouTube HD · lg+</span>
       </div>
 
       <div
@@ -378,16 +378,16 @@ export default function ChillPlayer() {
           className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-600/50"
         />
 
-        <div className="flex shrink-0 items-center gap-2 border-b border-red-400/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-red-400/15 bg-black/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
-          <span className="ml-2 text-[10px] tracking-widest text-slate-500 uppercase">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" aria-hidden />
+          <span className="ml-2 text-[10px] tracking-widest text-white/45 uppercase">
             hacker_radio — encrypted
           </span>
           <span
             className={`ml-auto text-[10px] tracking-widest uppercase ${
-              playing ? "text-emerald-400" : "text-slate-600"
+              playing ? "text-red-300" : "text-white/35"
             }`}
           >
             {statusLabel}
@@ -410,7 +410,7 @@ export default function ChillPlayer() {
               Now playing
             </p>
             <p className="mt-1 text-sm text-red-300 sm:text-base">{CHILL_VIDEO.title}</p>
-            <p className="mt-0.5 text-xs text-slate-500">{CHILL_VIDEO.subtitle}</p>
+            <p className="mt-0.5 text-xs text-white/45">{CHILL_VIDEO.subtitle}</p>
           </div>
 
           <div
@@ -474,7 +474,7 @@ export default function ChillPlayer() {
               {muted ? "Unmute" : "Mute"}
             </button>
 
-            <label className="ml-auto flex min-h-[44px] min-w-[44px] flex-1 items-center justify-end gap-2 text-[10px] tracking-widest text-slate-500 uppercase sm:flex-none">
+            <label className="ml-auto flex min-h-[44px] min-w-[44px] flex-1 items-center justify-end gap-2 text-[10px] tracking-widest text-white/45 uppercase sm:flex-none">
               Vol
               <input
                 type="range"
@@ -492,7 +492,7 @@ export default function ChillPlayer() {
         </div>
       </div>
 
-      <p className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase">
+      <p className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-white/45 uppercase">
         Encrypted YouTube broadcast · lg+ only
       </p>
     </motion.section>

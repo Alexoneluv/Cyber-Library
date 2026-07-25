@@ -8,7 +8,7 @@ function ProjectsFallback() {
   return (
     <section
       aria-hidden
-      className="border-t border-slate-800/80 bg-black px-4 py-16 sm:px-6 sm:py-20"
+      className="border-t border-white/80 bg-black px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl animate-pulse space-y-8">
         <div className="mx-auto h-6 w-48 rounded bg-red-400/10" />
@@ -16,7 +16,7 @@ function ProjectsFallback() {
           {[0, 1, 2].map((key) => (
             <div
               key={key}
-              className="h-48 rounded-lg border border-slate-800/60 bg-slate-900/40"
+              className="h-48 rounded-lg border border-white/60 bg-black/60"
             />
           ))}
         </div>
@@ -31,7 +31,7 @@ function ContactFallback() {
       aria-hidden
       className="mx-auto w-full max-w-3xl px-4 pb-20 pt-4 sm:px-6"
     >
-      <div className="h-40 animate-pulse rounded-lg border border-slate-800/60 bg-slate-900/40" />
+      <div className="h-40 animate-pulse rounded-lg border border-white/60 bg-black/60" />
     </section>
   );
 }

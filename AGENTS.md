@@ -594,7 +594,7 @@ _(none — TASK-006 resolved 2026-07-23: email + GitHub)_
 
 ## Agent Notes
 
-- Sci-Fi tone, `font-mono`, black + red-600 / red-400 / rose-400
+- Sci-Fi tone, `font-mono`, black / white / red gradient
 - `npm run check` before every PR
 - One branch = one task = one PR
 - Update this file when completing tasks
