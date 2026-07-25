@@ -404,6 +404,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
       {/* Terminal + chill player (lg+) — clean slate, matched panel width */}
       <div className="relative z-10 border-t border-slate-800/80 bg-slate-950">
         <div className="mx-auto flex w-full flex-col items-center lg:max-w-[min(100%,96rem)] lg:flex-row lg:items-stretch lg:justify-center lg:gap-6 lg:px-6">
+          {/* Equal-width columns; player panel height tracks [data-terminal-panel] on lg+ */}
           <TerminalPrompt />
           <ChillPlayer />
         </div>

@@ -118,6 +118,61 @@ const btnClass =
 const primaryBtnClass =
   "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
+/** Match hacker radio panel height to the open terminal panel on lg+. */
+function useTerminalPanelHeight(): number | null {
+  const [height, setHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const media = window.matchMedia(LG_QUERY);
+    let observer: ResizeObserver | null = null;
+
+    const disconnect = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const sync = () => {
+      if (!media.matches) {
+        disconnect();
+        setHeight(null);
+        return;
+      }
+
+      const terminalPanel = document.querySelector<HTMLElement>("[data-terminal-panel]");
+      if (!terminalPanel) {
+        setHeight(null);
+        return;
+      }
+
+      const apply = () => {
+        const next = Math.round(terminalPanel.getBoundingClientRect().height);
+        setHeight(next > 0 ? next : null);
+      };
+
+      apply();
+      disconnect();
+      observer = new ResizeObserver(apply);
+      observer.observe(terminalPanel);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+
+    // Terminal mounts in the same row — re-query once after layout settles.
+    const raf = window.requestAnimationFrame(sync);
+
+    return () => {
+      media.removeEventListener("change", sync);
+      window.cancelAnimationFrame(raf);
+      disconnect();
+    };
+  }, []);
+
+  return height;
+}
+
 export default function ChillPlayer() {
   const reducedMotion = useReducedMotion();
   const hostId = useId().replace(/:/g, "");
@@ -127,6 +182,7 @@ export default function ChillPlayer() {
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(0.45);
   const [ready, setReady] = useState(false);
+  const matchedPanelHeight = useTerminalPanelHeight();
 
   const playing = playerState === "playing";
 
@@ -256,7 +312,7 @@ export default function ChillPlayer() {
     <motion.section
       id="chill-player"
       aria-labelledby="chill-heading"
-      className="relative z-10 hidden w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:flex lg:h-auto lg:self-stretch"
+      className="relative z-10 hidden w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:flex lg:min-h-0 lg:flex-1 lg:self-stretch"
       initial={reducedMotion ? false : { opacity: 0, y: 32 }}
       animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={reducedMotion ? undefined : { delay: 0.65, duration: 0.7, ease: "easeOut" }}
@@ -271,7 +327,14 @@ export default function ChillPlayer() {
         <span className="text-[10px] text-slate-500">YouTube HD · lg+</span>
       </div>
 
-      <div className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-1 flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:h-full lg:min-h-0">
+      <div
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-0 lg:flex-1"
+        style={
+          matchedPanelHeight != null
+            ? { height: matchedPanelHeight, flex: "none" }
+            : undefined
+        }
+      >
         <span
           aria-hidden
           className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-purple-500/50"
