@@ -334,12 +334,12 @@ export default function TerminalPrompt() {
     <motion.section
       id="terminal"
       aria-labelledby="terminal-heading"
-      className="relative z-10 w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6"
+      className="relative z-10 flex w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:min-h-0 lg:flex-1 lg:self-stretch"
       initial={reducedMotion ? false : { opacity: 0, y: 32 }}
       animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={reducedMotion ? undefined : { delay: 0.5, duration: 0.7, ease: "easeOut" }}
     >
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <h2
           id="terminal-heading"
           className="text-xs tracking-[0.3em] text-purple-400/80 uppercase"
@@ -354,6 +354,7 @@ export default function TerminalPrompt() {
       <div
         role="region"
         aria-labelledby="terminal-heading"
+        data-terminal-panel
         className={`terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >
@@ -362,7 +363,7 @@ export default function TerminalPrompt() {
         <span aria-hidden className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-cyan-400/50" />
         <span aria-hidden className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-cyan-400/50" />
 
-        <div className="flex items-center gap-2 border-b border-purple-500/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-purple-500/15 bg-slate-900/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
@@ -393,7 +394,7 @@ export default function TerminalPrompt() {
         <div
           role="toolbar"
           aria-label="Quick terminal commands"
-          className="flex flex-wrap gap-2 border-t border-purple-500/10 bg-slate-900/40 px-4 py-3"
+          className="flex shrink-0 flex-wrap gap-2 border-t border-purple-500/10 bg-slate-900/40 px-4 py-3"
         >
           {QUICK_COMMANDS.map((cmd) => (
             <button
@@ -410,7 +411,7 @@ export default function TerminalPrompt() {
 
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 border-t border-purple-500/15 px-4 py-3"
+          className="flex shrink-0 items-center gap-2 border-t border-purple-500/15 px-4 py-3"
         >
           <span className="shrink-0 text-xs text-purple-500 sm:text-sm">{PROMPT}</span>
           <input
@@ -435,7 +436,7 @@ export default function TerminalPrompt() {
       </div>
 
       <motion.p
-        className="mt-6 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase"
+        className="mt-6 shrink-0 text-center text-[10px] tracking-[0.25em] text-slate-500 uppercase"
         animate={reducedMotion ? undefined : { opacity: [0.4, 0.8, 0.4] }}
         transition={reducedMotion ? undefined : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >

@@ -392,6 +392,13 @@
     min-height: 12rem;
   }
 
+  @media (min-width: 1024px) {
+    .chill-yt-cover {
+      /* Stretch with matched terminal panel — no fixed floor on desktop */
+      min-height: 0;
+    }
+  }
+
   .chill-yt-host {
     position: absolute;
     inset: 0;

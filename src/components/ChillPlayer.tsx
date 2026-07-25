@@ -5,6 +5,7 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const EQ_BARS = 24;
 const LG_QUERY = "(min-width: 1024px)";
+const DEFAULT_VOLUME = CHILL_VIDEO.defaultVolume;
 
 type PlayerState = "idle" | "playing" | "stopped";
 
@@ -118,21 +119,79 @@ const btnClass =
 const primaryBtnClass =
   "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
+/** Match hacker radio panel height to the open terminal panel on lg+. */
+function useTerminalPanelHeight(): number | null {
+  const [height, setHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const media = window.matchMedia(LG_QUERY);
+    let observer: ResizeObserver | null = null;
+
+    const disconnect = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const sync = () => {
+      if (!media.matches) {
+        disconnect();
+        setHeight(null);
+        return;
+      }
+
+      const terminalPanel = document.querySelector<HTMLElement>("[data-terminal-panel]");
+      if (!terminalPanel) {
+        setHeight(null);
+        return;
+      }
+
+      const apply = () => {
+        const next = Math.round(terminalPanel.getBoundingClientRect().height);
+        setHeight(next > 0 ? next : null);
+      };
+
+      apply();
+      disconnect();
+      observer = new ResizeObserver(apply);
+      observer.observe(terminalPanel);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+
+    // Terminal mounts in the same row — re-query once after layout settles.
+    const raf = window.requestAnimationFrame(sync);
+
+    return () => {
+      media.removeEventListener("change", sync);
+      window.cancelAnimationFrame(raf);
+      disconnect();
+    };
+  }, []);
+
+  return height;
+}
+
 export default function ChillPlayer() {
   const reducedMotion = useReducedMotion();
   const hostId = useId().replace(/:/g, "");
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YtPlayer | null>(null);
+  /** True when autoplay had to stay muted until the user presses Play. */
+  const unmuteOnPlayRef = useRef(false);
   const [playerState, setPlayerState] = useState<PlayerState>("idle");
-  const [muted, setMuted] = useState(true);
-  const [volume, setVolume] = useState(0.45);
+  const [muted, setMuted] = useState(false);
   const [ready, setReady] = useState(false);
+  const matchedPanelHeight = useTerminalPanelHeight();
 
   const playing = playerState === "playing";
 
   useEffect(() => {
     let cancelled = false;
     let player: YtPlayer | null = null;
+    let autoplayFallbackTimer = 0;
 
     const boot = async () => {
       try {
@@ -159,18 +218,42 @@ export default function ChillPlayer() {
             onReady: (event) => {
               if (cancelled) return;
               playerRef.current = event.target;
-              event.target.mute();
-              event.target.setVolume(Math.round(volume * 100));
+              event.target.setVolume(DEFAULT_VOLUME);
               preferMaxQuality(event.target);
-              setMuted(true);
               setReady(true);
 
               // Autoplay after boot when main interface mounts this player (lg+).
+              // Prefer unmuted + default volume. Browsers often block unmuted autoplay —
+              // fall back to muted autoplay, then unmute on the first user Play click.
               if (isDesktopLg()) {
-                event.target.mute();
+                event.target.unMute();
+                event.target.setVolume(DEFAULT_VOLUME);
                 event.target.playVideo();
                 preferMaxQuality(event.target);
+                setMuted(false);
                 setPlayerState("playing");
+
+                autoplayFallbackTimer = window.setTimeout(() => {
+                  if (cancelled) return;
+                  const yt = playerRef.current;
+                  if (!yt || !YT.PlayerState) return;
+
+                  const state = yt.getPlayerState();
+                  const isActive =
+                    state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
+                  const stillMuted = yt.isMuted();
+
+                  if (!isActive || stillMuted) {
+                    yt.mute();
+                    yt.playVideo();
+                    unmuteOnPlayRef.current = true;
+                    setMuted(true);
+                    setPlayerState("playing");
+                  }
+                }, 450);
+              } else {
+                event.target.unMute();
+                setMuted(false);
               }
             },
             onStateChange: (event) => {
@@ -179,6 +262,7 @@ export default function ChillPlayer() {
               if (data === YT.PlayerState.PLAYING) {
                 preferMaxQuality(event.target);
                 setPlayerState("playing");
+                setMuted(event.target.isMuted());
               } else if (data === YT.PlayerState.ENDED) {
                 setPlayerState("stopped");
               } else if (data === YT.PlayerState.PAUSED) {
@@ -198,6 +282,7 @@ export default function ChillPlayer() {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(autoplayFallbackTimer);
       try {
         player?.destroy();
       } catch {
@@ -205,25 +290,24 @@ export default function ChillPlayer() {
       }
       playerRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- volume applied in separate effect
   }, []);
-
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player || !ready) return;
-    player.setVolume(Math.round(volume * 100));
-    if (volume <= 0.001) {
-      player.mute();
-    }
-  }, [volume, ready]);
 
   const handlePlay = useCallback(() => {
     const player = playerRef.current;
     if (!player) return;
     preferMaxQuality(player);
+    player.setVolume(DEFAULT_VOLUME);
+
+    // User gesture: unmute if autoplay was forced muted by browser policy.
+    if (unmuteOnPlayRef.current || player.isMuted() || muted) {
+      player.unMute();
+      unmuteOnPlayRef.current = false;
+      setMuted(false);
+    }
+
     player.playVideo();
     setPlayerState("playing");
-  }, []);
+  }, [muted]);
 
   /** Stop = pause + seek to start (cue at 0), keep embed mounted. */
   const handleStop = useCallback(() => {
@@ -238,17 +322,15 @@ export default function ChillPlayer() {
     const player = playerRef.current;
     if (!player) return;
     if (player.isMuted() || muted) {
+      player.setVolume(DEFAULT_VOLUME);
       player.unMute();
-      if (volume <= 0.001) {
-        player.setVolume(45);
-        setVolume(0.45);
-      }
+      unmuteOnPlayRef.current = false;
       setMuted(false);
     } else {
       player.mute();
       setMuted(true);
     }
-  }, [muted, volume]);
+  }, [muted]);
 
   const statusLabel = playing ? "● live" : "○ idle";
 
@@ -256,7 +338,7 @@ export default function ChillPlayer() {
     <motion.section
       id="chill-player"
       aria-labelledby="chill-heading"
-      className="relative z-10 hidden w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:flex lg:h-auto lg:self-stretch"
+      className="relative z-10 hidden w-full max-w-3xl flex-col px-4 pb-16 pt-8 sm:px-6 lg:flex lg:min-h-0 lg:flex-1 lg:self-stretch"
       initial={reducedMotion ? false : { opacity: 0, y: 32 }}
       animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={reducedMotion ? undefined : { delay: 0.65, duration: 0.7, ease: "easeOut" }}
@@ -271,7 +353,14 @@ export default function ChillPlayer() {
         <span className="text-[10px] text-slate-500">YouTube HD · lg+</span>
       </div>
 
-      <div className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-1 flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:h-full lg:min-h-0">
+      <div
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-0 lg:flex-1"
+        style={
+          matchedPanelHeight != null
+            ? { height: matchedPanelHeight, flex: "none" }
+            : undefined
+        }
+      >
         <span
           aria-hidden
           className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-purple-500/50"
@@ -356,6 +445,7 @@ export default function ChillPlayer() {
             <button
               type="button"
               onClick={handlePlay}
+              disabled={!ready}
               aria-label="Play hacker radio"
               aria-pressed={playing}
               className={primaryBtnClass}
@@ -365,6 +455,7 @@ export default function ChillPlayer() {
             <button
               type="button"
               onClick={handleStop}
+              disabled={!ready}
               aria-label="Stop hacker radio"
               aria-pressed={playerState === "stopped"}
               className={btnClass}
@@ -375,39 +466,13 @@ export default function ChillPlayer() {
             <button
               type="button"
               onClick={toggleMute}
+              disabled={!ready}
               aria-label={muted ? "Unmute radio" : "Mute radio"}
               aria-pressed={muted}
-              className={`${btnClass} ml-auto min-w-[44px] px-3`}
+              className={`${btnClass} ml-auto min-w-[88px]`}
             >
               {muted ? "Unmute" : "Mute"}
             </button>
-
-            <label className="flex min-h-[44px] items-center gap-2 text-[10px] tracking-widest text-slate-500 uppercase">
-              Vol
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={volume}
-                onChange={(event) => {
-                  const next = Number(event.target.value);
-                  setVolume(next);
-                  const yt = playerRef.current;
-                  if (!yt) return;
-                  yt.setVolume(Math.round(next * 100));
-                  if (next <= 0.001) {
-                    yt.mute();
-                    setMuted(true);
-                  } else if (muted) {
-                    yt.unMute();
-                    setMuted(false);
-                  }
-                }}
-                aria-label="Radio volume"
-                className="chill-volume h-1.5 w-24 cursor-pointer accent-cyan-400"
-              />
-            </label>
           </div>
         </div>
       </div>
