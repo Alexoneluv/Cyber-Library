@@ -35,7 +35,7 @@ function createEntryId(): string {
 function toneClass(tone: "default" | "muted" | "accent" | "success" | "warn" = "default"): string {
   switch (tone) {
     case "accent":
-      return "text-cyan-400";
+      return "text-red-400";
     case "success":
       return "text-emerald-400";
     case "warn":
@@ -53,7 +53,7 @@ function AnimatedStatBar({ value }: { value: number }) {
   return (
     <div className="col-span-2 hidden h-1.5 overflow-hidden rounded-full bg-slate-800 sm:col-span-1 sm:block">
       <motion.div
-        className="bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-cyan-400"
+        className="bar-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400"
         initial={{ width: reduced ? `${value}%` : "0%" }}
         animate={{ width: `${value}%` }}
         transition={{ duration: reduced ? 0 : 0.7, ease: "easeOut" }}
@@ -90,7 +90,7 @@ function OutputLine({
         {line.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-xs text-purple-300"
+            className="rounded border border-red-600/30 bg-red-600/10 px-2 py-0.5 text-xs text-rose-400"
           >
             {tag}
           </span>
@@ -113,7 +113,7 @@ function OutputLine({
       >
         <span className="text-slate-400">{line.label}</span>
         {line.bar !== undefined && <AnimatedStatBar value={line.bar} />}
-        <span className="font-mono text-xs text-purple-300/90 sm:text-sm">{line.value}</span>
+        <span className="font-mono text-xs text-rose-400/90 sm:text-sm">{line.value}</span>
       </motion.div>
     );
   }
@@ -138,7 +138,7 @@ function OutputLine({
             href={href}
             target={isMailtoHref(href) ? undefined : "_blank"}
             rel={isMailtoHref(href) ? undefined : "noopener noreferrer"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-red-400 underline decoration-red-400/30 underline-offset-4 transition-colors hover:text-red-300 hover:decoration-red-300"
           >
             {line.display}
           </a>
@@ -187,7 +187,7 @@ function HistoryBlock({
   if (entry.kind === "input") {
     return (
       <div className={`flex flex-wrap gap-x-2 ${entryClass}`}>
-        <span className="shrink-0 text-purple-500">{PROMPT}</span>
+        <span className="shrink-0 text-red-600">{PROMPT}</span>
         <span className="text-slate-200">{entry.text}</span>
       </div>
     );
@@ -196,13 +196,13 @@ function HistoryBlock({
   if (entry.kind === "error") {
     return (
       <p className={`text-amber-400/90 ${isLatest ? "terminal-shake" : ""}`}>
-        <span className="text-purple-500/70">err::</span> {entry.text}
+        <span className="text-red-600/70">err::</span> {entry.text}
       </p>
     );
   }
 
   return (
-    <div className={`space-y-0.5 border-l border-purple-500/20 pl-3 ${entryClass}`}>
+    <div className={`space-y-0.5 border-l border-red-600/20 pl-3 ${entryClass}`}>
       {entry.lines.map((line, index) => (
         <OutputLine key={index} line={line} index={index} reducedMotion={reducedMotion} />
       ))}
@@ -349,7 +349,7 @@ export default function TerminalPrompt() {
       <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <h2
           id="terminal-heading"
-          className="text-xs tracking-[0.3em] text-purple-400/80 uppercase"
+          className="text-xs tracking-[0.3em] text-red-500/80 uppercase"
         >
           Terminal Access
         </h2>
@@ -361,15 +361,15 @@ export default function TerminalPrompt() {
       <div
         role="region"
         aria-labelledby="terminal-heading"
-        className={`terminal-panel relative overflow-hidden rounded-lg border border-purple-500/25 bg-slate-950/90 shadow-[0_0_40px_rgba(168,85,247,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
+        className={`terminal-panel relative overflow-hidden rounded-lg border border-red-600/25 bg-black/90 shadow-[0_0_40px_rgba(220,38,38,0.12),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm ${shakePanel ? "terminal-shake" : ""}`}
         onClick={focusInput}
       >
-        <span aria-hidden className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-cyan-400/50" />
-        <span aria-hidden className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-cyan-400/50" />
-        <span aria-hidden className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-cyan-400/50" />
-        <span aria-hidden className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-cyan-400/50" />
+        <span aria-hidden className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-red-400/50" />
+        <span aria-hidden className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-red-400/50" />
+        <span aria-hidden className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-red-400/50" />
+        <span aria-hidden className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-400/50" />
 
-        <div className="flex shrink-0 items-center gap-2 border-b border-purple-500/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-red-600/15 bg-slate-900/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
@@ -400,7 +400,7 @@ export default function TerminalPrompt() {
         <div
           role="toolbar"
           aria-label="Quick terminal commands"
-          className="flex shrink-0 flex-wrap gap-2 border-t border-purple-500/10 bg-slate-900/40 px-4 py-3"
+          className="flex shrink-0 flex-wrap gap-2 border-t border-red-600/10 bg-slate-900/40 px-4 py-3"
         >
           {QUICK_COMMANDS.map((cmd) => (
             <button
@@ -408,7 +408,7 @@ export default function TerminalPrompt() {
               type="button"
               onClick={() => runCommand(cmd)}
               aria-label={`Run ${cmd} command`}
-              className="cmd-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-purple-500/25 bg-purple-500/5 px-3 py-2 text-[10px] tracking-wide text-purple-300 uppercase transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300 sm:text-xs"
+              className="cmd-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded border border-red-600/25 bg-red-600/5 px-3 py-2 text-[10px] tracking-wide text-rose-400 uppercase transition-colors hover:border-red-400/40 hover:bg-red-400/10 hover:text-red-300 sm:text-xs"
             >
               {cmd}
             </button>
@@ -417,9 +417,9 @@ export default function TerminalPrompt() {
 
         <form
           onSubmit={handleSubmit}
-          className="flex shrink-0 items-center gap-2 border-t border-purple-500/15 px-4 py-3"
+          className="flex shrink-0 items-center gap-2 border-t border-red-600/15 px-4 py-3"
         >
-          <span className="shrink-0 text-xs text-purple-500 sm:text-sm">{PROMPT}</span>
+          <span className="shrink-0 text-xs text-red-600 sm:text-sm">{PROMPT}</span>
           <input
             ref={inputRef}
             type="text"
@@ -436,7 +436,7 @@ export default function TerminalPrompt() {
           />
           <span
             aria-hidden
-            className="inline-block h-4 w-2 animate-pulse bg-cyan-400/80"
+            className="inline-block h-4 w-2 animate-pulse bg-red-400/80"
           />
         </form>
       </div>

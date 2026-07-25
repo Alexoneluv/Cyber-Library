@@ -137,6 +137,32 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
+## Task Queue — TASK-023 (ACTIVE)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-023 | Black + red theme recolor | UI | `feat/black-red-theme` | `done` | PR #25/#26 |
+
+### Launch — UI Agent (TASK-023)
+
+```
+Repository: Alexoneluv/Cyber-Library
+Base: main → branch feat/black-red-theme
+
+Read AGENTS.md, .cursor/agents/ui-black-red-theme.md, all .cursor/rules/
+
+Execute TASK-023:
+1. git pull origin main — актуальный код после PR #25/#26
+2. Перекрасить сайт в чёрный + красный (разные оттенки): фоны, акценты, glow, EQ, панели
+3. Убрать purple/cyan как основные акценты; сохранить Sci-Fi HUD + font-mono
+4. Не менять логику boot/terminal/player/projects/contact — только визуал
+5. Кроссплатформа: 375px + 1280px, focus rings, 44px targets, reduced-motion
+
+npm run check && npm run test. Open PR. Do not merge.
+```
+
+---
+
 ## Task Queue — TASK-022 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
@@ -411,6 +437,12 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: feat/black-red-theme — 2026-07-25
+- **Done:** Site recolor to black + red shades (red-600/red-400/rose-400); removed purple/cyan accents; EQ deep-crimson→rose gradient; panels/glow/focus/favicon updated; logic untouched
+- **Files:** `src/index.css`, `src/components/*.tsx`, `src/App.tsx`, `src/data/terminalCommands.ts` (theme line only), `public/favicon.svg`, `.cursor/rules/project-core.mdc`, `.cursor/agents/ui-black-red-theme.md`, `AGENTS.md`
+- **CI:** pass (check + test), bundle ~114.92 KB gzip JS; tests 10/10
+- **Next:** Integrator merge TASK-023
+
 ### Handoff: chore/github-pages — 2026-07-25
 - **Done:** GitHub Pages deploy workflow merged PR #28 → `main` (`da2af36`). Build job OK; deploy failed until Pages enabled.
 - **Files:** `.github/workflows/deploy-pages.yml`, `vite.config.ts`, `package.json`, `AGENTS.md`
@@ -562,7 +594,7 @@ _(none — TASK-006 resolved 2026-07-23: email + GitHub)_
 
 ## Agent Notes
 
-- Sci-Fi tone, `font-mono`, purple-500 / cyan-400 (balanced — not all purple)
+- Sci-Fi tone, `font-mono`, black + red-600 / red-400 / rose-400
 - `npm run check` before every PR
 - One branch = one task = one PR
 - Update this file when completing tasks

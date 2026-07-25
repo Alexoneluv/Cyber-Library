@@ -108,10 +108,10 @@ function loadYouTubeApi(): Promise<YtNamespace> {
 }
 
 const btnClass =
-  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-cyan-400/25 bg-cyan-400/5 px-4 text-xs tracking-widest text-cyan-300 uppercase transition-colors hover:border-purple-500/40 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "inline-flex min-h-[44px] min-w-[72px] cursor-pointer items-center justify-center rounded border border-red-400/25 bg-red-400/5 px-4 text-xs tracking-widest text-red-300 uppercase transition-colors hover:border-red-600/40 hover:bg-red-600/10 hover:text-rose-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 const primaryBtnClass =
-  "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-red-600/40 bg-red-600/15 px-4 text-xs tracking-widest text-rose-300 uppercase shadow-[0_0_15px_rgba(220,38,38,0.25)] transition-colors hover:border-red-400/50 hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 const DEFAULT_VOLUME_NORM = DEFAULT_VOLUME / 100;
 
@@ -351,7 +351,7 @@ export default function ChillPlayer() {
       <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <h2
           id="chill-heading"
-          className="text-xs tracking-[0.3em] text-cyan-400/80 uppercase"
+          className="text-xs tracking-[0.3em] text-red-400/80 uppercase"
         >
           Cyberpunk Hacker Radio
         </h2>
@@ -359,26 +359,26 @@ export default function ChillPlayer() {
       </div>
 
       <div
-        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))] lg:flex-1"
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-red-400/25 bg-black/90 shadow-[0_0_40px_rgba(248,113,113,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-[min(calc(420px+10.5rem),calc(50vh+10.5rem))] lg:flex-1"
       >
         <span
           aria-hidden
-          className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-purple-500/50"
+          className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-red-600/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-purple-500/50"
+          className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-red-600/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-purple-500/50"
+          className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-red-600/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-purple-500/50"
+          className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-600/50"
         />
 
-        <div className="flex shrink-0 items-center gap-2 border-b border-cyan-400/15 bg-slate-900/80 px-4 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-red-400/15 bg-slate-900/80 px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" aria-hidden />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" aria-hidden />
@@ -394,22 +394,22 @@ export default function ChillPlayer() {
           </span>
         </div>
 
-        <div className="chill-yt-cover relative mx-3 mt-3 min-h-0 flex-1 overflow-hidden rounded border border-cyan-400/15 bg-black sm:mx-4">
+        <div className="chill-yt-cover relative mx-3 mt-3 min-h-0 flex-1 overflow-hidden rounded border border-red-400/15 bg-black sm:mx-4">
           <div className="chill-yt-host" title={CHILL_VIDEO.title}>
             <div id={`yt-host-${hostId}`} ref={hostRef} />
           </div>
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-purple-500/10"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-red-600/10"
           />
         </div>
 
         <div className="flex shrink-0 flex-col gap-3 px-4 py-4">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-purple-400/70 uppercase">
+            <p className="text-[10px] tracking-[0.25em] text-red-500/70 uppercase">
               Now playing
             </p>
-            <p className="mt-1 text-sm text-cyan-300 sm:text-base">{CHILL_VIDEO.title}</p>
+            <p className="mt-1 text-sm text-red-300 sm:text-base">{CHILL_VIDEO.title}</p>
             <p className="mt-0.5 text-xs text-slate-500">{CHILL_VIDEO.subtitle}</p>
           </div>
 
@@ -440,7 +440,7 @@ export default function ChillPlayer() {
           <div
             role="toolbar"
             aria-label="Cyberpunk Hacker Radio controls"
-            className="flex flex-wrap items-center gap-2 border-t border-cyan-400/10 pt-4"
+            className="flex flex-wrap items-center gap-2 border-t border-red-400/10 pt-4"
           >
             <button
               type="button"
@@ -485,7 +485,7 @@ export default function ChillPlayer() {
                 disabled={!ready}
                 onChange={(event) => applyVolume(Number(event.target.value))}
                 aria-label="Radio volume"
-                className="chill-volume h-1.5 w-full max-w-28 cursor-pointer accent-cyan-400 sm:w-24"
+                className="chill-volume h-1.5 w-full max-w-28 cursor-pointer accent-red-400 sm:w-24"
               />
             </label>
           </div>

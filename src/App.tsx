@@ -8,10 +8,10 @@ function ProjectsFallback() {
   return (
     <section
       aria-hidden
-      className="border-t border-slate-800/80 bg-slate-950 px-4 py-16 sm:px-6 sm:py-20"
+      className="border-t border-slate-800/80 bg-black px-4 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-6xl animate-pulse space-y-8">
-        <div className="mx-auto h-6 w-48 rounded bg-cyan-400/10" />
+        <div className="mx-auto h-6 w-48 rounded bg-red-400/10" />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((key) => (
             <div
@@ -38,7 +38,7 @@ function ContactFallback() {
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-slate-950">
+    <main className="min-h-screen bg-black">
       <a href="#terminal" className="skip-link">
         Skip to terminal
       </a>
