@@ -129,11 +129,11 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — TASK-022 (ACTIVE)
+## Task Queue — TASK-022 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-022 | Site audit (perf / XP / security) | Quality | `chore/site-audit` | `done` | PR #25/#26 |
+| TASK-022 | Site audit (perf / XP / security) | Quality | `chore/site-audit` | `done` ✅ PR #27 | PR #25/#26 |
 
 ### Launch — Quality Agent (TASK-022)
 
@@ -403,11 +403,16 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Integrator merge — 2026-07-25 (TASK-022)
+- **Merged:** PR #27 `chore/site-audit` → `main` (`3f97947`)
+- **CI:** quality green; local `npm run check` + `npm run test` 10/10; audit 0; bundle **114.97 KB gzip**
+- **Next:** Dependabot PRs #16/#17 (actions) optional; #18 (dev deps) still red
+
 ### Handoff: chore/site-audit — 2026-07-25
 - **Done:** TASK-022 full site audit after PR #25/#26 — lazy `ContactSection`; defer YouTube IFrame API/player boot until `lg+`; `safeHref` for terminal/contact links; CSP + COOP headers; removed stale `data-terminal-panel`; verified XSS (React text), touch 44px, reduced-motion, player `hidden` <lg, no secrets
 - **Files:** `src/App.tsx`, `src/components/ChillPlayer.tsx`, `src/components/TerminalPrompt.tsx`, `src/components/ContactSection.tsx`, `src/lib/safeHref.ts`, `tests/safeHref.test.ts`, `vite.config.ts`, `index.html`, `.cursor/agents/quality-site-audit.md`, `AGENTS.md`
 - **CI:** `npm audit --audit-level=moderate` 0 vulns; `npm run check` pass; `npm run test` 10/10; main JS **114.97 KB gzip** (+ ContactSection lazy 1.23 KB, ProjectsSection 2.20 KB)
-- **Next:** Integrator merge when green
+- **Merged:** PR #27 → `main`
 
 ### Handoff: feat/player-volume-always-open — 2026-07-25
 - **Done:** Volume slider (Vol) synced with YouTube `setVolume`; Mute restores last non-zero volume. Player panel uses fixed CSS `lg:min-h` (terminal scroll max + chrome) with no terminal DOM reads or ResizeObserver; terminal untouched.
