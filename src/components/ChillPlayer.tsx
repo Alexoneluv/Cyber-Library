@@ -119,9 +119,9 @@ const btnClass =
 const primaryBtnClass =
   "inline-flex min-h-[44px] min-w-[88px] cursor-pointer items-center justify-center rounded border border-purple-500/40 bg-purple-500/15 px-4 text-xs tracking-widest text-purple-200 uppercase shadow-[0_0_15px_rgba(168,85,247,0.25)] transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
 
-/** Match hacker radio panel height to the open terminal panel on lg+. */
-function useTerminalPanelHeight(): number | null {
-  const [height, setHeight] = useState<number | null>(null);
+/** Optional: sync player min-height when terminal grows taller than CSS baseline. */
+function useTerminalPanelMinHeight(): number | undefined {
+  const [minHeight, setMinHeight] = useState<number | undefined>(undefined);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -137,19 +137,19 @@ function useTerminalPanelHeight(): number | null {
     const sync = () => {
       if (!media.matches) {
         disconnect();
-        setHeight(null);
+        setMinHeight(undefined);
         return;
       }
 
       const terminalPanel = document.querySelector<HTMLElement>("[data-terminal-panel]");
       if (!terminalPanel) {
-        setHeight(null);
+        setMinHeight(undefined);
         return;
       }
 
       const apply = () => {
         const next = Math.round(terminalPanel.getBoundingClientRect().height);
-        setHeight(next > 0 ? next : null);
+        setMinHeight(next > 0 ? next : undefined);
       };
 
       apply();
@@ -160,8 +160,6 @@ function useTerminalPanelHeight(): number | null {
 
     sync();
     media.addEventListener("change", sync);
-
-    // Terminal mounts in the same row — re-query once after layout settles.
     const raf = window.requestAnimationFrame(sync);
 
     return () => {
@@ -171,8 +169,10 @@ function useTerminalPanelHeight(): number | null {
     };
   }, []);
 
-  return height;
+  return minHeight;
 }
+
+const DEFAULT_VOLUME_NORM = DEFAULT_VOLUME / 100;
 
 export default function ChillPlayer() {
   const reducedMotion = useReducedMotion();
@@ -181,10 +181,12 @@ export default function ChillPlayer() {
   const playerRef = useRef<YtPlayer | null>(null);
   /** True when autoplay had to stay muted until the user presses Play. */
   const unmuteOnPlayRef = useRef(false);
+  const lastVolumeRef = useRef(DEFAULT_VOLUME_NORM);
   const [playerState, setPlayerState] = useState<PlayerState>("idle");
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(DEFAULT_VOLUME_NORM);
   const [ready, setReady] = useState(false);
-  const matchedPanelHeight = useTerminalPanelHeight();
+  const terminalMinHeight = useTerminalPanelMinHeight();
 
   const playing = playerState === "playing";
 
@@ -220,6 +222,8 @@ export default function ChillPlayer() {
               playerRef.current = event.target;
               event.target.setVolume(DEFAULT_VOLUME);
               preferMaxQuality(event.target);
+              setVolume(DEFAULT_VOLUME_NORM);
+              lastVolumeRef.current = DEFAULT_VOLUME_NORM;
               setReady(true);
 
               // Autoplay after boot when main interface mounts this player (lg+).
@@ -292,11 +296,42 @@ export default function ChillPlayer() {
     };
   }, []);
 
+  const applyVolume = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(1, next));
+      setVolume(clamped);
+
+      const player = playerRef.current;
+      if (!player) return;
+
+      if (clamped <= 0.001) {
+        player.mute();
+        setMuted(true);
+        return;
+      }
+
+      player.setVolume(Math.round(clamped * 100));
+      lastVolumeRef.current = clamped;
+
+      if (player.isMuted() || muted) {
+        player.unMute();
+        unmuteOnPlayRef.current = false;
+        setMuted(false);
+      }
+    },
+    [muted],
+  );
+
   const handlePlay = useCallback(() => {
     const player = playerRef.current;
     if (!player) return;
     preferMaxQuality(player);
-    player.setVolume(DEFAULT_VOLUME);
+
+    const targetVolume =
+      volume > 0.001 ? volume : lastVolumeRef.current > 0.001 ? lastVolumeRef.current : DEFAULT_VOLUME_NORM;
+    player.setVolume(Math.round(targetVolume * 100));
+    setVolume(targetVolume);
+    lastVolumeRef.current = targetVolume;
 
     // User gesture: unmute if autoplay was forced muted by browser policy.
     if (unmuteOnPlayRef.current || player.isMuted() || muted) {
@@ -307,7 +342,7 @@ export default function ChillPlayer() {
 
     player.playVideo();
     setPlayerState("playing");
-  }, [muted]);
+  }, [muted, volume]);
 
   /** Stop = pause + seek to start (cue at 0), keep embed mounted. */
   const handleStop = useCallback(() => {
@@ -322,15 +357,22 @@ export default function ChillPlayer() {
     const player = playerRef.current;
     if (!player) return;
     if (player.isMuted() || muted) {
-      player.setVolume(DEFAULT_VOLUME);
+      const restore =
+        lastVolumeRef.current > 0.001 ? lastVolumeRef.current : DEFAULT_VOLUME_NORM;
+      player.setVolume(Math.round(restore * 100));
       player.unMute();
       unmuteOnPlayRef.current = false;
+      setVolume(restore);
+      lastVolumeRef.current = restore;
       setMuted(false);
     } else {
+      if (volume > 0.001) {
+        lastVolumeRef.current = volume;
+      }
       player.mute();
       setMuted(true);
     }
-  }, [muted]);
+  }, [muted, volume]);
 
   const statusLabel = playing ? "● live" : "○ idle";
 
@@ -354,12 +396,8 @@ export default function ChillPlayer() {
       </div>
 
       <div
-        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:min-h-0 lg:flex-1"
-        style={
-          matchedPanelHeight != null
-            ? { height: matchedPanelHeight, flex: "none" }
-            : undefined
-        }
+        className="terminal-panel relative flex min-h-[min(420px,50vh)] flex-col overflow-hidden rounded-lg border border-cyan-400/25 bg-slate-950/90 shadow-[0_0_40px_rgba(34,211,238,0.1),inset_0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-sm lg:flex-1"
+        style={terminalMinHeight != null ? { minHeight: terminalMinHeight } : undefined}
       >
         <span
           aria-hidden
@@ -469,10 +507,25 @@ export default function ChillPlayer() {
               disabled={!ready}
               aria-label={muted ? "Unmute radio" : "Mute radio"}
               aria-pressed={muted}
-              className={`${btnClass} ml-auto min-w-[88px]`}
+              className={`${btnClass} min-w-[88px]`}
             >
               {muted ? "Unmute" : "Mute"}
             </button>
+
+            <label className="ml-auto flex min-h-[44px] min-w-[44px] flex-1 items-center justify-end gap-2 text-[10px] tracking-widest text-slate-500 uppercase sm:flex-none">
+              Vol
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={muted ? 0 : volume}
+                disabled={!ready}
+                onChange={(event) => applyVolume(Number(event.target.value))}
+                aria-label="Radio volume"
+                className="chill-volume h-1.5 w-full max-w-28 cursor-pointer accent-cyan-400 sm:w-24"
+              />
+            </label>
           </div>
         </div>
       </div>
