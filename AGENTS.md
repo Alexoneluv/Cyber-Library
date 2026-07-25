@@ -324,7 +324,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: fix/player-polish — 2026-07-25
 - **Done:** Hotter EQ (24 bars, dual pulse, red→yellow→green+cyan/purple); HD via `setPlaybackQuality`/`Range` (highres/hd1080); panel stretches to match terminal (`max-w-3xl` + `lg:self-stretch`); Play/Stop only; muted autoplay lg+ after boot; cover-fit.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts`, `src/index.css`, `.cursor/agents/ui-player-polish.md`
-- **CI:** pass (see commit)
+- **CI:** pass, bundle 114.86 KB gzip JS; `npm run test` 7/7; audit 0
 - **Next:** Integrator merge when CI green
 
 ### Handoff: feat/youtube-chill-player — 2026-07-25
