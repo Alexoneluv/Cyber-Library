@@ -11,9 +11,9 @@ alwaysApply: true
 
 ## Visual Identity
 - Sci-Fi OS / cyber-archive aesthetic
-- Colors: `bg-slate-950`, accents `purple-500`, `cyan-400`
+- Colors: `bg-black`, accents `red-600` / `red-400` / `rose-400` (black + red shades)
 - Font: `font-mono` everywhere
-- Glow via Tailwind: `shadow-[0_0_15px_rgba(...)]`
+- Glow via Tailwind: `shadow-[0_0_15px_rgba(220,38,38,...)]`
 
 ## Quality Gates (run before finishing any task)
 ```bash

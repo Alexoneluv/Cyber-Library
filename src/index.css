@@ -8,14 +8,14 @@
   }
 
   body {
-    @apply bg-slate-950 font-mono text-slate-100 antialiased;
+    @apply bg-black font-mono text-zinc-100 antialiased;
   }
 
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   [tabindex]:focus-visible {
-    @apply outline-none ring-2 ring-cyan-400/80 ring-offset-2 ring-offset-slate-950;
+    @apply outline-none ring-2 ring-red-400/80 ring-offset-2 ring-offset-black;
   }
 }
 
@@ -25,7 +25,7 @@
   }
 
   .skip-link:focus {
-    @apply not-sr-only fixed top-4 left-4 z-[100] rounded border border-cyan-400/60 bg-slate-950 px-4 py-3 text-sm text-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.35)];
+    @apply not-sr-only fixed top-4 left-4 z-[100] rounded border border-red-400/60 bg-black px-4 py-3 text-sm text-red-400 shadow-[0_0_15px_rgba(248,113,113,0.35)];
   }
 
   .glitch-layer {
@@ -33,17 +33,17 @@
     user-select: none;
   }
 
-  .glitch-layer-cyan {
-    animation: glitch-cyan 0.35s infinite linear alternate-reverse;
+  .glitch-layer-red {
+    animation: glitch-red 0.35s infinite linear alternate-reverse;
     clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
   }
 
-  .glitch-layer-purple {
-    animation: glitch-purple 0.4s infinite linear alternate-reverse;
+  .glitch-layer-crimson {
+    animation: glitch-crimson 0.4s infinite linear alternate-reverse;
     clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
   }
 
-  @keyframes glitch-cyan {
+  @keyframes glitch-red {
     0% {
       transform: translate(0, 0);
     }
@@ -64,7 +64,7 @@
     }
   }
 
-  @keyframes glitch-purple {
+  @keyframes glitch-crimson {
     0% {
       transform: translate(0, 0);
     }
@@ -91,13 +91,13 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(168, 85, 247, 0.02) 2px,
-      rgba(168, 85, 247, 0.02) 4px
+      rgba(220, 38, 38, 0.02) 2px,
+      rgba(220, 38, 38, 0.02) 4px
     );
     z-index: 1;
   }
 
-  /* Contact block — no purple scanlines (terminal-panel uses them) */
+  /* Contact block — no red scanlines (terminal-panel uses them) */
   .comm-panel::before {
     content: none;
   }
@@ -106,7 +106,7 @@
     position: relative;
     z-index: 2;
     scrollbar-width: thin;
-    scrollbar-color: rgba(168, 85, 247, 0.35) transparent;
+    scrollbar-color: rgba(220, 38, 38, 0.35) transparent;
   }
 
   .terminal-scroll::-webkit-scrollbar {
@@ -115,7 +115,7 @@
 
   .terminal-scroll::-webkit-scrollbar-thumb {
     border-radius: 9999px;
-    background: rgba(168, 85, 247, 0.35);
+    background: rgba(220, 38, 38, 0.35);
   }
 
   .terminal-corner {
@@ -153,7 +153,7 @@
     background: linear-gradient(
       180deg,
       transparent 0%,
-      rgba(34, 211, 238, 0.06) 50%,
+      rgba(248, 113, 113, 0.06) 50%,
       transparent 100%
     );
     animation: scan-sweep 4s linear infinite;
@@ -173,7 +173,7 @@
   }
 
   .hud-corner {
-    border-color: rgba(34, 211, 238, 0.45);
+    border-color: rgba(248, 113, 113, 0.45);
     animation: hud-pulse 2.5s ease-in-out infinite;
   }
 
@@ -204,11 +204,11 @@
     0%,
     100% {
       opacity: 0.35;
-      box-shadow: 0 0 4px rgba(34, 211, 238, 0.2);
+      box-shadow: 0 0 4px rgba(248, 113, 113, 0.2);
     }
     50% {
       opacity: 1;
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.55);
     }
   }
 
@@ -240,8 +240,8 @@
 
   .title-glow {
     text-shadow:
-      0 0 10px rgba(34, 211, 238, 0.12),
-      0 0 24px rgba(168, 85, 247, 0.1);
+      0 0 10px rgba(248, 113, 113, 0.12),
+      0 0 24px rgba(220, 38, 38, 0.1);
   }
 
   /* Brand mark: letter X carries the primary sci-fi glow */
@@ -250,10 +250,10 @@
     display: inline-block;
     color: #e2e8f0;
     text-shadow:
-      0 0 8px rgba(34, 211, 238, 0.55),
-      0 0 18px rgba(34, 211, 238, 0.4),
-      0 0 36px rgba(168, 85, 247, 0.35),
-      0 0 56px rgba(34, 211, 238, 0.2);
+      0 0 8px rgba(248, 113, 113, 0.55),
+      0 0 18px rgba(248, 113, 113, 0.4),
+      0 0 36px rgba(220, 38, 38, 0.35),
+      0 0 56px rgba(248, 113, 113, 0.2);
     animation: x-glow-breathe 2.8s ease-in-out infinite;
   }
 
@@ -261,17 +261,17 @@
     0%,
     100% {
       text-shadow:
-        0 0 8px rgba(34, 211, 238, 0.55),
-        0 0 18px rgba(34, 211, 238, 0.4),
-        0 0 36px rgba(168, 85, 247, 0.35),
-        0 0 56px rgba(34, 211, 238, 0.2);
+        0 0 8px rgba(248, 113, 113, 0.55),
+        0 0 18px rgba(248, 113, 113, 0.4),
+        0 0 36px rgba(220, 38, 38, 0.35),
+        0 0 56px rgba(248, 113, 113, 0.2);
     }
     50% {
       text-shadow:
-        0 0 12px rgba(34, 211, 238, 0.75),
-        0 0 26px rgba(34, 211, 238, 0.55),
-        0 0 48px rgba(168, 85, 247, 0.45),
-        0 0 72px rgba(34, 211, 238, 0.28);
+        0 0 12px rgba(248, 113, 113, 0.75),
+        0 0 26px rgba(248, 113, 113, 0.55),
+        0 0 48px rgba(220, 38, 38, 0.45),
+        0 0 72px rgba(248, 113, 113, 0.28);
     }
   }
 
@@ -322,10 +322,10 @@
 
   @keyframes bar-glow {
     from {
-      box-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 6px rgba(220, 38, 38, 0.4);
     }
     to {
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.65);
     }
   }
 
@@ -423,17 +423,18 @@
     opacity: 0.55;
     background: linear-gradient(
       to top,
-      #f87171 0%,
-      #fbbf24 28%,
-      #a3e635 48%,
-      #4ade80 62%,
-      #67e8f9 80%,
-      #c084fc 100%
+      #450a0a 0%,
+      #7f1d1d 18%,
+      #b91c1c 38%,
+      #dc2626 55%,
+      #ef4444 72%,
+      #f87171 88%,
+      #fb7185 100%
     );
     box-shadow:
-      0 0 5px rgba(248, 113, 113, 0.22),
-      0 0 8px rgba(103, 232, 249, 0.22),
-      0 0 10px rgba(192, 132, 252, 0.18);
+      0 0 5px rgba(127, 29, 29, 0.35),
+      0 0 8px rgba(220, 38, 38, 0.28),
+      0 0 12px rgba(248, 113, 113, 0.2);
   }
 
   .chill-eq-bar--active {
@@ -474,7 +475,7 @@
   }
 
   .chill-volume {
-    accent-color: #22d3ee;
+    accent-color: #ef4444;
   }
 
   .project-card-inner {
@@ -524,8 +525,8 @@
       linear-gradient(
         135deg,
         rgba(15, 23, 42, 0.92) 0%,
-        rgba(34, 211, 238, 0.12) 35%,
-        rgba(168, 85, 247, 0.18) 65%,
+        rgba(248, 113, 113, 0.12) 35%,
+        rgba(220, 38, 38, 0.18) 65%,
         rgba(15, 23, 42, 0.95) 100%
       );
     overflow: hidden;
@@ -539,8 +540,8 @@
     background: linear-gradient(
       115deg,
       transparent 30%,
-      rgba(34, 211, 238, 0.18) 45%,
-      rgba(168, 85, 247, 0.22) 55%,
+      rgba(248, 113, 113, 0.18) 45%,
+      rgba(220, 38, 38, 0.22) 55%,
       transparent 70%
     );
     animation: holo-sheen 4.5s ease-in-out infinite;
@@ -555,8 +556,8 @@
       0deg,
       transparent,
       transparent 2px,
-      rgba(34, 211, 238, 0.04) 2px,
-      rgba(34, 211, 238, 0.04) 4px
+      rgba(248, 113, 113, 0.04) 2px,
+      rgba(248, 113, 113, 0.04) 4px
     );
     z-index: 0;
   }
@@ -594,8 +595,8 @@
     .terminal-shake,
     .chill-eq-bar--active,
     .project-card-holo::before,
-    .glitch-layer-cyan,
-    .glitch-layer-purple {
+    .glitch-layer-red,
+    .glitch-layer-crimson {
       animation: none !important;
     }
 

@@ -103,8 +103,8 @@ function GridBackground({ animate = true }: { animate?: boolean }) {
       className={`pointer-events-none absolute inset-0 opacity-20 ${animate ? "grid-drift" : ""}`}
       style={{
         backgroundImage: `
-          linear-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(168, 85, 247, 0.15) 1px, transparent 1px)
+          linear-gradient(rgba(220, 38, 38, 0.15) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(220, 38, 38, 0.15) 1px, transparent 1px)
         `,
         backgroundSize: "48px 48px",
       }}
@@ -126,7 +126,7 @@ function FloatingParticles({
       {particles.map((particle) => (
         <motion.span
           key={particle.id}
-          className="absolute rounded-full bg-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.8)]"
+          className="absolute rounded-full bg-red-600 shadow-[0_0_12px_rgba(220,38,38,0.8)]"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
@@ -187,24 +187,24 @@ function BootScreen({ onInitialize, reducedMotion }: BootScreenProps) {
         exit={{ x: "100%", opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
       />
 
-      <div className="relative z-10 w-full max-w-2xl shrink font-mono text-sm text-cyan-400/90 sm:text-base">
-        <p className="mb-4 text-purple-400/80 sm:mb-6">
+      <div className="relative z-10 w-full max-w-2xl shrink font-mono text-sm text-red-400/90 sm:text-base">
+        <p className="mb-4 text-red-500/80 sm:mb-6">
           {"// SYS_BOOT :: COGNITIVE_ARCHIVE_v2026"}
         </p>
 
         {completedLines.map((line) => (
           <p key={line} className="boot-log-enter mb-1.5 sm:mb-2">
-            <span className="text-purple-500">&gt; </span>
+            <span className="text-red-600">&gt; </span>
             {line}
           </p>
         ))}
 
         {!isDone && lineIndex < BOOT_LOGS.length && (
           <p className="mb-1.5 sm:mb-2">
-            <span className="text-purple-500">&gt; </span>
+            <span className="text-red-600">&gt; </span>
             {typingLine}
             <motion.span
-              className="ml-0.5 inline-block h-4 w-2 bg-cyan-400"
+              className="ml-0.5 inline-block h-4 w-2 bg-red-400"
               animate={reducedMotion ? { opacity: 1 } : { opacity: [1, 0, 1] }}
               transition={reducedMotion ? undefined : { duration: 0.8, repeat: Infinity }}
             />
@@ -242,15 +242,15 @@ function InitializeButton({
       type="button"
       onClick={onClick}
       aria-label="Initialize system access"
-      className="min-h-[44px] cursor-pointer border border-cyan-400/60 bg-slate-950/80 px-6 py-3 font-mono text-sm tracking-widest text-cyan-400 uppercase shadow-[0_0_15px_rgba(34,211,238,0.35)] transition-colors hover:border-cyan-300 hover:text-cyan-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.55)] sm:text-base"
+      className="min-h-[44px] cursor-pointer border border-red-400/60 bg-black/80 px-6 py-3 font-mono text-sm tracking-widest text-red-400 uppercase shadow-[0_0_15px_rgba(248,113,113,0.35)] transition-colors hover:border-red-300 hover:text-red-300 hover:shadow-[0_0_25px_rgba(248,113,113,0.55)] sm:text-base"
       animate={
         reducedMotion
           ? undefined
           : {
               boxShadow: [
-                "0 0 15px rgba(34, 211, 238, 0.35)",
-                "0 0 30px rgba(34, 211, 238, 0.65)",
-                "0 0 15px rgba(34, 211, 238, 0.35)",
+                "0 0 15px rgba(248, 113, 113, 0.35)",
+                "0 0 30px rgba(248, 113, 113, 0.65)",
+                "0 0 15px rgba(248, 113, 113, 0.35)",
               ],
             }
       }
@@ -306,13 +306,13 @@ function GlitchTitle() {
           <>
             <span
               aria-hidden
-              className="glitch-layer glitch-layer-cyan absolute inset-0 text-cyan-400"
+              className="glitch-layer glitch-layer-red absolute inset-0 text-red-400"
             >
               XODX
             </span>
             <span
               aria-hidden
-              className="glitch-layer glitch-layer-purple absolute inset-0 text-purple-500"
+              className="glitch-layer glitch-layer-crimson absolute inset-0 text-red-600"
             >
               XODX
             </span>
@@ -332,7 +332,7 @@ function ScrollHint() {
     >
       <span className="text-[10px] tracking-[0.3em] uppercase">Access Terminal</span>
       <motion.span
-        className="text-cyan-400/50"
+        className="text-red-400/50"
         animate={{ y: [0, 6, 0], opacity: [0.4, 1, 0.4] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -366,14 +366,14 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-4 top-4 bottom-auto h-[calc(100vh-2rem)] border border-purple-500/20 shadow-[inset_0_0_30px_rgba(168,85,247,0.08)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]"
+          className="pointer-events-none absolute inset-x-4 top-4 bottom-auto h-[calc(100vh-2rem)] border border-red-600/20 shadow-[inset_0_0_30px_rgba(220,38,38,0.08)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]"
         />
         <HudFrame className="inset-x-4 top-4 h-[calc(100vh-2rem)] sm:inset-x-8 sm:top-8 sm:h-[calc(100vh-4rem)]" />
 
         <div className="relative z-10 flex min-h-screen w-full flex-col items-center justify-center px-6 pb-16 text-center">
           <motion.p
             variants={itemVariants}
-            className="mb-4 text-xs tracking-[0.35em] text-purple-400/80 uppercase sm:text-sm"
+            className="mb-4 text-xs tracking-[0.35em] text-red-500/80 uppercase sm:text-sm"
           >
             Archive Node // Online
           </motion.p>
@@ -382,7 +382,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
 
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-xl text-sm tracking-widest text-cyan-400 sm:text-base"
+            className="mt-6 max-w-xl text-sm tracking-widest text-red-400 sm:text-base"
           >
             CORE INTERFACE // WEB ARCHITECT &amp; AI INTEGRATOR
           </motion.p>
@@ -391,7 +391,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
             variants={itemVariants}
             className="mt-10 flex items-center gap-3 text-xs text-slate-500"
           >
-            <span className="status-pulse inline-block h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+            <span className="status-pulse inline-block h-2 w-2 rounded-full bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)]" />
             <span>SYSTEM STATUS: NOMINAL</span>
           </motion.div>
 
@@ -402,7 +402,7 @@ function MainInterface({ particles, effectsEnabled }: MainInterfaceProps) {
       </section>
 
       {/* Terminal + chill player (lg+) — clean slate, matched panel width */}
-      <div className="relative z-10 border-t border-slate-800/80 bg-slate-950">
+      <div className="relative z-10 border-t border-slate-800/80 bg-black">
         <div className="mx-auto flex w-full flex-col items-center lg:max-w-[min(100%,96rem)] lg:flex-row lg:items-stretch lg:justify-center lg:gap-6 lg:px-6">
           <TerminalPrompt />
           <ChillPlayer />
@@ -462,7 +462,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <div id="hero" className="relative bg-slate-950 font-mono">
+    <div id="hero" className="relative bg-black font-mono">
       <WarpFlash active={isWarping} />
       <AnimatePresence mode="wait">
         {!isBootComplete ? (

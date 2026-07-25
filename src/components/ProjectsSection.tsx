@@ -114,11 +114,11 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
         } ${reducedMotion ? "project-card-reduced" : ""}`}
       >
         {/* Front — title */}
-        <div className="project-card-face project-card-front absolute inset-0 flex flex-col rounded-lg border border-slate-700/50 bg-slate-950/95 p-5 shadow-[0_0_20px_rgba(34,211,238,0.06),inset_0_0_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-shadow hover:border-cyan-400/35 hover:shadow-[0_0_30px_rgba(34,211,238,0.12)] sm:p-6">
+        <div className="project-card-face project-card-front absolute inset-0 flex flex-col rounded-lg border border-slate-700/50 bg-black/95 p-5 shadow-[0_0_20px_rgba(248,113,113,0.06),inset_0_0_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-shadow hover:border-red-400/35 hover:shadow-[0_0_30px_rgba(248,113,113,0.12)] sm:p-6">
           <HudCorners />
 
           <div className="mb-4 flex items-start justify-between gap-3">
-            <span className="text-[10px] tracking-[0.25em] text-purple-500/70 uppercase">
+            <span className="text-[10px] tracking-[0.25em] text-red-600/70 uppercase">
               MOD_{String(index + 1).padStart(2, "0")}
             </span>
             <span className="flex items-center gap-1.5 text-[10px] tracking-widest text-emerald-400/90 uppercase">
@@ -130,9 +130,9 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
           <div className="flex flex-1 flex-col items-center justify-center text-center">
             <h3
               id={titleId}
-              className="font-mono text-sm tracking-wide text-cyan-400 sm:text-base"
+              className="font-mono text-sm tracking-wide text-red-400 sm:text-base"
             >
-              <span className="text-purple-500/80">◈ </span>
+              <span className="text-red-600/80">◈ </span>
               {project.name}
             </h3>
             <p className="mt-4 text-[10px] tracking-[0.3em] text-slate-500 uppercase">
@@ -142,27 +142,27 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
 
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red-400/30 to-transparent"
           />
         </div>
 
         {/* Back — holographic details */}
         <div
-          className="project-card-face project-card-back project-card-holo absolute inset-0 flex flex-col rounded-lg border border-cyan-400/40 p-5 shadow-[0_0_28px_rgba(34,211,238,0.2),inset_0_0_40px_rgba(168,85,247,0.15)] sm:p-6"
+          className="project-card-face project-card-back project-card-holo absolute inset-0 flex flex-col rounded-lg border border-red-400/40 p-5 shadow-[0_0_28px_rgba(248,113,113,0.2),inset_0_0_40px_rgba(220,38,38,0.15)] sm:p-6"
           aria-hidden={!flipped}
         >
           <HudCorners />
 
           <div className="mb-3 flex items-start justify-between gap-3">
-            <span className="text-[10px] tracking-[0.25em] text-cyan-400/70 uppercase">
+            <span className="text-[10px] tracking-[0.25em] text-red-400/70 uppercase">
               HOLO_MANIFEST
             </span>
-            <span className="text-[10px] tracking-widest text-purple-300/80 uppercase">
+            <span className="text-[10px] tracking-widest text-rose-400/80 uppercase">
               MOD_{String(index + 1).padStart(2, "0")}
             </span>
           </div>
 
-          <h3 className="mb-3 font-mono text-xs tracking-wide text-cyan-300 sm:text-sm">
+          <h3 className="mb-3 font-mono text-xs tracking-wide text-red-300 sm:text-sm">
             {project.name}
           </h3>
 
@@ -177,14 +177,14 @@ function ProjectCard({ project, index, reducedMotion }: ProjectCardProps) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded border border-cyan-400/35 bg-cyan-400/10 px-2 py-0.5 text-[10px] text-cyan-200 sm:text-xs"
+                className="rounded border border-red-400/35 bg-red-400/10 px-2 py-0.5 text-[10px] text-red-200 sm:text-xs"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <p className="mt-4 text-center text-[10px] tracking-[0.25em] text-purple-300/70 uppercase">
+          <p className="mt-4 text-center text-[10px] tracking-[0.25em] text-rose-400/70 uppercase">
             Tap to seal
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function ProjectsSection() {
     <motion.section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-slate-800/80 bg-slate-950 px-4 py-16 font-mono sm:px-6 sm:py-20"
+      className="relative border-t border-slate-800/80 bg-black px-4 py-16 font-mono sm:px-6 sm:py-20"
       variants={sectionVariants}
       initial="hidden"
       whileInView="visible"
@@ -208,12 +208,12 @@ export default function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center sm:mb-12">
-          <p className="mb-2 text-xs tracking-[0.35em] text-cyan-400/50 uppercase">
+          <p className="mb-2 text-xs tracking-[0.35em] text-red-400/50 uppercase">
             Archive Modules
           </p>
           <h2
             id="projects-heading"
-            className="text-lg tracking-[0.2em] text-cyan-400 sm:text-xl"
+            className="text-lg tracking-[0.2em] text-red-400 sm:text-xl"
           >
             [ ACTIVE_MODULES ]
           </h2>

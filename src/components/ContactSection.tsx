@@ -48,7 +48,7 @@ export default function ContactSection() {
       <motion.div variants={itemVariants} className="mb-4 flex items-center justify-between gap-4">
         <h2
           id="contact-heading"
-          className="text-xs tracking-[0.3em] text-cyan-400/50 uppercase"
+          className="text-xs tracking-[0.3em] text-red-400/50 uppercase"
         >
           COMM_CHANNELS // OPEN
         </h2>
@@ -59,23 +59,23 @@ export default function ContactSection() {
 
       <motion.div
         variants={itemVariants}
-        className="comm-panel relative overflow-hidden rounded-lg border border-cyan-400/20 bg-slate-950/95 shadow-[0_0_30px_rgba(34,211,238,0.08),inset_0_0_40px_rgba(0,0,0,0.4)]"
+        className="comm-panel relative overflow-hidden rounded-lg border border-red-400/20 bg-black/95 shadow-[0_0_30px_rgba(248,113,113,0.08),inset_0_0_40px_rgba(0,0,0,0.4)]"
       >
         <span
           aria-hidden
-          className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-cyan-400/50"
+          className="terminal-corner absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-red-400/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-cyan-400/50"
+          className="terminal-corner absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-red-400/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-cyan-400/50"
+          className="terminal-corner absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-red-400/50"
         />
         <span
           aria-hidden
-          className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-cyan-400/50"
+          className="terminal-corner absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-red-400/50"
         />
 
         <div className="flex items-center gap-2 border-b border-slate-800/80 bg-slate-900/80 px-4 py-2.5">
@@ -87,8 +87,8 @@ export default function ContactSection() {
           </span>
         </div>
 
-        <div className="space-y-0.5 border-l border-cyan-400/15 px-4 py-5 pl-7 text-xs leading-relaxed sm:text-sm">
-          <motion.p variants={itemVariants} className="text-cyan-400">
+        <div className="space-y-0.5 border-l border-red-400/15 px-4 py-5 pl-7 text-xs leading-relaxed sm:text-sm">
+          <motion.p variants={itemVariants} className="text-red-400">
             [ COMM_CHANNELS ]
           </motion.p>
 
@@ -109,7 +109,7 @@ export default function ContactSection() {
                     href={href}
                     target={isMailtoHref(href) ? undefined : "_blank"}
                     rel={isMailtoHref(href) ? undefined : "noopener noreferrer"}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-cyan-400 underline decoration-cyan-400/30 underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-red-400 underline decoration-red-400/30 underline-offset-4 transition-colors hover:text-red-300 hover:decoration-red-300"
                   >
                     {line.display}
                   </a>
