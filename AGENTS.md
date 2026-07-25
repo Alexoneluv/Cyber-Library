@@ -354,7 +354,7 @@ npm run check after each. Update Handoff Notes.
 ### Handoff: fix/player-unmute — 2026-07-25
 - **Done:** Controls simplified to Play / Stop / Mute only (volume slider removed). Default unmuted at volume 50; if browser blocks unmuted autoplay → muted fallback, unmute on first Play.
 - **Files:** `src/components/ChillPlayer.tsx`, `src/data/chillVideos.ts` (`defaultVolume`), `.cursor/agents/ui-player-unmute.md`
-- **CI:** `npm run check` + `npm run test` pass
+- **CI:** pass, bundle 114.83 KB gzip JS; `npm run test` 7/7
 - **Next:** Integrator Wave 5 — merge TASK-018 before 019/020
 
 ### Handoff: fix/player-polish — 2026-07-25
