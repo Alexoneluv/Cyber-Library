@@ -1,22 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="XODX">
+  <title>XODX</title>
+  <!-- Black plate -->
   <rect width="32" height="32" rx="6" fill="#000000"/>
+  <!-- Soft crimson bloom -->
+  <circle cx="16" cy="16" r="11" fill="#7f1d1d" opacity="0.35"/>
   <defs>
-    <linearGradient id="g" x1="8" y1="28" x2="24" y2="6" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7f1d1d"/>
-      <stop offset="0.45" stop-color="#ef4444"/>
-      <stop offset="1" stop-color="#ffffff"/>
+    <linearGradient id="xFill" x1="16" y1="6" x2="16" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#f87171"/>
+      <stop offset="0.65" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
     </linearGradient>
+    <filter id="xGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
+  <!-- HUD corners -->
+  <path d="M5 11V5h6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" opacity="0.9"/>
+  <path d="M21 5h6v6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" opacity="0.9"/>
+  <path d="M27 21v6h-6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" opacity="0.9"/>
+  <path d="M11 27H5v-6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="square" opacity="0.9"/>
+  <!-- Brand X (matches hero x-glow gradient) -->
   <path
-    d="M8 10h16v2H8V10zm0 5h16v2H8v-2zm0 5h10v2H8v-2z"
-    fill="url(#g)"
-    opacity="0.95"
+    filter="url(#xGlow)"
+    fill="url(#xFill)"
+    d="M9.2 7.2h3.4L16 13.1l3.4-5.9h3.4L18.2 16l4.8 8.8h-3.4L16 18.9l-3.6 5.9H9.2L14 16 9.2 7.2z"
   />
-  <rect x="22" y="20" width="2" height="2" fill="#ffffff"/>
-  <path
-    d="M6 6h20v20H6V6zm1 1v18h18V7H7z"
-    stroke="#ef4444"
-    stroke-width="1"
-    opacity="0.85"
-  />
+  <!-- Scan accent -->
+  <rect x="7" y="15.25" width="18" height="0.75" fill="#ffffff" opacity="0.2"/>
 </svg>
