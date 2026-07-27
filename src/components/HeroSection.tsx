@@ -15,6 +15,7 @@ import {
 } from "./CyberEffects";
 import { isBootSessionComplete, markBootComplete } from "../data/bootSession";
 import { useIsCoarsePointer, useReducedMotion } from "../hooks/useReducedMotion";
+import { reportVisit } from "../lib/visitTelemetry";
 
 /* ─────────────────────────────────────────────
    Конфигурация
@@ -430,6 +431,11 @@ export default function HeroSection() {
 
   const [isBootComplete, setIsBootComplete] = useState(() => isBootSessionComplete());
   const [isWarping, setIsWarping] = useState(false);
+
+  useEffect(() => {
+    if (!isBootComplete) return;
+    reportVisit();
+  }, [isBootComplete]);
 
   useEffect(() => {
     if (isBootComplete) return;

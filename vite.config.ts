@@ -7,8 +7,8 @@ function buildCsp(dev: boolean): string {
     ? "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.youtube.com https://www.youtube-nocookie.com"
     : "script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com";
   const connectSrc = dev
-    ? "connect-src 'self' ws: wss: https://www.youtube.com https://www.youtube-nocookie.com"
-    : "connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com";
+    ? "connect-src 'self' ws: wss: https://www.youtube.com https://www.youtube-nocookie.com https://x8dx.ru https://*.x8dx.ru"
+    : "connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://x8dx.ru https://*.x8dx.ru";
 
   return [
     "default-src 'self'",
