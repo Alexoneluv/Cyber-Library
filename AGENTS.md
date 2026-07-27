@@ -437,6 +437,12 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+### Handoff: fix/favicon-black-red — 2026-07-27
+- **Done:** Favicon redesigned for black+red theme — brand **X** with white→red-deep gradient, HUD corners, crimson bloom (matches hero `x-glow`)
+- **Files:** `public/favicon.svg`, `index.html` (apple-touch-icon)
+- **CI:** check + test pass; bundle ~115.02 KB gzip
+- **Next:** Integrator merge
+
 ### Handoff: feat/black-red-theme — 2026-07-25
 - **Done:** Site recolor to black + red shades (red-600/red-400/rose-400); removed purple/cyan accents; EQ deep-crimson→rose gradient; panels/glow/focus/favicon updated; logic untouched
 - **Files:** `src/index.css`, `src/components/*.tsx`, `src/App.tsx`, `src/data/terminalCommands.ts` (theme line only), `public/favicon.svg`, `.cursor/rules/project-core.mdc`, `.cursor/agents/ui-black-red-theme.md`, `AGENTS.md`
