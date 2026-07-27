@@ -137,28 +137,29 @@ feat/contact-section   ──PR #4──┘
 
 ---
 
-## Task Queue — TASK-023 (ACTIVE)
+## Task Queue — TASK-023 (DONE ✅)
 
 | ID | Task | Agent | Branch | Status | Depends |
 |----|------|-------|--------|--------|---------|
-| TASK-023 | Black + red theme recolor | UI | `feat/black-red-theme` | `done` | PR #25/#26 |
+| TASK-023 | Black + red theme recolor | UI | `feat/black-red-theme` | `done` ✅ PR #30/#31 | PR #25/#26 |
 
-### Launch — UI Agent (TASK-023)
+---
+
+## Task Queue — Visit notify (TASK-024 / TASK-025)
+
+| ID | Task | Agent | Branch | Status | Depends |
+|----|------|-------|--------|--------|---------|
+| TASK-024 | Visit notify bot on x8dx.ru | Ops | — | `done` (endpoint) | — |
+| TASK-025 | Client visit telemetry beacon | Features | `feat/visit-telemetry` | `done` ✅ PR #33 | TASK-024 |
+
+### Launch — Features Agent (TASK-025)
 
 ```
 Repository: Alexoneluv/Cyber-Library
-Base: main → branch feat/black-red-theme
+Base: main → branch feat/visit-telemetry
 
-Read AGENTS.md, .cursor/agents/ui-black-red-theme.md, all .cursor/rules/
-
-Execute TASK-023:
-1. git pull origin main — актуальный код после PR #25/#26
-2. Перекрасить сайт в чёрный + красный (разные оттенки): фоны, акценты, glow, EQ, панели
-3. Убрать purple/cyan как основные акценты; сохранить Sci-Fi HUD + font-mono
-4. Не менять логику boot/terminal/player/projects/contact — только визуал
-5. Кроссплатформа: 375px + 1280px, focus rings, 44px targets, reduced-motion
-
-npm run check && npm run test. Open PR. Do not merge.
+Read AGENTS.md, .cursor/agents/features-visit-telemetry.md, .cursor/agents/features-visit-notify-bot.md (Handoff), all .cursor/rules/
+Execute TASK-025. npm run check && npm run test. Open PR. Do not merge.
 ```
 
 ---
@@ -436,6 +437,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: feat/visit-telemetry — 2026-07-27
+- **Done:** TASK-025 once-per-session visit beacon after boot; payload OS/device/UA/lang/screen/path/referrer/ts; POST to `VITE_VISIT_ENDPOINT` with optional `X-Visit-Secret`; no BOT_TOKEN; silent failures; CSP `connect-src` allows x8dx.ru; deploy Pages build sets endpoint
+- **Files:** `src/lib/visitTelemetry.ts`, `src/components/HeroSection.tsx`, `src/vite-env.d.ts`, `vite.config.ts`, `.env.example`, `.github/workflows/deploy-pages.yml`, `tests/visitTelemetry.test.ts`, `.cursor/agents/features-visit-telemetry.md`, `.cursor/agents/features-visit-notify-bot.md`, `AGENTS.md`
+- **CI:** pass (`npm run check` + `npm run test` 16/16), bundle ~115.89 KB gzip JS
+- **Next:** Merging to `main` (PR #33)
 
 ### Handoff: fix/favicon-black-red — 2026-07-27
 - **Done:** Favicon redesigned for black+red theme — brand **X** with white→red-deep gradient, HUD corners, crimson bloom (matches hero `x-glow`)
