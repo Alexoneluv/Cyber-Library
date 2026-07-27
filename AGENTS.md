@@ -438,11 +438,19 @@ npm run check after each. Update Handoff Notes.
 
 ## Handoff Notes
 
+<<<<<<< HEAD
 ### Handoff: feat/visit-telemetry — 2026-07-27
 - **Done:** TASK-025 once-per-session visit beacon after boot; payload OS/device/UA/lang/screen/path/referrer/ts; POST to `VITE_VISIT_ENDPOINT` with optional `X-Visit-Secret`; no BOT_TOKEN; silent failures; CSP `connect-src` allows x8dx.ru; deploy Pages build sets endpoint
 - **Files:** `src/lib/visitTelemetry.ts`, `src/components/HeroSection.tsx`, `src/vite-env.d.ts`, `vite.config.ts`, `.env.example`, `.github/workflows/deploy-pages.yml`, `tests/visitTelemetry.test.ts`, `.cursor/agents/features-visit-telemetry.md`, `.cursor/agents/features-visit-notify-bot.md`, `AGENTS.md`
 - **CI:** pass (`npm run check` + `npm run test` 16/16), bundle ~115.89 KB gzip JS
 - **Next:** Integrator merge after CI green; ensure `VITE_VISIT_SECRET` Actions secret if server requires it
+=======
+### Handoff: fix/favicon-black-red — 2026-07-27
+- **Done:** Favicon redesigned for black+red theme — brand **X** with white→red-deep gradient, HUD corners, crimson bloom (matches hero `x-glow`)
+- **Files:** `public/favicon.svg`, `index.html` (apple-touch-icon)
+- **CI:** check + test pass; bundle ~115.02 KB gzip
+- **Next:** Integrator merge
+>>>>>>> origin/main
 
 ### Handoff: feat/black-red-theme — 2026-07-25
 - **Done:** Site recolor to black + red shades (red-600/red-400/rose-400); removed purple/cyan accents; EQ deep-crimson→rose gradient; panels/glow/focus/favicon updated; logic untouched
