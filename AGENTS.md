@@ -16,12 +16,17 @@ npm run test         # vitest smoke tests
 Repo: `https://github.com/Alexoneluv/Cyber-Library`  
 **Live (GitHub Pages):** `https://alexoneluv.github.io/Cyber-Library/`
 
-### Deploy (GitHub Pages)
+### Deploy (GitHub Pages) — авто после merge в `main`
 
-1. Repo **Public** (или GitHub Pro для private Pages)
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions**
-3. Workflow: `.github/workflows/deploy-pages.yml` (push to `main` / manual `workflow_dispatch`)
+1. Repo **Public** ✅
+2. **Settings → Pages → Source: Deploy from a branch** → branch **`gh-pages`** / root `/`
+3. Workflow: `.github/workflows/deploy-pages.yml`  
+   - триггер: **push to `main`** (в т.ч. после merge PR) и `workflow_dispatch`
+   - build → publish в ветку `gh-pages`
 4. Vite `base` = `/Cyber-Library/` via `VITE_BASE` in the deploy job
+5. URL: https://alexoneluv.github.io/Cyber-Library/
+
+> Не ставь Source = GitHub Actions — сейчас хостинг читает ветку `gh-pages`.
 
 ---
 
@@ -437,6 +442,12 @@ npm run check after each. Update Handoff Notes.
 ---
 
 ## Handoff Notes
+
+### Handoff: chore/auto-deploy-gh-pages — 2026-07-30
+- **Done:** Auto-deploy after merge to `main` — workflow publishes `dist` to branch `gh-pages` (matches current Pages Source). Replaces broken `actions/deploy-pages` path.
+- **Files:** `.github/workflows/deploy-pages.yml`, `AGENTS.md`
+- **Verify:** Settings → Pages → branch `gh-pages` / root; after merge Actions → Deploy GitHub Pages should be green
+- **URL:** https://alexoneluv.github.io/Cyber-Library/
 
 ### Handoff: feat/visit-telemetry — 2026-07-27
 - **Done:** TASK-025 once-per-session visit beacon after boot; payload OS/device/UA/lang/screen/path/referrer/ts; POST to `VITE_VISIT_ENDPOINT` with optional `X-Visit-Secret`; no BOT_TOKEN; silent failures; CSP `connect-src` allows x8dx.ru; deploy Pages build sets endpoint
