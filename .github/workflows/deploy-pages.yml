@@ -34,8 +34,8 @@ jobs:
         env:
           # Project Pages URL: https://<user>.github.io/<repo>/
           VITE_BASE: /${{ github.event.repository.name }}/
-          # Visit beacon (TASK-025) — IP resolved by x8dx.ru bot; optional secret via repo Actions secret
-          VITE_VISIT_ENDPOINT: https://x8dx.ru/visit
+          # Visit beacon (TASK-025) — IP resolved by api.x8dx.ru bot; secret must match bot (Actions secret)
+          VITE_VISIT_ENDPOINT: https://api.x8dx.ru/visit
           VITE_VISIT_SECRET: ${{ secrets.VITE_VISIT_SECRET }}
         run: npm run build
 
