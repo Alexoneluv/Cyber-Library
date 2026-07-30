@@ -5,8 +5,8 @@
 
 ## Handoff for TASK-025 (client)
 
-- Client POSTs JSON to `VITE_VISIT_ENDPOINT` (full URL on x8dx.ru).
-- Optional shared secret header: `X-Visit-Secret` ↔ `VITE_VISIT_SECRET` (client) / server env.
+- Client POSTs JSON to `VITE_VISIT_ENDPOINT` (production: `https://api.x8dx.ru/visit`).
+- Optional shared secret header: `X-Visit-Secret` ↔ `VITE_VISIT_SECRET` (client) / server env — **same string as the bot**.
 - **IP** is taken from the HTTP request on the server — do not expect `ip` in the JSON body.
 - **Never** expose `BOT_TOKEN` to the Vite app.
 

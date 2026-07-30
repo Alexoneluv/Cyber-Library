@@ -85,7 +85,7 @@ describe("reportVisit", () => {
   });
 
   it("POSTs once with optional X-Visit-Secret", () => {
-    vi.stubEnv("VITE_VISIT_ENDPOINT", "https://x8dx.ru/visit");
+    vi.stubEnv("VITE_VISIT_ENDPOINT", "https://api.x8dx.ru/visit");
     vi.stubEnv("VITE_VISIT_SECRET", "test-secret");
 
     reportVisit();
@@ -95,7 +95,7 @@ describe("reportVisit", () => {
     expect(hasVisitBeenSent()).toBe(true);
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://x8dx.ru/visit");
+    expect(url).toBe("https://api.x8dx.ru/visit");
     expect(init.method).toBe("POST");
     expect(init.keepalive).toBe(true);
     expect(init.credentials).toBe("omit");
